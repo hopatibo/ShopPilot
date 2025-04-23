@@ -1,0 +1,21 @@
+SCC = This is a Source Code Control file
+
+[istool.dsp]
+SCC_Aux_Path = "\\MARS\work\vssdata"
+SCC_Project_Name = "$/enterprise/ep2/ep2-VC7", ERRAAAAA
+
+[istool.sln]
+SCC_Aux_Path = "\\MARS\work\vssdata"
+SCC_Project_Name = "$/enterprise/ep2/ep2-VC7", ERRAAAAA
+
+[istool.vcproj]
+SCC_Aux_Path = "\\Mars\work\vssdata"
+SCC_Project_Name = "$/enterprise/ep2/ep2-VC7", ERRAAAAA
+
+[beta2.dsw]
+SCC_Aux_Path = "\\Ruth\work\vssdata"
+SCC_Project_Name = "$/enterprise/ep2/ep2-VC7", ERRAAAAA
+
+[spilot-ep.sln]
+SCC_Aux_Path = "\\Mars\work\vssdata"
+SCC_Project_Name = "$/enterprise/ep2/ep2-VC7", ERRAAAAA

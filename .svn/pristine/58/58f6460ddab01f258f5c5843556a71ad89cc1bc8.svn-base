@@ -1,0 +1,297 @@
+    if ((!($pgid =~/^ok3229129/)) && ($zahlungssystem[$gzahlungsart_index] == 3229129)) {
+
+	require XML::LibXML;
+	require LWP::UserAgent;
+	require Digest::SHA1;
+#	require Data::Dumper;
+	require Encode;
+
+	sub round {
+		my $pa = $_[0]; 
+		my $rpa = $pa * 10000 % 100;
+		if ($rpa >= 50) { ## kaufmaenische Rundung
+		$pa = $pa - $rpa/10000 + 0.01;
+		} else { $pa = $pa - $rpa/10000;}
+		return sprintf("%.2f",$pa);
+	}
+
+	sub cdata {
+		my $str = $_[0];
+    $str =~ s/>/&gt;/g;
+    $str =~ s/</&lt;/g;
+		return $str;
+#		return "<![CDATA[$str]]>";
+	}
+	
+	my %REQUEST = ();
+	require Ibolib;
+
+	my $t = time();
+	my $uniqueid = $key . "aca" . $t;  
+
+    my $utc = Ibolib::utc_datetime(time(),"+02:00"); ## Zeitzone MEZ 
+    my $t = time() + !PAYM_SHIPPING_TIME! * 24 * 3600;
+    my ($sec,$min,$hour,$mday,$mon,$year) = localtime($t); 
+    $mon += 1; $year += 1900;
+    my $dateofshipping = sprintf("%04d-%02d-%02d",$year,$mon,$mday);
+	my $salutation = "Mr."; my $gender = 'M';
+	if ($FORM{'Anrede'} eq 'Frau'){$salutation = "Mrs."; $gender ='F'; }
+	$FORM{Strasse} =~/^.*\s(\d+\w?)$/;
+	my $houseno = $1 || "na";
+	$FORM{'Strasse'} =~ s/\s$houseno$//;
+	
+	$FORM{LStrasse} =~/^.*\s(\d+\w?)$/;
+	my $lhouseno = $1;
+	$FORM{'LStrasse'} =~ s/\s$lhouseno$//;
+
+	$FORM{'LVorname'}  = $FORM{'LVorname'} || $FORM{'Vorname'}; 
+	$FORM{'LName'} =  $FORM{'LName'} || $FORM{'Name'};
+	$FORM{'LStrasse'} =  $FORM{'LStrasse'} || $FORM{'Strasse'};
+	$lhouseno = $lhouseno || $houseno || "na";
+	$FORM{'LOrt'} =  $FORM{'LOrt'} || $FORM{'Ort'};
+	$FORM{'LPLZ'} =  $FORM{'LPLZ'} || $FORM{'PLZ'};
+	 
+	my $dateofbirth;
+	if (int($FORM{gebtag}) && int($FORM{gebmonat}) && int($FORM{gebjahr}) ) { ## Gebdatum vorhanden
+	    $dateofbirth  ="<customerDateOfBirth>"; 
+	    $dateofbirth .= sprintf("%04d-%02d-%02d",$FORM{gebjahr},$FORM{gebmonat},$FORM{gebtag});
+	    $dateofbirth .="</customerDateOfBirth>"; 
+	}
+	
+	$FORM{'Ort'} = cdata($FORM{'Ort'});
+	$FORM{'LOrt'}  = cdata($FORM{'LOrt'}); 
+	$FORM{'Strasse'}  = cdata($FORM{'Strasse'});
+	$FORM{'LStrasse'}  = cdata($FORM{'LStrasse'});
+	$FORM{'Name'}  = cdata($FORM{'Name'});
+	$FORM{'LName'}  = cdata($FORM{'LName'});
+	$FORM{'Vorname'}  = cdata($FORM{'Vorname'});
+	$FORM{'LVorname'}  = cdata($FORM{'LVorname'});
+	$FORM{'PLZ'}  = cdata($FORM{'PLZ'});
+	$FORM{'LPLZ'}  = cdata($FORM{'LPLZ'});
+	$FORM{'Telefon'}  = cdata($FORM{'Telefon'});
+	
+	my ($shipping,$method) = split(/ /,'!PAYM_SHIPPING!');
+	my $notifyurl = "$xxspath?orderok3229129,$key";
+	my $successurl= "$xxpath?logoffshow!PAYM_SUCCESSPAGE!,$key,,,";
+	my $errorurl= "$xxpath?show!PAYM_ERRORPAGE!,$key,,,";
+	my $pmchangeurl= "$xxpath?show!PAYM_PMCHANGEPAGE!,$key,,,";
+	
+	my $currency = '!PSCCURENCY!';
+	my $pmcp_sumto_netto = round($cp_sumto_netto);
+	my $pmcp_taxto = round($cp_taxto);
+	my $pmversandbetrag	= round($versandbetrag);
+	my $pmmindermenge = round($minderbetrag);
+	my $pmzahlkosten = round($zahlkosten);
+	my $pmrabatt = round($rbrutto);
+	my $pmsonstiges = 0;
+	
+	my $pricesum = 0;
+	my $pos = 1;
+	foreach my $itid (@product_id) {
+		my $price;
+		## Leerer Preis
+		if (!length($cprice[$pos-1])) {
+			$price="0.00";
+		}
+		else {
+		  $price=round($cprice[$pos-1]);
+	    }
+	    my $tax = sprintf("%.2f",$custsatz[$pos-1]);
+	    
+		my $totalprice = round ($price * $product_cnt[$pos-1]);
+		$pricesum += $totalprice;
+
+		my $category = $cex!PAYM_VARCAT![$pos-1];              #variable Kategorie
+		if (!length($category)) {$category ="!PAYM_STDCAT!";} #oder Standardkategorie
+my $desc = cdata($cdesc[$pos -1]);		
+my $xmltemplate =qq|<orderItem><itemId>$pos</itemId><itemQuantity>$product_cnt[$pos-1]</itemQuantity><itemUOM>1 paket</itemUOM>
+<itemArticleId>$itid</itemArticleId><itemDescription>$desc</itemDescription>
+<itemCategory>$category</itemCategory><itemUnitPrice>$price</itemUnitPrice>
+<itemCurrencyCode>$currency</itemCurrencyCode><itemVatRate>$tax</itemVatRate>
+<itemExtendedAmount>$totalprice</itemExtendedAmount><itemAmountInclusiveVAT>true</itemAmountInclusiveVAT></orderItem>|;
+
+		++$pos;
+		$REQUEST{'orderitems'} .= $xmltemplate;
+	}
+
+	$tax = sprintf("%.2f",$g_val_add_tax[0]); # Hauptsteuersatz
+	
+# Versandkosten 
+if ($pmversandbetrag > 0) {
+my $xmltemplate =qq|<orderItem><itemId>$pos</itemId><itemQuantity>1</itemQuantity><itemUOM>1 paket</itemUOM>
+<itemArticleId>VERSAND</itemArticleId><itemDescription>Versandkosten</itemDescription>
+<itemCategory>MISC</itemCategory><itemUnitPrice>$pmversandbetrag</itemUnitPrice>
+<itemCurrencyCode>$currency</itemCurrencyCode><itemVatRate>$tax</itemVatRate>
+<itemExtendedAmount>$pmversandbetrag</itemExtendedAmount><itemAmountInclusiveVAT>true</itemAmountInclusiveVAT></orderItem>|;
+
+		$REQUEST{'orderitems'} .= $xmltemplate;
+}
+
+my $mypos = $pos;
+# Zahlartkosten 
+if ($pmzahlkosten) {
+++$mypos;
+my $xmltemplate =qq|<orderItem><itemId>$mypos</itemId><itemQuantity>1</itemQuantity><itemUOM>1 paket</itemUOM>
+<itemArticleId>ZAHLKOSTEN</itemArticleId><itemDescription>Zahlungskosten</itemDescription>
+<itemCategory>MISC</itemCategory><itemUnitPrice>$pmzahlkosten</itemUnitPrice>
+<itemCurrencyCode>$currency</itemCurrencyCode><itemVatRate>$tax</itemVatRate>
+<itemExtendedAmount>$pmzahlkosten</itemExtendedAmount><itemAmountInclusiveVAT>true</itemAmountInclusiveVAT></orderItem>|;
+
+		$REQUEST{'orderitems'} .= $xmltemplate;
+}
+
+# Mindermenge  
+if ($pmmindermenge > 0) {
+++$mypos;
+my $xmltemplate =qq|<orderItem><itemId>$mypos</itemId><itemQuantity>1</itemQuantity><itemUOM>1 paket</itemUOM>
+<itemArticleId>MINDERMENGE</itemArticleId><itemDescription>Mindermenge</itemDescription>
+<itemCategory>MISC</itemCategory><itemUnitPrice>$pmmindermenge</itemUnitPrice>
+<itemCurrencyCode>$currency</itemCurrencyCode><itemVatRate>$tax</itemVatRate>
+<itemExtendedAmount>$pmmindermenge</itemExtendedAmount><itemAmountInclusiveVAT>true</itemAmountInclusiveVAT></orderItem>|;
+
+		$REQUEST{'orderitems'} .= $xmltemplate;
+}
+
+# Rabatt  
+if ($pmrabatt != 0) {
+++$mypos;
+my $xmltemplate =qq|<orderItem><itemId>$mypos</itemId><itemQuantity>1</itemQuantity><itemUOM>1 paket</itemUOM>
+<itemArticleId>RABATT</itemArticleId><itemDescription>Rabatt</itemDescription>
+<itemCategory>MISC</itemCategory><itemUnitPrice>$pmrabatt</itemUnitPrice>
+<itemCurrencyCode>$currency</itemCurrencyCode><itemVatRate>$tax</itemVatRate>
+<itemExtendedAmount>$pmrabatt</itemExtendedAmount><itemAmountInclusiveVAT>true</itemAmountInclusiveVAT></orderItem>|;
+
+		$REQUEST{'orderitems'} .= $xmltemplate;
+}
+
+$pmsonstiges = -round($sumto2dec - ($pricesum + $pmversandbetrag + $pmrabatt + $pmmindermenge + $pmzahlkosten));
+plog "D,pmversandbetrag: $pmversandbetrag pmzahlkosten: $pmzahlkosten pmmindermenge: $pmmindermenge pmrabatt: $pmrabatt pmsonstiges: $pmsonstiges\n";
+
+# Sonstiges  
+if ($pmsonstiges != 0) {
+++$mypos;
+my $xmltemplate =qq|<orderItem><itemId>$mypos</itemId><itemQuantity>1</itemQuantity><itemUOM>1 paket</itemUOM>
+<itemArticleId>SONSTIGES</itemArticleId><itemDescription>Sonstiges</itemDescription>
+<itemCategory>MISC</itemCategory><itemUnitPrice>$pmsonstiges</itemUnitPrice>
+<itemCurrencyCode>$currency</itemCurrencyCode><itemVatRate>$tax</itemVatRate>
+<itemExtendedAmount>$pmsonstiges</itemExtendedAmount><itemAmountInclusiveVAT>true</itemAmountInclusiveVAT></orderItem>|;
+
+		$REQUEST{'orderitems'} .= $xmltemplate;
+}
+
+
+$customerid = substr($uniqueid,0,5); # ersten 5 Zeichen
+	
+#	plog $REQUEST{'orderitems'};
+#	plog "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n";
+	
+#	my $xmlbuffer;
+#	myshowcart($xmltemplate,'','',"xmlbuffer",1);
+	
+$REQUEST{'body'} = qq|
+<ns2:paymorrow xmlns:ns2="http://paymorrow.com/integration/paymorrowservice">
+<ns2:paymorrowOrderRequest>
+<requestMerchantId>!PAYM_MERCHANTID!</requestMerchantId>
+<requestId>$uniqueid</requestId>
+<requestTimestamp>$utc</requestTimestamp>
+<requestLanguageCode>de</requestLanguageCode>
+<order>
+<orderId>$uniqueid</orderId>
+<orderTimestamp>$utc</orderTimestamp>
+<orderCustomer orderCustomerType="PERSON">
+<customerId>$customerid</customerId>
+<customerPreferredLanguage>de</customerPreferredLanguage>
+<customerIPAddress>$ENV{REMOTE_ADDR}</customerIPAddress>
+<customerPersonalDetails>
+<customerSalutation>$salutation</customerSalutation>
+<customerGivenName>$FORM{'Vorname'}</customerGivenName>
+<customerSurname>$FORM{'Name'}</customerSurname>
+<customerPhoneNo>$FORM{'Telefon'}</customerPhoneNo>
+<customerEmail>$FORM{'eMail'}</customerEmail>
+<customerGender>$gender</customerGender>
+$dateofbirth
+</customerPersonalDetails><customerAddress>
+<addressContact>$FORM{'Vorname'} $FORM{'Name'}</addressContact>
+<addressStreet>$FORM{'Strasse'}</addressStreet>
+<addressHouseNo>$houseno</addressHouseNo>
+<addressPostalCode>$FORM{'PLZ'}</addressPostalCode>
+<addressLocality>$FORM{'Ort'}</addressLocality>
+<addressProvince>n.a.</addressProvince>
+<addressCountryCode>DE</addressCountryCode>
+</customerAddress>
+<customerHistory><customerSince>$utc</customerSince><customerOrders/></customerHistory>
+</orderCustomer>
+<orderShippingAddress>
+<addressContact>$FORM{'LVorname'} $FORM{'LName'}</addressContact>
+<addressStreet>$FORM{'LStrasse'}</addressStreet>
+<addressHouseNo>$lhouseno</addressHouseNo>
+<addressPostalCode>$FORM{'LPLZ'}</addressPostalCode>
+<addressLocality>$FORM{'LOrt'}</addressLocality>
+<addressProvince>n.a.</addressProvince>
+<addressCountryCode>DE</addressCountryCode>
+</orderShippingAddress>
+<orderShipmentDetails><shipmentProvider>$shipping</shipmentProvider>
+<shipmentMethod>$method</shipmentMethod></orderShipmentDetails>
+<orderExpectedDeliveryDate>$dateofshipping</orderExpectedDeliveryDate>
+<orderAmountNet>$pmcp_sumto_netto</orderAmountNet><orderAmountVAT>
+<orderVatRate vatRate="$tax"><orderVatAmount>$pmcp_taxto</orderVatAmount></orderVatRate></orderAmountVAT>
+<orderAmountVATTotal>$pmcp_taxto</orderAmountVATTotal>
+<orderAmountGross>$sumto2dec</orderAmountGross>
+<orderCurrencyCode>$currency</orderCurrencyCode>
+<orderItems>$REQUEST{'orderitems'}</orderItems>
+</order>
+<requestMerchantUrls><merchantSuccessUrl>$successurl</merchantSuccessUrl>
+<merchantErrorUrl>$errorurl</merchantErrorUrl>
+<merchantPaymentMethodChangeUrl>$pmchangeurl</merchantPaymentMethodChangeUrl>
+<merchantNotificationUrl>$notifyurl</merchantNotificationUrl>
+</requestMerchantUrls>
+</ns2:paymorrowOrderRequest>
+</ns2:paymorrow>
+|;
+
+$REQUEST{'body'} =~ s/\n//g;
+$REQUEST{'body'} =~ s/\r//g;
+# nach utf8
+$REQUEST{'body'} = Encode::encode("utf8", Encode::decode("iso-8859-1", $REQUEST{'body'}));
+# Signatur berechnen
+$REQUEST{'messageSignature'} = Digest::SHA1::sha1_hex($REQUEST{'body'} . '!PAYM_PASSWORD!');
+
+# Variable body einfügen
+my $request_xml = qq|<?xml version="1.0"  encoding='UTF-8'?><S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><S:Header><S:messageSignature S:mustUnderstand="0">$REQUEST{'messageSignature'}</S:messageSignature></S:Header><S:Body>$REQUEST{'body'}</S:Body></S:Envelope>|;
+
+
+$request_xml =~ s/\n//g;
+$request_xml =~ s/\r//g;
+    
+
+    plog "D,|$request_xml|";
+
+	my $ua = new LWP::UserAgent;
+	my $req = new HTTP::Request 'POST',"!PAYM_SERVERURL!:!PAYM_PORT!!PAYM_PATH!";
+	$req->content_type('text/xml');
+	$req->content_length(length($request_xml));
+	$req->content($request_xml);
+	my $res = $ua->request($req);
+
+	if (!$res->is_success) {
+		plog "E, paymorrow $res->status_line\n";
+	}
+
+	plog $res->content;
+
+	my $parser = XML::LibXML->new();
+	my $doc = $parser->parse_string($res->content);
+	my $root = $doc->getDocumentElement;
+	my $node = ($root->getElementsByTagName('responseResultURL'))[0];
+	my $iframeurl = $node->getFirstChild->getData;
+	my $node = ($root->getElementsByTagName('responseResultCode'))[0];
+	my $status = $node->getFirstChild->getData;
+
+
+	plog "D, paymorrow $status $iframeurl\n";
+	
+	$FORM{'paymorrow-iframe'} = $iframeurl;
+	show(!PAYM_IFRAMEPAGE!);
+	return 0;
+
+    }

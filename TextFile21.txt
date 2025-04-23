@@ -1,0 +1,9 @@
+#$cmd = "showd90!20,,t002";
+
+$cmd = "showd90!";
+
+#$cmd =~ /^showd(\d+)(!(\d+))?$/;
+
+$cmd =~ /^showd(\d+)(!(\d+)?)?$/;
+
+print "$1|$2|$3\n";

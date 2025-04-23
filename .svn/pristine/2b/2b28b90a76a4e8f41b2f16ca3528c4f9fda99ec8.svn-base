@@ -1,0 +1,64 @@
+<html>
+<head>
+<META HTTP-EQUIV="Content-Type" content="text/html; charset=Windows-1252">
+</head>
+<body>
+<pre>
+<table width=100% bgcolor=#CFCFE5><tr> <td> <font face=arial size=+3>
+Buildprotokoll</font></table><table width=* cellspacing=0 cellpadding=0><tr><td width=0 bgcolor=#EDEDF5>&nbsp;</td><td width=0 bgcolor=#FFFFFF>&nbsp;</td><td width=*><pre>
+<h3>------- Buildvorgang wurde gestartet: Projekt: iboshop, Konfiguration: OL2-Release|Win32 -------</h3>
+</pre></table><table width=100% bgcolor=#DFDFE5><tr><td><font face=arial size=+2>
+Befehlszeilen</font></table><table width=* cellspacing=0 cellpadding=0><tr><td width=0 bgcolor=#EDEDF5>&nbsp;</td><td width=0 bgcolor=#FFFFFF>&nbsp;</td><td width=*><pre>Die temporäre Datei "c:\work\ep2\ep2-vc7\iboshop-ep\OL2-Release\BAT00000F.bat" wird erstellt. Inhalt:[@echo off
+copy iboshop.cgi  iboshop.cgx
+copy Ibocart.pm Ibocart.px
+copy Ibodata.pm Ibodata.px
+copy Ibouser.pm Ibouser.px
+copy Ibossp.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopay.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+copy iboshop.cgx ..\..\..\shoppilot-ep\bin\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ep\bin\Ibocart.px
+copy ibodata.px ..\..\..\shoppilot-ep\bin\Ibodata.px
+copy ibouser.px ..\..\..\shoppilot-ep\bin\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ep\bin\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ep\bin\Ibosb.px
+copy ibopay.px ..\..\..\shoppilot-ep\bin\Ibopay.px
+copy iboesd.px ..\..\..\shoppilot-ep\bin\Iboesd.px
+copy Ibosicom.px ..\..\..\shoppilot-ep\bin\Ibosicom.px
+copy *.isl ..\..\..\shoppilot-ep\bin
+
+if errorlevel 1 goto VCReportError
+goto VCEnd
+:VCReportError
+echo Project : error PRJ0019: Ein Tool hat einen Fehlercode aus folgender Quelle zurückgegeben: "Ein benutzerdefinierter Buildschritt wird ausgeführt."
+exit 1
+:VCEnd]Erstellen der Befehlszeile ""c:\work\ep2\ep2-vc7\iboshop-ep\OL2-Release\BAT00000F.bat""</pre></table><table width=100% bgcolor=#DFDFE5><tr><td><font face=arial size=+2>
+Ausgabefenster</font></table><table width=* cellspacing=0 cellpadding=0><tr><td width=0 bgcolor=#EDEDF5>&nbsp;</td><td width=0 bgcolor=#FFFFFF>&nbsp;</td><td width=*><pre>Ein benutzerdefinierter Buildschritt wird ausgeführt.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+deutsch.isl
+english.isl
+francais.isl
+        3 Datei(en) kopiert.
+</pre></table><table width=100% bgcolor=#DFDFE5><tr><td><font face=arial size=+2>
+Ergebnisse</font></table><table width=* cellspacing=0 cellpadding=0><tr><td width=0 bgcolor=#EDEDF5>&nbsp;</td><td width=0 bgcolor=#FFFFFF>&nbsp;</td><td width=*><pre>
+Das Build-Protokoll wurde unter "file://c:\work\ep2\ep2-vc7\iboshop-ep\OL2-Release\BuildLog.htm" gespeichert.iboshop - 0 Fehler, 0 Warnung(en)</pre></table><table   width=100% height=20 bgcolor=#CFCFE5><tr><td><font face=arial size=+2>
+</font></table></body></html>

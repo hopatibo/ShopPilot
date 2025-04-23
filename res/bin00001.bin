@@ -1,0 +1,44 @@
+	if ( ($pgid ne "ok943462")&& ($zsid == 943462) ) {
+		require LWP::UserAgent;
+		my $ua = new LWP::UserAgent;
+		my $url;
+		my ($scriptlink,$backlink,$successlink);
+		if (!$secure) {
+			$backlink = "$scriptlink?showidfr,$key,";
+			$successlink = "$scriptlink?ok943462,$key,,,DUMMY=0";
+		}		
+		else {
+			$backlink = "$scriptlink?sshowidfr,$key,";
+			$successlink = "$scriptlink?orderok943462,$key,$secflag,,DUMMY=0";
+		}
+		$url="https://www.saferpay.com/hosting/CreatePayInit.asp?";
+		$url .="AMOUNT=" . $sumto2dec*100 . "&CURRENCY=$spcurrency&";
+		$url .="ACCOUNTID=$spaccountid&";
+		$url .="DESCRIPTION=" . urlencode($spdescription) ."&";
+		$url .="ORDERID=$key&";
+		$url .="CCCVC=yes&";
+		$url .="CCNAME=$spccname&";
+		$url .="SUCCESSLINK=" . urlencode($successlink) . "&";
+		$url .="BACKLINK=" . urlencode($backlink) . "&";
+		$url .="FAILLINK=" . urlencode($backlink);
+	
+		if (length($spautoclose) > 0) {		
+			$url .= "&AUTOCLOSE=$spautoclose";
+		}
+		my $req = new HTTP::Request 'GET',$url;
+		my $res = $ua->request($req);
+		if ($res->is_error()) {
+			# HTTP error
+			message("SaferPay hi Message", "HTTP-Error " . $res->status_line,0,1);
+			exit;
+		}
+		my $txt = $res->content;
+		if ($txt =~ /^ERROR/) {
+			message("SaferPay hi Message","$txt",0,1);
+			exit;
+		}
+		# Redirect to VT
+		print "Content-type: text/html\n";
+		print "Location:  $txt\n\n";
+		return 0;
+    }

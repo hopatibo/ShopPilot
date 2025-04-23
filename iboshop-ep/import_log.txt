@@ -1,0 +1,162 @@
+sub _create_mappingtable {
+    my $dbh = $main::dbh;
+    my $STATICURLS = $m_tblSTATICURLS;
+    my $PAGE = "PAGE";
+    my $ITEM = "ITEM";
+    my %urls = ();
+    
+    require "Ibosb.pm"; ## wegen _rtb2
+    
+    print "Content-type: text/html\n\n";
+    print qq|<html>
+        <head>
+            <title>ShopPilot Static Builder - ModRewrite-Version</title>
+            <style type="text/css">
+                html, body, td { font-family:Arial, sans-serif; }
+            </style>
+        </head>
+        <body>
+    |;
+	print "<h1>ShopPilot Static Builder - ModRewrite-Version</h1>\n";
+
+    $dbh->do("DELETE FROM $STATICURLS;");
+
+    my %pages;
+    my %items;
+
+    print "<h2>Reading pages...</h2>\n";
+    my $ref = $dbh->selectall_arrayref(qq|SELECT PGID,PPGID,TITLE,DESCR FROM $PAGE;|);
+    foreach my $pg (@$ref) {
+        $pages{$pg->[0]} = {
+            pgid => $pg->[0],
+            ppgid => $pg->[1],
+            title => $pg->[2] || $pg->[3] ,
+            filename => '',
+            cmd => "show".$pg->[0],
+        };
+    }
+    
+    print "<h2>Reading items...</h2>\n";
+    $ref = $dbh->selectall_arrayref(qq|SELECT ITEMID,PGID,DESCR FROM $ITEM;|);
+    foreach my $item (@$ref) {
+        $items{$item->[0].",".$item->[1]} = {
+            itemid => $item->[0],
+            pgid => $item->[1],
+            title => $item->[2],
+            filename => $item->[2],
+            cmd => "showd".$item->[1]."!0,,".$item->[0],
+        };
+    }
+    
+    my $itemsOK = 0;
+    my $itemsERR = 0;
+    my $pagesOK = 0;
+    my $pagesERR = 0;
+    
+    $dbh->do("BEGIN TRANSACTION;");
+    print "<h2>Storing pages...</h2>\n";
+    foreach my $pgid (keys(%pages)) {
+        if ($pgid < 1300000000) {
+            my $pPageData = $pages{$pgid};
+            
+            _create_mappingtable_fill_filename($pPageData, \($pPageData->{filename}), \%pages);
+			main::plog("mrw1:$pPageData->{filename}\n"); 
+            
+            $pPageData->{filename} = _rtb($pPageData->{filename});
+            
+            $pPageData->{filename} =~ s/ä/ae/ig;
+            $pPageData->{filename} =~ s/Ä/Ae/ig;
+            $pPageData->{filename} =~ s/ö/oe/ig;
+            $pPageData->{filename} =~ s/Ö/Oe/ig;
+            $pPageData->{filename} =~ s/ü/ue/ig;
+            $pPageData->{filename} =~ s/Ü/Ue/ig;
+            $pPageData->{filename} =~ s/ß/ss/ig;
+            
+            $pPageData->{filename} =~ s/[^a-zA-Z0-9\/]+/$m_separator/ig;
+            
+#            $pPageData->{oldsb} = rtb2($pPageData->{title});
+            
+#            $pPageData->{filename} = $pPageData->{oldsb};
+            
+            if (!defined $urls{$pPageData->{filename}}) {
+                $urls{$pPageData->{filename}} = 1;
+            } else {
+                $urls{$pPageData->{filename}} = $urls{$pPageData->{filename}}+1;
+                # Eine Zahl (-n) anhängen, weil die URL schon da war
+                $pPageData->{filename} .= "$m_separator" . ($urls{$pPageData->{filename}}-1); 
+            }
+
+#			main::plog("mrw2:$pPageData->{filename}\n"); 
+            if (!$dbh->do("INSERT INTO $STATICURLS (ITEMID,PGID,SUBCATID,SUBPAGE,CMD,URL) VALUES ".
+                "('',".$pPageData->{pgid}.",-1,0,'".$pPageData->{cmd}."', '".$pPageData->{filename}.".html');")) {
+                print "$pgid couldnt be inserted - ".$main::dbh->errstr."<br>\n";
+                $pagesERR++;
+            } else {
+                $pagesOK++;
+            }
+        }
+    }
+    $dbh->do("COMMIT TRANSACTION;");
+    $dbh->do("BEGIN TRANSACTION;");
+    print "<h2>Storing items...</h2>\n";
+    foreach my $key (keys(%items)) {
+        my $pItemData = $items{$key};
+        
+        $pItemData->{filename} = _rtb($pItemData->{filename});
+	#	main::plog("mrwitem1: $pItemData->{filename}\n"); 
+        
+        $pItemData->{filename} =~ s/ä/ae/ig;
+        $pItemData->{filename} =~ s/Ä/Ae/ig;
+        $pItemData->{filename} =~ s/ö/oe/ig;
+        $pItemData->{filename} =~ s/Ö/Oe/ig;
+        $pItemData->{filename} =~ s/ü/ue/ig;
+        $pItemData->{filename} =~ s/Ü/Ue/ig;
+        $pItemData->{filename} =~ s/ß/ss/ig;
+        
+        $pItemData->{filename} =~ s/[^a-zA-Z0-9]+/$m_separator/ig;
+        
+        $pItemData->{oldsb} = rtb2($pItemData->{title});
+        
+        $pItemData->{filename} = $pItemData->{oldsb};
+        
+        if ($m_bCatNamesInDeeplinks) {
+            $pItemData->{filename} = $pages{$pItemData->{pgid}}->{filename} . "/" . $pItemData->{filename};
+        }
+        
+	    if ($main::linkliste) {
+	        my $link_text = $pItemData->{filename};
+			main::plog "$link_text\n";
+			push (@main::linkliste,$link_text);
+		}
+        if (!defined $urls{$pItemData->{filename}}) {
+            $urls{$pItemData->{filename}} = 1;
+        } else {
+            $urls{$pItemData->{filename}} = $urls{$pItemData->{filename}}+1;
+            $pItemData->{filename} .= $m_separator . ($urls{$pItemData->{filename}}-1);
+        }
+	#	main::plog("mrwitem2: $pItemData->{filename}\n"); 
+        if (!$dbh->do("INSERT INTO $STATICURLS (ITEMID,PGID,SUBCATID,SUBPAGE,CMD,URL) VALUES ".
+            "('".$pItemData->{itemid}."',".$pItemData->{pgid}.",-1,0,'".$pItemData->{cmd}."', '".$pItemData->{filename}.".html');")) {
+            print "$key for cmd ".$pItemData->{cmd}." couldnt be inserted - ".$main::dbh->errstr."<br>\n";
+            $itemsERR++;
+        } else {
+            $itemsOK++;
+        }
+    }
+    $dbh->do("COMMIT TRANSACTION;");
+    $dbh->disconnect();
+    
+    
+    
+    print "<h2>Done!</h2>\n";
+    print qq|
+        <table border="0" cellspacing="2pt">
+        <tr><td>Seiten:</td><td>$pagesOK ok</td><td>$pagesERR errors</td></tr>
+        <tr><td>Artikel:</td><td>$itemsOK ok</td><td>$itemsERR errors</td></tr>
+        </table>
+    |;
+    print "</body></html>";
+}
+
+
+print "ok\n";

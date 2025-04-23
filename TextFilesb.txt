@@ -1,0 +1,19 @@
+
+
+use LWP;
+$ua = LWP::UserAgent->new;
+
+GetUrl("http://www.fsjfsjfslkf.de");
+
+# $_[0] = URL
+sub GetUrl {
+    my $url = "$_[0]$_[1]";
+    print "URL:$url<br>\n";
+    $req = HTTP::Request->new(GET,$url);
+    $resp =  $ua->request($req);
+	my $txt= "<br>Error in requesting $url<br>\nErrcode:" . $resp->code . ":" . $resp->message . "<br>\n";
+    if (!$resp->is_success) {
+		print("Error in requesting $url<br>\nErrcode:" . $resp->code . ":" . $resp->message . "<br>\n");
+	}
+    return $resp->content();
+} 

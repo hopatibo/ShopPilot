@@ -1,0 +1,12 @@
+
+
+($size,$g_cart_lastaccess) = (stat("C:\\WS_oFTP.LOG"))[7..8]; ## last accesstime
+
+$a = rand 10;
+print "$a\n";
+
+sleep(int($a));
+print "a|$g_cart_lastaccess|x$size\n";
+
+
+

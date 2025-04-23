@@ -1,0 +1,13 @@
+my @methods = ('dumy2::dumy2', 'ajaxsearch::getPatterns', # Ajaxsuche
+               'dumy::dumy');   # eine andere Methode
+$method = "dumy2";
+
+foreach my $m (@methods) {
+  my $func = $m;
+  $func =~ /^.*::(\w[\w\d]*)$/;
+  $func = $1;
+  print "$func\n";   
+  if ($method eq $func) {
+      print "$m\n";
+  }
+}

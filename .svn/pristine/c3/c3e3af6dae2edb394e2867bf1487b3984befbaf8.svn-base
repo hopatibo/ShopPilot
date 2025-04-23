@@ -1,0 +1,124 @@
+		} elsif ($pgid eq 'ok3229129') { ## paymorrow
+            my $response = $input;  # Inhalt sichern
+			$input ="";
+			plog "D, paymorrow notify: $QUERY\n"; 
+			plog "$response\n";
+			%FORM =();
+			
+			
+			my $cart=$temp_cart_dir . "/" . $key;
+  	        refresh_form($cart); ## zusätzliche Daten holen
+			
+			require XML::LibXML;
+			require Digest::SHA1;
+			require Encode;
+
+			my $parser = XML::LibXML->new();
+			my $doc = $parser->parse_string($response);
+			my $root = $doc->getDocumentElement;
+			
+			my $node = ($root->getElementsByTagName('paymorrowTransactionId'))[0];
+			$FORM{paymorrowTransactionId} = $node->getFirstChild->getData;
+			my $node = ($root->getElementsByTagName('responseResultCode'))[0];
+			$FORM{responseResultCode}= $node->getFirstChild->getData;
+			plog "D,paymorrow response: $FORM{eMail} $FORM{paymorrowTransactionId} $FORM{responseResultCode}\n";
+			if ($FORM{responseResultCode} ne 'ACCEPTED') {
+				exit(); ## noch nicht akzeptiert
+			}
+			
+
+			my $node = ($root->getElementsByTagName('nationalBankAccountNumber'))[0];
+			$FORM{nationalBankAccountNumber}= $node->getFirstChild->getData;
+			my $node = ($root->getElementsByTagName('nationalBankCode'))[0];
+			$FORM{nationalBankCode}= $node->getFirstChild->getData;
+			my $node = ($root->getElementsByTagName('IBAN'))[0];
+			$FORM{IBAN}= $node->getFirstChild->getData;
+			my $node = ($root->getElementsByTagName('BIC'))[0];
+			$FORM{BIC}= $node->getFirstChild->getData;
+			my $node = ($root->getElementsByTagName('orderId'))[0];
+			$FORM{orderId} = $node->getFirstChild->getData;
+			my $node = ($root->getElementsByTagName('paymorrowOrderRequestModified'))[0];
+			$FORM{paymorrowOrderRequestModified}= $node->getFirstChild->getData;
+			if ($FORM{paymorrowOrderRequestModified} ne 'false') { #modifiziert
+				my $order = ($root->getElementsByTagName('order'))[0];
+				#Kundendaten (Anrede, Vorname, Name, Telefon, Email, Geschlecht, Gebdatum)
+				if (($order->getElementsByTagName('customerSalutation'))[0]->getFirstChild) {
+					$FORM{PMC1Anrede} = ($order->getElementsByTagName('customerSalutation'))[0]->getFirstChild->getData;
+				}
+				if (($order->getElementsByTagName('customerGivenName'))[0]->getFirstChild) {
+					$FORM{PMC2Vorname} = ($order->getElementsByTagName('customerGivenName'))[0]->getFirstChild->getData;
+				}
+				if (($order->getElementsByTagName('customerSurname'))[0]->getFirstChild) {
+					$FORM{PMC3Name} = ($order->getElementsByTagName('customerSurname'))[0]->getFirstChild->getData;
+				}
+				if ($order->getElementsByTagName('customerPhoneNo')) {
+					if (($order->getElementsByTagName('customerPhoneNo'))[0]->getFirstChild) {
+						$FORM{PMC4Telefon} = ($order->getElementsByTagName('customerPhoneNo'))[0]->getFirstChild->getData;
+					}	
+				}
+				if ($order->getElementsByTagName('customerMobileNo')) {
+					if (($order->getElementsByTagName('customerMobileNo'))[0]->getFirstChild) {
+						$FORM{PMC4Telefon} = ($order->getElementsByTagName('customerMobileNo'))[0]->getFirstChild->getData;
+					}	
+				}
+				if (($order->getElementsByTagName('customerEmail'))[0]->getFirstChild) {
+					$FORM{PMC5Email} = ($order->getElementsByTagName('customerEmail'))[0]->getFirstChild->getData;
+				}
+				if (($order->getElementsByTagName('customerGender'))[0]->getFirstChild) {
+					$FORM{PMC6Geschlecht} = ($order->getElementsByTagName('customerGender'))[0]->getFirstChild->getData;
+				}
+				if (($order->getElementsByTagName('customerDateOfBirth'))[0]->getFirstChild) {
+					$FORM{PMC7Gebdatum} = ($order->getElementsByTagName('customerDateOfBirth'))[0]->getFirstChild->getData;
+				}
+
+				#Kundenadresse (Kontakt, Strasse, Hausnr., PLZ, Ort, Land )  
+				my $cadr = ($order->getElementsByTagName('customerAddress'))[0];
+				$FORM{PMA1Contact} = $FORM{PMC2Vorname}. " " . $FORM{PMC3Name};
+
+				if (($cadr->getElementsByTagName('addressStreet'))[0]->getFirstChild) {
+					$FORM{PMA2Strasse} = ($cadr->getElementsByTagName('addressStreet'))[0]->getFirstChild->getData;
+				}
+				if (($cadr->getElementsByTagName('addressHouseNo'))[0]->getFirstChild) {
+					$FORM{PMA3HouseNo} = ($cadr->getElementsByTagName('addressHouseNo'))[0]->getFirstChild->getData;
+				}
+				if (($cadr->getElementsByTagName('addressPostalCode'))[0]->getFirstChild) {
+					$FORM{PMA4PLZ} = ($cadr->getElementsByTagName('addressPostalCode'))[0]->getFirstChild->getData;
+				}
+				if (($cadr->getElementsByTagName('addressLocality'))[0]->getFirstChild) {
+					$FORM{PMA5Ort} = ($cadr->getElementsByTagName('addressLocality'))[0]->getFirstChild->getData;
+				}
+				if (($cadr->getElementsByTagName('addressCountryCode'))[0]->getFirstChild) {
+					$FORM{PMA6LKZ} = ($cadr->getElementsByTagName('addressCountryCode'))[0]->getFirstChild->getData;
+				}	
+				#Lieferadresse (Kontakt, Strasse, Hausnr., PLZ, Ort, Land )  
+				my $sadr = ($order->getElementsByTagName('orderShippingAddress'))[0];
+				$FORM{PMAS1Contact} =  $FORM{PMC2Vorname} . " " . $FORM{PMC3Name};
+
+				if (($cadr->getElementsByTagName('addressStreet'))[0]->getFirstChild) {
+					$FORM{PMAS2Strasse} = ($sadr->getElementsByTagName('addressStreet'))[0]->getFirstChild->getData;
+				}
+				if (($cadr->getElementsByTagName('addressHouseNo'))[0]->getFirstChild) {
+					$FORM{PMAS3HouseNo} = ($sadr->getElementsByTagName('addressHouseNo'))[0]->getFirstChild->getData;
+				}
+				if (($cadr->getElementsByTagName('addressPostalCode'))[0]->getFirstChild) {
+					$FORM{PMAS4PLZ} = ($sadr->getElementsByTagName('addressPostalCode'))[0]->getFirstChild->getData;
+				}
+				if (($cadr->getElementsByTagName('addressLocality'))[0]->getFirstChild) {
+					$FORM{PMAS5Ort} = ($sadr->getElementsByTagName('addressLocality'))[0]->getFirstChild->getData;
+				}
+				if (($cadr->getElementsByTagName('addressCountryCode'))[0]->getFirstChild) {
+					$FORM{PMAS6LKZ} = ($sadr->getElementsByTagName('addressCountryCode'))[0]->getFirstChild->getData;
+				}
+			}
+			plog "D,paymorrow response: $FORM{nationalBankAccountNumber}\n";
+			plog "D,paymorrow response: $FORM{nationalBankCode}\n";
+			plog "D,paymorrow response: $FORM{IBAN}\n";
+			plog "D,paymorrow response: $FORM{BIC}\n";
+			plog "D,paymorrow response: $FORM{orderId}\n";
+			foreach my $formkey (keys(%FORM)) { # Umlaute wieder nach Ansi
+				if ($formkey =~ /^PM/) {
+					$FROM{'$formkey'} = Encode::encode("iso-8859-1", Encode::decode("utf8", $FROM{'$formkey'}));
+				}
+			}
+			return 1; # silent Order
+

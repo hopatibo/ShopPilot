@@ -1,0 +1,5 @@
+  if (stat("dicts/" . $PARAMS{'domain'} ) { # Kunden Woerterbuch
+      open(F, "<", "dicts/" .  $PARAMS{'domain'}  ) or die "could not open dictionary for $PARAMS{'domain'} - $!";
+   } else {
+      open(F, "<", "dicts/" . lc($lang) . ".txt") or die "could not open dictionary for lang $lang - $!";
+   }

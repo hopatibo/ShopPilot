@@ -1,0 +1,46 @@
+use LWP;
+use DBI;
+
+my $ua  = LWP::UserAgent->new;
+$url = "http://vodafoneshop.sevenval.com/listenpreise";
+
+# Session holen
+$req = HTTP::Request->new(GET,$url);
+$resp =  $ua->request($req);
+if (!$resp->is_success) {
+	print $resp->status_line;
+} else {
+    my $page = $resp->content;
+    $page =~ /listenpreise;s=(.*)\/fit%3aproject/;
+    $session = $1;
+}
+
+if ( !defined $dbh ) {
+	$dbh = DBI->connect( 'dbi:mysql:DB966497:rdbms.strato.de','U966497','sH20PlNH11');
+}
+
+# Preisliste holen
+$url = "http://vodafoneshop.sevenval.com/listenpreise;s=$session/fit%3aproject/files/engine/vodafone-grosskunden-preise.csv";
+$req = HTTP::Request->new(GET,$url);
+$resp =  $ua->request($req);
+#print $resp->content;
+my @lines = split(/\n/,$resp->content);
+foreach my $ln (@lines) {
+	my ($d,$id,$d,$mitkarte,$d,$ohnekarte) =  split(/;/,$ln);
+	print "$id|$mitkarte|$ohnekarte\n";
+	do_sql(qq{UPDATE ITEM WHERE ITEMID = '$id' SET PRICE = '$ohnekarte'});
+	do_sql(qq{UPDATE ITEM WHERE ITEMID = '$id\_1' SET PRICE = '$mitkarte'});
+	do_sql(qq{UPDATE ITEM WHERE ITEMID = '$id\_2' SET PRICE = '$mitkarte'});
+}
+
+
+sub do_sql {
+	my $sqlstr = shift;
+	my $sth=$dbh->prepare($sqlstr);
+	if (!$sth->execute()) {
+		print "E,exec_sql: SQLERR: $sqlstr -- " . $sth->errstr . "\n";
+	}
+}
+
+
+

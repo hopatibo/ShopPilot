@@ -1,0 +1,196 @@
+package lang;
+
+
+our %mytexts;
+our %m_shipping_zones_names_overrides;
+do "./mytexts.pm"; # Sprachtexte einlesen
+
+# Sprache als 2 Buchstabencode ermitteln
+our ($fullname_dummy,$m_lang) = split(/,/,@main::SCATLANGNAME[$main::gsubcat_selected]);
+if (!$fullname_dummy && !$m_lang) {
+	$m_lang = 'de'; #default ist de falls kein Subkatalog gewählt
+}
+
+our $m_JSSynced = 0;
+
+
+## JS Sprachfile anlegen?
+if (1) {
+    my ($dev,$ino,$mode,$nlink,$uid,$gid,$rdev,$size,$atime,$mtime,$ctime,$blksize,$blocks) = stat("mytexts.pm");
+    my $lastsync = 0;
+    if (open(F, "<", "language.stat")) {
+        while (<F>) {
+            if ($_ =~ /synced=(\d+)/) {
+                $lastsync = $1;
+                last;
+            }
+        }
+        close(F);
+    }
+    
+    if ($lastsync < $mtime) {
+        use lib 'ajax';
+        #require "JSON.pm";
+        use JSON;
+        
+        foreach my $lang (keys(%{$mytexts{TEXT000}})) {
+        
+            my %out = ();
+            
+            foreach my $key (keys(%mytexts)) {
+                $out{$key} = $mytexts{$key}->{$lang};
+            }
+            $out{lang} = $lang;
+            
+            
+            open(F, ">", $main::catalog_home . "/language-$lang.js") or die $!;
+            print F "window.TEXTS = " . JSON::to_json(\%out) . ";";
+            print F "window.CONST = { taxes: " . JSON::to_json(\@taxes) . " };";
+            close(F);
+            
+        }
+        
+        open(F, ">", "language.stat") or die $!;
+        print F "synced=$mtime\n";
+        close(F);
+    }
+    $m_JSSynced = $mtime;
+}
+
+sub islang {
+    return $_[0] eq $m_lang;
+}
+
+sub print {
+    my $id = shift;
+    main::syserr("id is required") if (!$id);
+    my $t = get($id);
+#	ssp::trace(" LANGUAGE:$m_lang,$t");
+	main::mprint($t);
+	
+    return $ssp::noinc;
+}
+
+sub get {
+    my $id = shift;
+    my $pVars = shift;
+    my $pTargetLang = shift;
+    main::syserr("id is required") if (!$id);
+
+    if (defined($mytexts{$id})) {
+        my $lang = lc($pTargetLang) || $m_lang;
+        my $out = $mytexts{$id}->{$lang};
+		if (!length($out)) {
+			$out = $mytexts{$id}->{'de'}; # Deutscher Text ist default
+		}; 
+		# Variablen ersetzen
+        if ($pVars) {
+            foreach my $key (keys(%$pVars)) {
+                $out =~ s/\$$key/$pVars->{$key}/;
+            }
+        }
+        return $out;
+    } else {
+        return qq|<span style="background-color:red; color:white; font-weight:bold; ">*** text ($id) not found ***</span>|;
+    }
+}
+
+our @country_names;
+sub get_country_names {
+	# falls Liste noch leer
+	if ($#country_names < 0) {
+		# für alle Zonen 
+		foreach my $id (@main::lzorder) {
+			my $pZone = $main::LZ{$id};
+			my $countrycode = $pZone->[6];
+			my $countryname = $pZone->[0];
+			if ($m_shipping_zones_names_overrides{$countrycode}) {
+				$countryname = $m_shipping_zones_names_overrides{lc($countrycode)}->{$m_lang} || $countryname;
+			}
+			ssp::trace("get_country_name:$countryname  $m_lang");
+			#hash bilden
+	        $tmpZones{$id} = {
+				value => $countrycode,
+				label => uc($countrycode) . " - " . $countryname,
+	 		};
+			push(@country_names,$tmpZones{$id});
+		}			
+	}
+	return \@country_names; 
+}
+
+
+sub getlang {
+	return $m_lang;
+}
+
+sub printlang {
+	main::mprint(getlang());
+	return $ssp::noinc;
+}
+
+sub css {
+	my $path = $_[0];
+	$path =~ s/\-de/\-$m_lang/; # "-de" das Sprachkrzel darf nur einmal vorkommen
+	main::mprint $path;
+}
+
+
+sub get_content_of_file {
+    my $filename = shift;
+    my $format = shift;
+    my $type = shift;
+    
+    my $out = "";
+    my $lang = $m_lang;
+    
+    if ($filename =~ /^[0-9a-zA-Z_]+$/) {
+        $filename =~ s/_([a-zA-Z0-9]+)$/.$1/;
+        my $file = $ssp::catalog_home . "/files_" . $lang . "/" . $filename;
+        open(TMP, "<", $file) or die $! . ": $file"; 
+        if ($format eq 'js') {
+            $out = join("", <TMP>);
+            $out =~ s/\r?\n/ /g;            
+            $out =~ s/'/\\'/g;  
+        } else {
+            if ($type eq 'embedded') {
+                $main::FORM{TMP_LANGUAGE_NO_CONVERSION} = 1;
+                $out = ssp::get_embedded('show', "files_" . $lang . "/" . $filename, 0);
+                $main::FORM{TMP_LANGUAGE_NO_CONVERSION} = 0;
+            } else {
+                $out = join("\n", <TMP>);
+            }
+        }
+        close(TMP);
+    }
+    return $out;
+}
+
+sub print_content_of_file {
+    my $filename = shift;
+    my $out = get_content_of_file($filename, 'default');
+    main::mprint($out);
+    return $ssp::noinc;
+}
+
+sub print_content_of_file_embedded {
+    my $filename = shift;
+    my $out = get_content_of_file($filename, 'default', 'embedded');
+    main::mprint($out);
+    return $ssp::noinc;
+}
+
+sub print_content_of_file_js {
+    my $filename = shift;
+    main::mprint(get_content_of_file($filename, 'js'));
+    return $ssp::noinc;
+}
+
+
+return 1;
+
+
+
+
+
+

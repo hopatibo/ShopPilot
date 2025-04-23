@@ -1,0 +1,267 @@
+// StyleTempl.cpp: Implementierung der Klasse CStyleTempl.
+//
+//////////////////////////////////////////////////////////////////////
+
+#include "stdafx.h"
+#include "istool.h"
+#include "StyleTempl.h"
+#include "util.h"
+
+#ifdef _DEBUG
+#undef THIS_FILE
+static char THIS_FILE[]=__FILE__;
+#define new DEBUG_NEW
+#endif
+
+//////////////////////////////////////////////////////////////////////
+// Konstruktion/Destruktion
+//////////////////////////////////////////////////////////////////////
+
+CStyleTempl* CStyleTempl::root = NULL; //root
+
+void CStyleTempl::Init() {
+	new CStyleTempl("advanced");
+	new CStyleTempl("simple");
+	new CStyleTempl("noFrames"); //StyleTemplate für "keineFrames"
+}
+
+CStyleTempl* CStyleTempl::Find(CString xName) {
+	CStyleTempl* sp = root;
+	while (sp) {
+		if (sp->Name == xName) 
+			return sp;
+		sp=sp->next;
+	}
+	return NULL; //darf eigentlich nicht vorkommen
+}
+
+CStyleTempl::CStyleTempl(CString xName)
+{
+	// am Anfang einketten
+	if (root) {
+		root->prev =this;
+	}
+	next = root;
+	prev = NULL;
+	root = this;
+
+	if (xName == "advanced") {
+		Name = xName;
+		VerzTempl   = "adv_verz.html";
+		ProduTempl  = "adv_produkt.html";
+		DetailTempl = "adv_detail.html";
+
+		CartTempl	= "adv_cart.html";
+		Cart2Templ	= "adv_cart2.html";
+		NaviTempl   = "adv_navi.html";
+		OrderTempl  = "adv_order.html";
+		SearchTempl = "adv_suchergebnis.html";
+		NotFoundTempl="adv_notfound.html";
+
+		LoginEingTempl ="adv_login_eing.html";
+		LoginOkTempl   ="adv_login_ok.html";
+		LoginErrTempl  ="adv_login_err.html";
+
+		ErrTempl	   ="adv_err.html";
+		OrderListTempl ="adv_orderlist.html";
+		BestellhinwTempl="adv_bestellhinw.html";
+		MailMTempl ="adv_mail.txt";
+		MailCTempl ="adv_mail.txt";
+
+		RegisterAddFile("iboislog1.gif");
+		RegisterAddFile("iboislog1s.gif");
+
+		dataBase = "liveview.mdb";
+	}
+	else if (xName == "simple") 	{
+		Name = xName;
+		VerzTempl   = "sip_verz.html";
+		ProduTempl  = "sip_produkt.html";
+		DetailTempl = "sip_detail.html";
+
+		CartTempl   = "sip_cart.html";
+		Cart2Templ  = "sip_cart2.html";
+		NaviTempl   = "sip_navi.html";
+		OrderTempl  = "sip_order.html";
+		SearchTempl = "sip_suchergebnis.html";
+		NotFoundTempl="sip_notfound.html";
+
+		LoginEingTempl ="sip_login_eing.html";
+		LoginOkTempl   ="sip_login_ok.html";
+		LoginErrTempl  ="sip_login_err.html";
+
+		ErrTempl	   ="sip_err.html";
+		OrderListTempl ="sip_orderlist.html";
+		BestellhinwTempl="sip_bestellhinw.html";
+
+		MailMTempl ="sip_mail.txt";
+		MailCTempl ="sip_mail.txt";
+
+		dataBase = "liveview.mdb";
+	}
+	else if (xName == "noFrames"){ //Keine Frames, Dateien beginnen mit p_
+		Name = xName;
+		VerzTempl   = "p_verz.html";
+		ProduTempl  = "p_produkt.html";
+		DetailTempl = "p_detail.html";
+
+		CartTempl	= "p_cart.html";
+		Cart2Templ	= "p_cart2.html";
+		NaviTempl   = "p_navi.html";
+		OrderTempl  = "p_order.html";
+		SearchTempl = "p_suchergebnis.html";
+		NotFoundTempl="p_notfound.html";
+
+		LoginEingTempl ="p_login_eing.html";
+		LoginOkTempl   ="p_login_ok.html";
+		LoginErrTempl  ="p_login_err.html";
+
+		ErrTempl	   ="p_err.html";
+		OrderListTempl ="p_orderlist.html";
+		BestellhinwTempl="p_bestellhinw.html";
+
+		MailMTempl ="adv_mail.txt";
+		MailCTempl ="adv_mail.txt";
+
+		RegisterAddFile("iboislog1.gif");
+		RegisterAddFile("iboislog1s.gif");
+
+		RegisterAddFile("p_impressum.html");
+		RegisterAddFile("p_agb.html");
+
+		dataBase = "liveview.mdb";
+	}
+	RegisterFiles();
+}
+
+
+CStyleTempl::~CStyleTempl()
+{
+	if (prev) {
+		prev->next = next;
+	} else 
+		root = next; 
+	if (next) {
+		next->prev = prev;
+	}
+}
+
+void CStyleTempl::RegisterAddFile(CString file)
+{
+	AllFiles.AddTail(file);
+}
+
+void CStyleTempl::RegisterFiles()
+{
+		AllFiles.AddTail(CartTempl);
+		/* Wird sonst 2x kopiert und führt zu Nachfrage ob überschrieben werden soll */
+		if (Cart2Templ != CartTempl) AllFiles.AddTail(Cart2Templ);
+		AllFiles.AddTail(DetailTempl);
+		AllFiles.AddTail(MailCTempl);
+		/* Wird sonst 2x kopiert und führt zu Nachfrage ob überschrieben werden soll */
+		if (MailCTempl != MailMTempl) AllFiles.AddTail(MailMTempl);
+		AllFiles.AddTail(NaviTempl);
+		AllFiles.AddTail(OrderTempl);
+		AllFiles.AddTail(ProduTempl);
+		AllFiles.AddTail(SearchTempl);
+		AllFiles.AddTail(NotFoundTempl);
+		AllFiles.AddTail(VerzTempl);
+		AllFiles.AddTail(LoginEingTempl);
+		AllFiles.AddTail(LoginOkTempl);
+		AllFiles.AddTail(LoginErrTempl);
+		AllFiles.AddTail(ErrTempl);		// cru: neu Meldungsseiten
+		AllFiles.AddTail(dataBase);    // *.mdb-Datei kopieren (für Liveview)
+}
+
+#include "FileOverwriteBox.h"
+void CStyleTempl::CopyFiles(CString srcdir, CString destdir, int css)
+{
+	int overwritemode = -1;
+	POSITION p = AllFiles.GetHeadPosition();
+	CString s;
+	while (p) { 
+		s = AllFiles.GetAt(p);
+		
+		BOOL bCopy = TRUE;
+		CFileFind fftemp;
+		CString destfile = destdir +"\\"+ s;
+		if (fftemp.FindFile(destfile)) 
+		{
+			bCopy = FALSE;
+			if (!((overwritemode == OVERWRITE_ALL) || (overwritemode == OVERWRITE_NONE)))
+			{
+				CFileOverwriteBox box("Datei überschreiben?", "Datei überschreiben?", destfile, &overwritemode);
+				int i = box.DoModal();
+			}
+            if ((overwritemode == OVERWRITE_ALL) || (overwritemode == OVERWRITE_YES)) 
+				bCopy = TRUE;
+			else
+				bCopy = FALSE;
+		}	
+
+		if (bCopy) {
+ 			if(!CopyFile(srcdir +"\\"+ s,destdir +"\\"+ s,FALSE))
+				AfxMessageBox("Datei kann nicht kopiert werden:\n" +
+				srcdir +"\\"+ s,
+				MB_ICONEXCLAMATION);
+		}
+		AllFiles.GetNext(p);
+	}
+	//Wenn Frameslos gewählt css Datei des gewählten Designs zusätzlich kopieren
+	//und umbennenen
+	if (css > 0){
+		CString cssFile;
+		switch (css){
+			case 1:
+				cssFile = "style1.css";
+				break;
+			case 2:
+				cssFile = "style2.css";
+				break;
+			case 3:
+				cssFile = "style3.css";
+				break;
+			case 4:
+				cssFile = "style4.css";
+				break;
+			case 5:
+				cssFile = "style5.css";
+				break;
+			case 6:
+				cssFile = "style6.css";
+				break;
+			default:
+				cssFile = "style1.css";
+				break;
+		}
+		//Kopieren der CSS Datei
+		BOOL bCopy = TRUE; 
+		CFileFind fftemp;
+		CString destfile = destdir +"\\"+ cssFile;
+		if (fftemp.FindFile(destfile)) {
+			bCopy = FALSE;
+			if (!((overwritemode == OVERWRITE_ALL) || (overwritemode == OVERWRITE_NONE)))
+			{
+				CFileOverwriteBox box("Datei überschreiben?", "Datei überschreiben?", destfile, &overwritemode);
+				int i = box.DoModal();
+			}
+            if ((overwritemode == OVERWRITE_ALL) || (overwritemode == OVERWRITE_YES)) 
+				bCopy = TRUE;
+			else
+				bCopy = FALSE;
+		}	
+
+		if (bCopy) {
+ 			if(!CopyFile(srcdir +"\\"+ cssFile,destdir +"\\"+ "style.css",FALSE))
+				AfxMessageBox("Datei kann nicht kopiert werden:\n" +
+				srcdir +"\\"+ cssFile,
+				MB_ICONEXCLAMATION);
+		}
+	}
+
+}
+
+void CStyleTempl::UnRegisterAll()
+{
+	AllFiles.RemoveAll();
+}

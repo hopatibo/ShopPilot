@@ -1,0 +1,516 @@
+#! Bei diesem Programmcode ist Lesbarkeit nicht beabsichtigt. Er wird automatisch durch
+#! ShopPilot erstellt und kann sich jederzeit ändern.
+#! AENDERN SIE AUF KEINEN FALL ETWAS IN DIESEM PROGRAMMCODE !
+#! 
+#! Copyright (c)  2000-2010 by IBO Internet Software, All rights reserved
+#! http://www.shoppilot.de  info@shoppilot.de
+#! Author: Hans Ophüls, Mönchengladbach, Germany
+package Ibostatic;
+use CGI::Carp qw(fatalsToBrowser);
+use DBI;
+
+my $m_bUseModRewrite = !SB_USEMODREWRITE!;
+my $m_bCatNamesInDeeplinks = 0; # !SB_CATNAMESINDEEPLINKS!;
+!STATDIR!
+my $m_strPseudoStatDir = $g_sdirurl;
+my %m_linkbuffer = ();
+my $m_tblSTATICURLS = "!PREFIX!REWRITE";         # Durch dieses Modul erzeugte statische Dateinamen
+my $m_tblSTATICURLSSB = "!PREFIX!STATICURLSSB";     # Vom alten Static Builder "importierte" statische Dateinamen
+
+# Falls Tabelle $m_tblSTATICURLSSB existiert werden diese Links bevorzugt verwendet.
+# Nur falls dort kein Link gefunden wird, oder die Tabelle nicht existiert, werden Links
+# aus $m_tblSTATICURLS zurückgegeben.
+# Somit bleiben die von Suchmaschinen schon indizierten Links erhalten!
+
+use strict;
+
+# Highlighting der Links wenn $m_debug == 1
+my $m_debug = 1;
+my %m_debug_css = (
+    default => 'background-color:black;',
+    old => 'background-color:green;',
+    old_cached => 'background-color:green; border:5px solid red;',
+    new => 'background-color:yellow;',
+    new_cached => 'background-color:yellow; border:5px solid red;',
+);
+my %m_linkbuffer_debug_css = ();
+
+
+=head
+// NEUE Dateien
+CREATE TABLE STATICURLS (
+  ITEMID VARCHAR(40) NOT NULL,
+  PGID INTEGER NOT NULL,
+  SUBPAGE INTEGER NOT NULL,
+  SUBCATID INTEGER NOT NULL,
+  URL VARCHAR(255) NOT NULL,
+  CMD VARCHAR(250) NOT NULL,
+  PRIMARY KEY (ITEMID,PGID,SUBPAGE,SUBCATID,URL),
+  INDEX IDX_CMD (CMD)
+);
+
+// ALTE Dateien
+CREATE TABLE STATICURLSSB (
+  ITEMID VARCHAR(40) NOT NULL,
+  PGID INTEGER NOT NULL,
+  SUBPAGE INTEGER NOT NULL,
+  SUBCATID INTEGER NOT NULL,
+  URL VARCHAR(255) NOT NULL,
+  CMD VARCHAR(250) NOT NULL,
+  PRIMARY KEY (ITEMID,PGID,SUBPAGE,SUBCATID,URL),
+  INDEX IDX_CMD (CMD)
+);
+=cut
+
+
+sub mycreate_mappingtable {
+	if ($main::rawkey == int("!LICENSEKEY2!")) {
+		_create_mappingtable();
+	} else {
+		&syserr("735 Operation not allowed.<br>Notification has been sent to webmaster.\n"); 
+	}
+}
+
+sub make_static {
+    my $str = shift;
+    
+    # Modul deaktiviert oder wird die Seite durch den alten SB aufgerufen?
+    return $str if (!$m_bUseModRewrite);
+    return $str if ($main::session eq '4711471147');
+    return $str if ($main::liveview);
+    
+    my $REGEXPSEARCH  = qq/href\\s*=\\s*"$main::xxpath\\?([^#"]*)(#.*)?"/;
+    
+    my @lines = split("<", $str);
+    
+    foreach my $line (@lines) {
+        if ($line =~ /$REGEXPSEARCH/im) {
+            my $cgiparams = $1;
+            my $anchor = $2;
+            my @params = ();
+            
+            # Sonderbehandlung! Wird benötigt, wenn ssp::pageurl() benutzt wird.
+            if ($1 =~ /^showstatic=(.*\.html)(,(.+))?$/) {
+                push(@params, "showstatic");
+                push(@params, $1);
+                push(@params, $3) if ($3);
+            } else {
+                @params = split(",", $cgiparams);
+            }
+            
+            my $cmd = $params[0];
+            my @p_params = ();
+            
+            my $key_cmd = ''; # Hiernach wird später in den STATICURLS-Tabellen gesucht
+            
+            my $debug_is_cached = 0;
+            my $debug_style = $m_debug_css{default};
+            
+            if ($cmd =~ /^show(\d+)$/) { # Aufruf einer "normalen" Seite
+                my $pgid = int($1);
+                
+                if ($pgid < 1300000000) { # Formulare und Ordner nicht berücksichtigen
+                    my $subpage = int($params[2]);
+                    
+                    $key_cmd = "show$pgid";
+                    
+                    # Bei show-Aufrufen ist der 3. Parameter die subpage!!!
+                    if (length($params[2])) {
+                        $key_cmd .= ",,$subpage";
+                    }
+                    
+                    if (!$m_linkbuffer{$key_cmd}) {
+                        my ($url, $src) = _get_static_url_for_cmd($key_cmd);
+                        if ($url) {
+                            push(@p_params, $url);
+                            $m_linkbuffer{$key_cmd} = $url;
+                            $debug_style = $m_debug_css{$src};
+                            $m_linkbuffer_debug_css{$key_cmd} = $m_debug_css{$src."_cached"};
+                        }
+                    } else {
+                        push(@p_params, $m_linkbuffer{$key_cmd});
+                        $debug_style = $m_linkbuffer_debug_css{$key_cmd};
+                        $debug_is_cached = 1;
+                    }
+                }
+            } elsif ($cmd =~ /^showd(\d+)(!(\d+))?$/) { # Artikeldetailseite
+                my $pgid = int($1);
+                my $subpage = int($3);
+                my $itemid = $params[2];
+                
+                $key_cmd = "showd$pgid!$subpage,,$itemid";
+                
+                if (!$m_linkbuffer{$key_cmd}) {
+                    my ($url, $src) = _get_static_url_for_cmd($key_cmd);
+                    if ($url) {
+                        push(@p_params, $url);
+                        $m_linkbuffer{$key_cmd} = $url;
+                        $debug_style = $m_debug_css{$src};
+                        $m_linkbuffer_debug_css{$key_cmd} = $m_debug_css{$src."_cached"};
+                    }
+                } else {
+                    push(@p_params, $m_linkbuffer{$key_cmd});
+                    $debug_style = $m_linkbuffer_debug_css{$key_cmd};
+                    $debug_is_cached = 1;
+                }
+            } elsif ($cmd eq 'showstatic') {
+                # Das ist eine Sonderbehandlung, falls $ENV{'QUERY_STRING'} benutzt wird (zb durch ssp::pageurl()).
+                # Dort würde ein erzeugter Link so lauten:
+                #  http://.../iboshop.cgi?showstatic=statischerdateiname.html
+                # @params = (
+                #   'showstatic',
+                #   'name_der_statischen_datei.html',
+                #   'p1=p1&p2=p2...' (optional)
+                # )
+                my $dynlink = make_dynamic($params[0] . "=" . $params[1]);
+                
+                # Optionale Paramater anhängen
+                if ($params[2]) {
+                    my @parts = split(",", $dynlink);
+                    while (scalar(@parts) < 4) {
+                        push(@parts, "");
+                    }
+                    push(@parts, $params[2]);
+                    $dynlink = join(",", @parts);
+                }
+                
+                $debug_style = "orange";
+                $line =~ s/$REGEXPSEARCH/style="background-color:$debug_style;" href="$main::xxpath\?$dynlink"/i;
+            }
+            
+            # Ersetzung durchführen falls passender Link in aktueller $line
+            if (scalar(@p_params)) {
+                my $p_paramstring = join("/", @p_params);
+                $p_paramstring .= $anchor if ($anchor);
+                
+                # Highlighting im Debug-Mode
+                my $style = "";
+                if ($m_debug) {
+                    $style = qq| style="$debug_style"|;
+                }
+            
+                # Ersetzung durchführen
+                $line =~ s/$REGEXPSEARCH/$style href="$m_strPseudoStatDir\/$p_paramstring"/img;
+            }
+        }
+    } 
+    
+    return join("<", @lines);
+}
+
+sub make_dynamic {
+    my $query = shift;
+    
+    return $query if (!$m_bUseModRewrite);
+    return $query if ($main::liveview);
+    
+    my $cmd = $query;
+    
+    if ($query =~ /^showstatic=(.*)/) {
+        my $page = $1;
+        my $sql = qq|
+            SELECT CMD FROM $m_tblSTATICURLS WHERE URL='$page' 
+        |;
+        my $ref = $main::dbh->selectall_arrayref($sql);
+        $cmd = "show0"; # Falls nichts gefunden: Startseite anzeigen
+        if ($ref) {
+            if (scalar(@$ref)) {
+                $cmd = $ref->[0]->[0];
+            }
+        }
+    }
+    
+    return $cmd;
+}
+
+sub _get_static_url_for_cmd {
+    my $cmd = shift;
+    my $subcatid = $main::gsubcat_selected; # Momentan zugewiesener Subkatalog
+    
+    return ("", "") if ($main::liveview);
+    
+    my $sql = qq|
+        SELECT URL,'new' FROM $m_tblSTATICURLS WHERE CMD='$cmd'
+    |;
+    my $ref = $main::dbh->selectall_arrayref($sql);
+    if ($ref) {
+        if (scalar(@$ref)) {
+            return ($ref->[0]->[0], $ref->[0]->[1]);
+        }
+    }
+    
+    return ('','');
+}
+
+# Rückgabe der statischen URLs per variablen Filterkriterien
+sub _get_static_urls_for_item {
+    my $pParams = shift;
+    my @result = ();
+    
+    return @result if (!$pParams);
+    return @result if ($main::liveview);
+    
+    my @where;
+    
+    if (defined $pParams->{itemid}) {
+        push(@where, "ITEMID='".main::qdb($pParams->{itemid})."'");
+    }
+    
+    if (defined $pParams->{pgid}) {
+        my $pgid = int($pParams->{pgid});
+        push(@where, "PGID=".($pgid || "0"));
+    }
+    
+    if (defined $pParams->{subcatid}) {
+        my $subcatid = int($pParams->{subcatid});
+        push(@where, "SUBCATID=".($subcatid || "-1"));
+    }
+    
+    if (defined $pParams->{subpage}) {
+        my $subpage = int($pParams->{subpage});
+        push(@where, "SUBPAGE=".($subpage || "0"));
+    }
+    
+    # Mindestens eine Bedingung ist Pflicht.
+    if (scalar(@where)) {
+        my $wherestr = join(" AND ", @where);
+        my $sql = qq|
+            SELECT ITEMID,PGID,SUBCATID,SUBPAGE,URL,CMD,'old' FROM $m_tblSTATICURLSSB WHERE $wherestr 
+            UNION
+            SELECT ITEMID,PGID,SUBCATID,SUBPAGE,URL,CMD,'new' FROM $m_tblSTATICURLS WHERE $wherestr 
+        |;
+        my $ref = $main::dbh->selectall_arrayref($sql);
+        if ($ref) {
+            for (my $i = 0; $i < scalar(@$ref); $i++) {
+                push(@result, {
+                    itemid      => $ref->[$i]->[0],
+                    pgid        => $ref->[$i]->[1],
+                    subcatid    => $ref->[$i]->[2],
+                    subpage     => $ref->[$i]->[3],
+                    url         => $m_strPseudoStatDir . "/" . $ref->[$i]->[4],
+                    cmd         => $ref->[$i]->[5],
+                    src         => $ref->[$i]->[6]
+                });
+            }
+        } else {
+            main::syserr("Error in 'Ibostatic::_get_static_urls_for_item': " . $main::dbh->errstr);
+        }
+    }
+    
+    return @result;
+}
+
+sub _url_encode {
+    my $str = shift;
+    $str = _rtb($str);
+    $str =~ s/([^A-Za-z0-9])/sprintf("%%%02X", ord($1))/seg;
+    return $str;
+}
+
+sub _url_decode {
+    my $str = shift;
+    $str =~ s/\%([A-Fa-f0-9]{2})/pack('C', hex($1))/seg;
+    return $str;
+}
+
+sub _rtb {
+	my $x = $_[0];
+    $x =~ s/%([a-fA-F0-9][a-fA-F0-9])/pack("C",hex($1))/eg;
+    $x =~ s/&#([0-9][0-9][0-9]);/pack("C",$1)/eg;  ## z.B. &#228; -> ä
+	$x=~s/&uuml;/ü/g;$x=~s/&Uuml;/Ü/g;$x=~s/&auml;/ä/g;
+	$x=~s/&Auml;/Ä/g;$x=~s/&ouml;/ö/g;$x=~s/&Ouml;/Ö/g;
+	$x=~s/&szlig;/ß/g;
+	$x=~s/&nbsp;/ /g;
+	$x =~ s/<[^>]*>//g; ##HTML entf.
+	return $x;
+}
+
+sub _trans {
+  my $x = shift;
+  my ($out,$i,$l,$c);
+  $x=~s/%0D%0A/<br>/g;
+  $x=~s/%22/&quot;/g;	## HTTP Source
+  $x=~s/%26/&amp;/g;	## HTTP Source
+  $x=~s/%3C/&lt;/g;     ## HTTP Source
+  $x=~s/%3E/&gt;/g;     ## HTTP Source
+  $x =~ s/%([a-fA-F0-9][a-fA-F0-9])/pack("C",hex($1))/eg;
+  $l = length($x);
+  for ($i=0;$i<=$l;++$i) {
+    $c =substr($x,$i,1);
+	if (ord($c) >= 128) { $out=$out . "&#".ord($c).";"; } else { $out = $out . $c;}}
+  return $out;
+}
+
+# Neuanlage der Linktabelle
+sub _create_mappingtable {
+    my $dbh = $main::dbh;
+    my $STATICURLS = $m_tblSTATICURLS;
+    my $PAGE = "PAGE";
+    my $ITEM = "ITEM";
+    my %urls = ();
+    
+    require "Ibosb.pm"; ## wegen _rtb2
+    
+    print "Content-type: text/html\n\n";
+    print qq|<html>
+        <head>
+            <title>ShopPilot Static Builder - ModRewrite-Version</title>
+            <style type="text/css">
+                html, body, td { font-family:Arial, sans-serif; }
+            </style>
+        </head>
+        <body>
+    |;
+	print "<h1>ShopPilot Static Builder - ModRewrite-Version</h1>\n";
+
+    $dbh->do("DELETE FROM $STATICURLS;");
+
+    my %pages;
+    my %items;
+
+    print "<h2>Reading pages...</h2>\n";
+    my $ref = $dbh->selectall_arrayref(qq|SELECT PGID,PPGID,TITLE,DESCR FROM $PAGE;|);
+    foreach my $pg (@$ref) {
+        $pages{$pg->[0]} = {
+            pgid => $pg->[0],
+            ppgid => $pg->[1],
+            title => $pg->[2] || $pg->[3] ,
+            filename => '',
+            cmd => "show".$pg->[0],
+        };
+    }
+    
+    print "<h2>Reading items...</h2>\n";
+    $ref = $dbh->selectall_arrayref(qq|SELECT ITEMID,PGID,DESCR FROM $ITEM;|);
+    foreach my $item (@$ref) {
+        $items{$item->[0].",".$item->[1]} = {
+            itemid => $item->[0],
+            pgid => $item->[1],
+            title => $item->[2],
+            filename => $item->[2],
+            cmd => "showd".$item->[1]."!0,,".$item->[0],
+        };
+    }
+    
+    my $itemsOK = 0;
+    my $itemsERR = 0;
+    my $pagesOK = 0;
+    my $pagesERR = 0;
+    
+    print "<h2>Storing pages...</h2>\n";
+    foreach my $pgid (keys(%pages)) {
+        if ($pgid < 1300000000) {
+            my $pPageData = $pages{$pgid};
+            
+            _create_mappingtable_fill_filename($pPageData, \($pPageData->{filename}), \%pages);
+            
+            $pPageData->{filename} = lc(_rtb($pPageData->{filename}));
+            
+            $pPageData->{filename} =~ s/ä/ae/ig;
+            $pPageData->{filename} =~ s/Ä/Ae/ig;
+            $pPageData->{filename} =~ s/ö/oe/ig;
+            $pPageData->{filename} =~ s/Ö/Oe/ig;
+            $pPageData->{filename} =~ s/ü/ue/ig;
+            $pPageData->{filename} =~ s/Ü/Ue/ig;
+            $pPageData->{filename} =~ s/ß/ss/ig;
+            
+            $pPageData->{filename} =~ s/[^a-zA-Z0-9\/]+/-/ig;
+            
+            $pPageData->{oldsb} = rtb2($pPageData->{title});
+            
+            $pPageData->{filename} = $pPageData->{oldsb};
+            
+            if (!defined $urls{$pPageData->{filename}}) {
+                $urls{$pPageData->{filename}} = 1;
+            } else {
+                $urls{$pPageData->{filename}} = $urls{$pPageData->{filename}}+1;
+                $pPageData->{filename} .= "-" . ($urls{$pPageData->{filename}}-1);
+            }
+            if (!$dbh->do("INSERT INTO $STATICURLS (CMD,URL) VALUES ".
+	            "('$pPageData->{cmd}', '$pPageData->{filename}" . ".html');")) {
+                print "$pgid couldnt be inserted - ".$main::dbh->errstr."<br>\n";
+                $pagesERR++;
+            } else {
+                $pagesOK++;
+            }
+        }
+    }
+
+    print "<h2>Storing items...</h2>\n";
+    foreach my $key (keys(%items)) {
+        my $pItemData = $items{$key};
+        
+        $pItemData->{filename} = lc(_rtb($pItemData->{filename}));
+        
+        $pItemData->{filename} =~ s/ä/ae/ig;
+        $pItemData->{filename} =~ s/Ä/Ae/ig;
+        $pItemData->{filename} =~ s/ö/oe/ig;
+        $pItemData->{filename} =~ s/Ö/Oe/ig;
+        $pItemData->{filename} =~ s/ü/ue/ig;
+        $pItemData->{filename} =~ s/Ü/Ue/ig;
+        $pItemData->{filename} =~ s/ß/ss/ig;
+        
+        $pItemData->{filename} =~ s/[^a-zA-Z0-9]+/-/ig;
+        
+        $pItemData->{oldsb} = rtb2($pItemData->{title});
+        
+        $pItemData->{filename} = $pItemData->{oldsb};
+        
+        if ($m_bCatNamesInDeeplinks) {
+            $pItemData->{filename} = $pages{$pItemData->{pgid}}->{filename} . "/" . $pItemData->{filename};
+        }
+        
+        if (!defined $urls{$pItemData->{filename}}) {
+            $urls{$pItemData->{filename}} = 1;
+        } else {
+            $urls{$pItemData->{filename}} = $urls{$pItemData->{filename}}+1;
+            #print "Correcting: <br>" . $pItemData->{filename} . "<br>" . $pItemData->{filename} . "-" . ($urls{$pItemData->{filename}}-1) . "<br>\n";
+            $pItemData->{filename} .= "-" . ($urls{$pItemData->{filename}}-1);
+        }
+        if (!$dbh->do("INSERT INTO $STATICURLS (CMD,URL) VALUES ".
+            "('$pItemData->{cmd}', '$pItemData->{filename}" . ".html');")) {
+            print "$key for cmd ".$pItemData->{cmd}." couldnt be inserted - ".$main::dbh->errstr."<br>\n";
+            $itemsERR++;
+        } else {
+            $itemsOK++;
+        }
+    }
+    $dbh->do("COMMIT TRANSACTION;");
+    $dbh->disconnect();
+    
+    print "<h2>Done!</h2>\n";
+    print qq|
+        <table border="0" cellspacing="2pt">
+        <tr><td>Seiten:</td><td>$pagesOK ok</td><td>$pagesERR errors</td></tr>
+        <tr><td>Artikel:</td><td>$itemsOK ok</td><td>$itemsERR errors</td></tr>
+        </table>
+    |;
+    print "</body></html>";
+}
+
+# Dateiname rekursiv aufbauen
+sub _create_mappingtable_fill_filename {
+    my $pPageData = shift;
+    my $pFileNameOut = shift;
+    my $pPages = shift;
+    my $level = shift;
+    
+    return if ($pPageData->{pgid} > 1300000000);
+    
+    my $str = $pPageData->{title};
+    if ($$pFileNameOut) {
+        die "err ~ $$pFileNameOut ~ " . $pPageData->{pgid} . ' ~ ' . $pPageData->{ppgid} if (!$str);
+        $$pFileNameOut = $str . "/" . $$pFileNameOut;
+    } else {
+        $$pFileNameOut = $str;
+    }
+        
+    if (!$level) {
+        ## Startseite, Formulare und Ordner nicht in Kategoriepfad aufnehmen.
+        if ($pPageData->{ppgid} > 0 && $pPageData->{ppgid} < 1300000000) {
+            _create_mappingtable_fill_filename($pPages->{$pPageData->{ppgid}}, $pFileNameOut, $pPages, $level+1)
+        }
+    }
+}
+
+return 1;

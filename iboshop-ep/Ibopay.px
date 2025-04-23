@@ -1,0 +1,1065 @@
+#! Bei diesem Programmcode ist Lesbarkeit nicht beabsichtigt. Er wird automatisch durch
+#! ShopPilot erstellt und kann sich jederzeit ändern.
+#! AENDERN SIE AUF KEINEN FALL ETWAS IN DIESEM PROGRAMMCODE !
+#! 
+#! Copyright (c)  2000-2024 by IBO. All rights reserved
+#! http://www.shoppilot.de  info@shoppilot.de
+#! Author: Hans Ophüls, Mönchengladbach, Germany
+$sandbox="!PPSANDBOX!";
+sub format_textmail {
+my $atype = $_[0];
+$customername = $FORM{$pf_Anrede}." ".$FORM{$pf_Vorname}." ".$FORM{$pf_Name};
+$customer  = $FORM{$pf_Firma}."\n".$customername . "\n"; 
+$customer .= $FORM{$pf_Strasse} ."\n";
+$customer .= $FORM{$pf_LKZ}." ".$FORM{$pf_PLZ}." ".$FORM{$pf_Ort}."\n";
+$customer .= "eMail: ". $FORM{$pf_eMail}."\n";
+if ($FORM{$pf_Telefon}) {
+$customer .= "Tel.: ". $FORM{$pf_Telefon}."\n";
+}
+if ($FORM{$pf_Fax}) {
+$customer .= "Fax: ". $FORM{$pf_Fax}."\n";
+}
+my @article_list;
+my @raw_article_list;
+$log2 = ",$atype"; 
+$sum=0; $count=0;
+my $order = sprintf("%-12.12s %-30.30s %4.4s %12.12s %12.12s\n",lang::get("TEXT006"),lang::get("TEXT007"),lang::get("TEXT008"),lang::get("TEXT009"),lang::get("TEXT010"));
+for ($i=0; $i <= $#product_id;++$i) {
+my $z, $ch;
+if (length($czusatz1[$i]) > 1) {$z =  " " . &rtb($czusatz1[$i]);}
+if (length($czusatz2[$i]) > 1) {$z .= " " . &rtb($czusatz2[$i]);}
+$ch =""; if (length($chdesc[$i]) > 1) {$ch = &rtbbr($chdesc[$i]) . " ";}
+$z = "" if ("!HIDEPROPERTYTEXT!" > 0);
+my @myi =  &createcolumns($product_id[$i] . $czusatz1id[$i] . $czusatz2id[$i] . $z,12);
+$zi=""; 
+if ( "!ZUSATZINMAIL!"  && (length($czusatztext[$i]) > 2)) {
+$zi = " -- " . &rtb($czusatztext[$i]);}
+my @myb =  &createcolumns($ch . &rtbbr($cdesc[$i]) . $zi,30);
+my @mya =  &createcolumns($product_cnt[$i],4);
+my @mye =  &numbercolumns(&fpm($compute_price[$i]),12);
+my @myg =  &numbercolumns(&fpm($compute_price[$i]*$product_cnt[$i]),12);
+my $cp;
+if (defined &Callback::modify_history_price) {
+$cp = &Callback::modify_history_price($i,$#product_cnt);
+} else {
+$cp = $compute_price[$i];
+}
+$log2 .= ",$raw_product_id[$i],$product_cnt[$i],$cp,$cart_custp[$i]";
+foreach my $n (@extorderposname) {
+my $m = "ccartident_$n";
+$log2 .= "," . quotl($$m[$i]);
+}
+my $artikel=$PIDS_SUBITEM{$product_id[$i]}; 
+if (length($artikel) == 0) {$artikel = $product_id[$i];} 
+$article_list[$i] = $artikel; 	
+$raw_article_list[$i] = $raw_product_id[$i];
+$count += $product_cnt[$i];
+$followup  = 1; $lc = 0;
+while ($followup) {
+$followup  = 0;
+if ($#myi >= $lc) {
+$order .= sprintf "%-12.12s ",$myi[$lc]; $followup  = 1;
+} else {$order .=	sprintf "%12.12s ","";}
+if ($#myb >= $lc) {
+$order .= sprintf "%-30.30s ",$myb[$lc]; $followup  = 1;
+} else {$order .=	sprintf "%30.30s ","";}
+if ($#mya >= $lc) {
+$order .= sprintf "%4.4s ",$mya[$lc]; $followup  = 1;
+} else {$order .=	sprintf "%4.4s ","";}
+if ($#mye >= $lc) {
+$order .= sprintf "%12.12s ",$mye[$lc]; $followup  = 1;
+} else {$order .=	sprintf "%12.12s ","";}
+if ($#myg >= $lc) {
+$order .= sprintf "%12.12s",$myg[$lc]; $followup  = 1;
+} else {$order .=	sprintf "%12.12s","";}
+$order .=	sprintf("\n");
+++$lc;
+}
+}
+$order .= sprintf("%50s------------------------\n","");
+if (($zwischensumme > 0.001)) { 
+my @rb = &numbercolumns(&fpm($zwischensumme),12);
+$order .= sprintf("%61.61s %-12.12s\n",lang::get("TEXT218"),$rb[0]);
+if ($rb[1]) {$order .= sprintf("%61.61s %-12.12s\n","",$rb[1]);}
+$order .= sprintf("%50s------------------------\n","");
+}
+if (defined &Callback::invoice_addpos_mail) {
+my @extra = &Callback::invoice_addpos_mail();
+my @ek = &numbercolumns(&fpm($extra[0]),12);
+$order .= sprintf("%61.61s %-12.12s\n",$extra[1],$ek[0]);
+if ($ek[1]) {$order .= sprintf("%61.61s %-12.12s\n","",$ek[1]);}
+}
+if (($rabattbetrag < -0.001) || ($h_rabatt_immer_anz > 0)) { 
+my @rb = &numbercolumns(&fpm($rabattbetrag),12);
+$order .= sprintf("%61.61s %-12.12s\n",lang::get("TEXT012"),$rb[0]);
+if ($rb[1]) {$order .= sprintf("%61.61s %-12.12s\n","",$rb[1]);}
+}
+if (($myrabattbetrag < -0.001) || ($h_rabatt_immer_anz > 0)) { 
+my @rb = &numbercolumns(&fpm($myrabattbetrag),12);
+$order .= sprintf("%61.61s %-12.12s\n",lang::get("TEXT220"),$rb[0]);
+if ($rb[1]) {$order .= sprintf("%61.61s %-12.12s\n","",$rb[1]);}
+}
+if (($minderbetrag > 0.001) || ($h_minderk_immer_anz > 0)) {
+my @vb = &numbercolumns(&fpm($minderbetrag),12);
+$order .= sprintf("%61.61s %-12.12s\n",lang::get("TEXT216"),$vb[0]);
+if ($vb[1]) {$order .= sprintf("%61.61s %-12.12s\n","",$vb[1]);}
+}
+if (($versandbetrag > 0.001) || ($h_versandk_immer_anz > 0)) {
+my @vb = &numbercolumns(&fpm($versandbetrag),12);
+$order .= sprintf("%61.61s %-12.12s\n",lang::get("TEXT011"),$vb[0]);
+if ($vb[1]) {$order .= sprintf("%61.61s %-12.12s\n","",$vb[1]);}
+}
+if (($zahlkosten != 0) || ($h_zahlungsk_immer_anz > 0)) { 
+my @zk = &numbercolumns(&fpm($zahlkosten),12);
+$order .= sprintf("%61.61s %-12.12s\n",lang::get("TEXT217"),$zk[0]);
+if ($zk[1]) {$order .= sprintf("%61.61s %-12.12s\n","",$zk[1]);}
+}
+if (defined &Callback::invoice_addpos_mail) {
+my @extra = &Callback::invoice_addpos_mail();
+my @ek = &numbercolumns(&fpm($extra[0]),12);
+$order .= sprintf("%61.61s %-12.12s\n",$extra[1],$ek[0]);
+if ($ek[1]) {$order .= sprintf("%61.61s %-12.12s\n","",$ek[1]);}
+}
+$order .= sprintf("%50s------------------------\n","");
+my @rb = &numbercolumns(&fpm($cp_sumto_netto),12);
+$order .= sprintf("%61.61s %-12.12s\n",lang::get("TEXT219"),$rb[0]);
+if ($rb[1]) {$order .= sprintf("%61.61s %-12.12s\n","",$rb[1]);}
+if (($cp_taxtotals[0] > 0.001) || ($h_ust_immer_anz > 0)) { 
+my @ub = &numbercolumns(&fpm($cp_taxtotals[0]),12);
+if ($g_val_add_tax[0]) {
+$order .= sprintf("%53.53s (%4.1f%%) %-12.12s\n",lang::get("TEXT013"),$g_val_add_tax[0],$ub[0]);
+}
+if ($ub[1]) {$order .= sprintf("%61.61s %-12.12s\n","",$ub[1]);}
+}
+if (($cp_taxtotals[1] > 0.001) || ($h_ust_immer_anz > 0)) { 
+my @ub = &numbercolumns(&fpm($cp_taxtotals[1]),12);
+if (!UST2!) {
+$order .= sprintf("%53.53s (%4.1f%%) %-12.12s\n",lang::get("TEXT013"),$g_val_add_tax[1],$ub[0]);
+}
+if ($ub[1]) {$order .= sprintf("%61.61s %-12.12s\n","",$ub[1]);}
+}
+if (($cp_taxtotals[2] > 0.001) || ($h_ust_immer_anz > 0)) { 
+my @ub = &numbercolumns(&fpm($cp_taxtotals[2]),12);
+if (!UST3!) {
+$order .= sprintf("%53.53s (%4.1f%%) %-12.12s\n",lang::get("TEXT013"),$g_val_add_tax[2],$ub[0]);
+}
+if ($ub[1]) {$order .= sprintf("%61.61s %-12.12s\n","",$ub[1]);}
+}
+$order .= sprintf("%50s------------------------\n","");
+my @su = &numbercolumns(&fpm($cp_sumto),12);
+$order .= sprintf("%12.12s %-32.32s %3d %11s %-12.12s\n","",lang::get("TEXT214"),$count,lang::get("TEXT215"),$su[0]);
+if ($su[1]) {$order .= sprintf("%61.61s %-12.12s\n","",$su[1]);}
+return $order;
+} 
+sub do_order {
+my $do_order_silent = $_[0]; 
+my $actiontemplate = $_[1];  
+my $create_no_user = $_[2];  
+my $no_mails = $_[3]; 
+my $atype = $_[4] || "0";    
+my $xmltemplate;
+plog "D,do_order: $do_order_silent $actiontemplate\n";
+if ($do_order_silent && length($actiontemplate)) {
+$xmltemplate = "$catalog_home/$actiontemplate";
+} elsif (length($h_bestelldaten_vorl)) {
+$xmltemplate = "$catalog_home/$h_bestelldaten_vorl";
+}
+if (!get_cart() && !$do_order_silent) { 
+plog "E,",$log1,$log2,"\n";
+message(lang::get("TEXT001"). " (727)",lang::get("TEXT002"),0);
+}
+readCatalog("",$prodlist_sql,2);
+my $file = "$catalog_home/$h_cust_ack";
+my $zahlart;
+if ($gzahlungsart_selected == $unknown) {$zahlart = 1;}
+else {$zahlart = $gzahlungsart_index;}
+plog "D,$pgid,do_order $zahlungssystem[$zahlart] $mailtemplates[$zahlart]\n";
+read_sspfile("stdcart.ipl");
+calculateInvoice(); 
+my $order = format_textmail($atype); # Textmail und Identifier für Textmail u.a. wg. $log2 immer erzeugen
+$sumto2dec = sprintf("%.2f",$cp_sumto); 
+if (!$do_order_silent) { 
+if (!initpayment()) {return;}
+}
+plog "D, Order-Zahlungsart: pgid:$pgid index:$gzahlungsart_index system:$zahlungssystem[$gzahlungsart_index]\n";
+if (!length($my_kundennr) && ("!KUNDEAUTO!") && !$create_no_user) {
+require "Ibouser.pm";
+$my_kundennr = writeUser(); # Werte aus Formular eintragen
+}
+if(defined(&Callback::before_process_order_template)) {
+&Callback::before_process_order_template();
+}
+my $cart="$temp_cart_dir/$key";
+openCart("<", $cart); 
+my @clines = <CART>; closeCart();
+if(defined(&Callback::modify_order_cart)) {
+if (&Callback::modify_order_cart(\@clines)) {
+openCart(">", $cart) 
+||  main::syserr("1168 $cart doesn't exist and I can`t create it $!\n"); 
+foreach my $line (@clines) {
+print CART "$line";
+}
+closeCart();
+sleep(3);
+}
+}
+my $temp_atype = cart_read_var('atype');
+if (($atype==0) && ($temp_atype==100)) {
+$atype = 100; #AT_OFFER Angebot
+$no_mails = 1; # Keine Mails senden
+}
+my $carttext = join("\n",@clines);
+$FORM{$pf_adsource} = $g_adsource;
+$gOrderId = logOrder($my_kundennr,$h_id,get_subcat(),$key,"FORM",$atype,$carttext);
+if (length($mailtemplates[$zahlart]) > 3) {
+$file = $catalog_home .  "/" . $mailtemplates[$zahlart];
+}
+@c_alines =();
+if ($file =~ /\.htm?/i)  { 
+$gm_clines_html = 1;
+push(@c_alines,"MIME-Version: 1.0\nContent-Type: text/html;\n\n");
+} else {
+$gm_clines_html = 0;
+push(@c_alines,"\n"); 
+}
+myshowcart($file,'','',"c_alines",'','',!$gm_clines_html);
+$file = "$catalog_home/$h_merch_ack";
+@m_alines =(); 
+if ( $file =~ /\.htm?/i)  { 
+$gm_alines_html = 1;
+push(@m_alines,"MIME-Version: 1.0\nContent-Type: text/html;\n\n");
+} else {
+$gm_alines_html = 0;
+push(@m_alines,"\n"); 
+}
+myshowcart($file,'','',"m_alines",'','',!$gm_alines_html);
+if (length($h_merch_ack2) > 1) {
+$file = "$catalog_home/$h_merch_ack2";
+@m_a2lines =();
+if ( $file =~ /\.htm?/i)  { 
+$gm_2alines_html = 1;
+push(@m_a2lines,"MIME-Version: 1.0\nContent-Type: text/html;\n\n");
+} else {
+$gm_2alines_html = 0;
+push(@m_a2lines,"\n"); 
+}
+myshowcart($file,'','',"m_a2lines",'','',!$gm_a2lines_html);
+}
+if ( length($xmltemplate) ) {
+my $xmlflag = 0;
+if ($xmltemplate =~ /.xml$/) {$xmlflag = 1;}
+myshowcart($xmltemplate,'','',"m_xmlalines",$xmlflag);
+}
+if(defined(&Callback::after_process_order_template)) {
+my $i;
+for ($i=0; $i <= $#m_xmlalines; ++$i) {
+$m_xmlalines[$i] = subst_form_ident($m_xmlalines[$i],$order,$customername,$customer,$zahlungsdaten,$h_name,$h_zusatz,0,$h_url,$h_impressum);
+}
+&Callback::after_process_order_template("main::m_xmlalines",$temp_cart_dir);
+}
+foreach $i (@extordername) { 
+$log1 .= "," . quotl($FORM{$i});
+}
+if ($do_order_silent != 1) {
+message(lang::get("TEXT004"),lang::get("TEXT003"),1,1);
+}
+updateOrder($gOrderId,$my_kundennr,$h_id,get_subcat(),$key,"FORM",$atype);
+$my_subcatid  = $my_subcatid || "-1";
+$log1 .= ",$h_id,$my_kundennr,$my_subcatid"; 
+$FORM{'transactionid'} = $rawkey;
+$FORM{$pf_OrderId} = $gOrderId;
+if (!$no_mails) {
+my $c_mailtext;
+foreach $ln (@c_alines) {
+$ln = subst_form_ident($ln,$order,$customername,$customer,$zahlungsdaten,$h_name,$h_zusatz,$gm_clines_html,$h_url,$h_impressum);
+$c_mailtext .= $ln;
+}
+$_ = $h_csubj;	domacro(0,-1);	$h_csubj = $_; # macros durchführen wg. Sprachabhängigkeit  
+mailto($FORM{$pf_eMail},$h_emailreply,$c_mailtext,$h_csubj,$h_emailreply);
+my $m_mailtext;	
+foreach $ln (@m_alines) {
+$ln = subst_form_ident($ln,$order,$customername,$customer,$zahlungsdaten,$h_name,$h_zusatz,$gm_alines_html,$h_url,$h_impressum);
+$m_mailtext .= $ln;
+}
+$_ = $h_msubj;	domacro(0,-1);	$h_msubj = $_; # macros durchführen wg. Sprachabhängigkeit  
+mailto($h_email,$FORM{$pf_eMail},$m_mailtext,$h_msubj,$FORM{$pf_eMail});
+$m_mailtext = "";
+if (length($h_merch_ack2) > 1) {
+foreach $ln (@m_a2lines) {
+$ln = subst_form_ident($ln,$order,$customername,$customer,$zahlungsdaten,$h_name,$h_zusatz,$gm_a2lines_html,$h_url,$h_impressum);
+$m_mailtext .= $ln;
+}
+mailto($h_email2,$FORM{$pf_eMail},$m_mailtext,$h_msubj,$h_emailreply);
+}
+}
+my $xmlstring;
+if (length($xmltemplate)) {
+$xmlstring = join("",@m_xmlalines);
+$xmlstring = subst_form_ident($xmlstring,$order,$customername,$customer,$zahlungsdaten,$h_name,$h_zusatz,1,$h_url,$h_impressum);
+$xmlstring = quotl($xmlstring);
+}
+$xmlstring = ",$xmlstring";   
+my $testmode = 0;
+if ($FORM{$pf_Vorname} =~ /^test/i) {
+$testmode  = 1;
+}
+my $zusatz;  
+my %KNOWNFIELDS = {}; 	
+$KNOWNFORMFIELDS{$pf_Anrede} = 1;	$KNOWNFORMFIELDS{$pf_Vorname} = 1;	$KNOWNFORMFIELDS{$pf_Name} = 1;
+$KNOWNFORMFIELDS{$pf_Firma} = 1;	$KNOWNFORMFIELDS{$pf_Strasse} = 1;	$KNOWNFORMFIELDS{$pf_PLZ} = 1;
+$KNOWNFORMFIELDS{$pf_Ort} = 1;     $KNOWNFORMFIELDS{$pf_eMail} = 1;	$KNOWNFORMFIELDS{$pf_Telefon} = 1;
+$KNOWNFORMFIELDS{$pf_Fax} = 1; 	$KNOWNFORMFIELDS{$pf_zahlung} = 1;	$KNOWNFORMFIELDS{$pf_LKZ} = 1;
+$KNOWNFORMFIELDS{$pf_Konto} = 1;   $KNOWNFORMFIELDS{$pf_BLZ} = 1; 	$KNOWNFORMFIELDS{$pf_KNr} = 1;
+$KNOWNFORMFIELDS{$pf_KGesellschaft} = 1; $KNOWNFORMFIELDS{$pf_GMonat} = 1; $KNOWNFORMFIELDS{$pf_GJahr} = 1;
+$KNOWNFORMFIELDS{'send'} = 1;
+foreach $i (@extusername) { 
+$KNOWNFORMFIELDS{$i} = 1;
+}
+my $k = 0;
+foreach $k (keys(%FORM)) { 
+if (!defined $KNOWNFORMFIELDS{$k}) {
+if ((length($FORM{$k})>0) && ($k !~ /_required/i)) {
+$zusatz .= "|$k = " . rtb($FORM{$k}) . "|";
+}
+}
+}
+$log1 .= ",";
+if (length($zusatz) > 0) { $log1 .= quotl($zusatz); }
+my $favorder = 1;
+if ($my_ivalue{'NOFAVORDER'} > 0) {$favorder = 0;} 
+if ("!LICENSEKEY!" != 0) {plog "X,",$log1 . "," . $gOrderId . $xmlstring . $log2,"\n";}
+else {plog "I,",$log1 . "," . $gOrderId . $xmlstring . $log2,"\n";}
+if (1) { # war früher !$no_mails, aber mit Mails hat das ja hier nichts zu tun
+if ($atype != 100) { # kein Angebot AT_OFFER
+if ((defined $my_ivalue{'XCBUDGET'}) && length($my_ivalue{'XCBUDGET'}) ) {
+$my_ivalue{'XCBUDGET'} = get_db_user_value('XCBUDGET',$my_kundennr);
+my $new = $my_ivalue{'XCBUDGET'} - $cp_sumto_netto; 
+exec_sql_log("UPDATE $t_usr SET XCBUDGET = '$new' WHERE KUNDENNR  = '$my_kundennr'");  	
+readUser("","",$my_kundennr);
+cart_user(0);
+}
+}
+$input =""; 
+for ($i=0; $i <= $#product_id;++$i) {
+$input .= "$raw_product_id[$i]=1&"; 
+if ($atype != 100) { # kein Angebot AT_OFFER
+if ($favorder) {
+my $storeitemid = $product_id[$i];
+if ($storeitemid ne $chitid[$i]) {
+$storeitemid = $chitid[$i];
+} 
+writeFavorite($my_kundennr,$storeitemid,$h_id,get_subcat());
+}
+}
+my $cp;
+if (defined &Callback::modify_history_price) {
+$cp = &Callback::modify_history_price($i,$#product_cnt);
+} else {
+$cp = $compute_price[$i];
+}
+my ($descr,$vdescr);
+if (length($chdesc[$i])) {
+$vdescr = $cdesc[$i];
+$descr = $chdesc[$i];
+} else {
+$descr = $cdesc[$i];
+}
+logOrderItem($raw_product_id[$i],$key,$product_cnt[$i],$cp,$gOrderId, $i, $descr, $vdescr,$custsatz[$i]);
+if ($atype != 100) { # kein Angebot AT_OFFER
+my $lbsauto = "cexLBSAUTO";
+if ((!$testmode) && (@$lbsauto[$i]=~ /[-|\d]+/)) { 
+foreach my $ex (@extitemname) {
+if ($ex eq "LBSAUTO") { 
+update_item($ex,-$product_cnt[$i],$raw_product_id[$i],$t_item,1); 
+if (defined &Callback::short_stock_warning) {
+&Callback::short_stock_warning($raw_product_id[$i],$product_cnt[$i],$i);
+}
+}
+}
+foreach my $ex (@extsitemname) { 
+if ($ex eq "LBSAUTO") { 
+update_item($ex,-$product_cnt[$i],$raw_product_id[$i],$t_sitm,1); 
+if (defined &Callback::short_stock_warning) {
+&Callback::short_stock_warning($raw_product_id[$i],$product_cnt[$i],$i);
+}
+}
+}
+}
+if ($product_id[$i] =~ /^$KZGS/) {
+my ($islimited) = split(":",$PIDS_STAFM2{$product_id[$i]});
+if ($islimited > 0) {
+update_item("STAFP2",-1,$raw_product_id[$i],$t_item,1); 
+}			
+}
+}
+}
+foreach my $ex (@extitemname) {
+if ($ex eq "ESDFILE") { 
+cart_put_formvars("pay");
+}
+}
+my $i = $my_ivalue{'XCCLEAR'};
+if ( ($my_ivalue{'XCCLEAR'} ) || (!DELWK! > 0) ) {
+mydelwk(1);  
+}
+} 
+killOldCarts();
+}
+sub createcolumns {
+my @collines;
+@words = split(/ /,$_[0]);
+my $fl = ""; 
+my $l = 0;
+foreach $w (@words) {
+$l = $l  + length($w) + 1;
+if ($l > ($_[1] + 1)) {
+push (@collines,$fl);
+$fl=""; $l = length($w) + 1;
+}
+$fl.= "$w ";
+}
+$fl =~ s/ $//; 
+push (@collines,$fl); return @collines;
+}
+sub numbercolumns {
+my @nclines;
+my ($s,$w,$nw);
+my $fs = ($_[1] - 12). "s"; 
+my @rw = split(/ /,$_[0]);
+my @words;
+foreach $w (@rw) { if ($w =~/[\w\$€,\.\d]/) {push(@words,$w);}}
+foreach $w (@words) {
+$_= $w;
+if (/[,\.\d]{3}/) { 
+$s .= sprintf("%8s",$w);
+} else { if (($nw%2)==0) {
+$s .= sprintf("%-4s%" . $fs,$w,""); 
+} else {
+$s .= sprintf("%4s%" . $fs,$w,""); 
+}
+} ++$nw; if  (($nw%2)==0) { push (@nclines,$s); $s ="";} 
+} 
+if  ($nw==1) {$s2 = sprintf("%4s","") . $s; push (@nclines,$s2)}; 
+return @nclines;
+}
+sub TesteKarte {
+my $card_num  = $_[0];	my $card_type = $_[1];
+if ($card_num eq "") {return 0;} $card_num =~ tr/0-9 -/0-9/d;  
+if ($card_num =~ /\D{1,}?/) { return 0;} 
+my $card_len = length($card_num);
+unless (($card_type eq 'MasterCard' &&  $card_len == 16)  
+||  ($card_type eq 'Visa' && ($card_len == 13 || $card_len == 16))
+||  ($card_type eq 'American Express'   &&  ($card_len == 15))
+||  ($card_type eq 'Diners' && ($card_len == 14))
+||  ($card_type eq 'JCB' && ($card_len == 15 || $card_len == 16 ))
+)
+{return 0;}
+$prefix_type{'51'} = 'MasterCard'; $prefix_type{'52'} 	= 'MasterCard'; $prefix_type{'53'} 	= 'MasterCard';
+$prefix_type{'54'} = 'MasterCard'; $prefix_type{'55'}	= 'MasterCard'; $prefix_type{'4'} 	= 'Visa';
+$prefix_type{'34'} = 'American Express';  $prefix_type{'37'} = 'American Express';
+$prefix_type{'30'} = 'Diners';	$prefix_type{'36'} = 'Diners'; $prefix_type{'38'} = 'Diners';
+$prefix_type{'3'} =  'JCB';	$prefix_type{'2131'} =  'JCB';	$prefix_type{'1800'} =  'JCB';
+if 	($card_type eq 'MasterCard'){$card_prefix = substr($card_num, 0, 2);}      
+elsif($card_type eq 'Visa'){$card_prefix = substr($card_num, 0, 1);}
+elsif($card_type eq 'American Express') {$card_prefix = substr($card_num, 0, 2);}            	
+elsif($card_type eq 'Diners') {$card_prefix = substr($card_num, 0, 2);}
+elsif($card_type eq 'JCB')  {
+$card_prefix = substr($card_num, 0,1); 
+if ( $prefix_type{$card_prefix} eq $card_type) {goto ok;} 
+$card_prefix = substr($card_num, 0,4);
+}
+if ($prefix_type{$card_prefix} ne $card_type) { return 0; }
+ok:
+$weight = 2;$sum = 0;
+for ($i = $card_len - 2; $i >= 0; $i--) 
+{	$curr_digit = substr($card_num, $i, 1);  
+$product = $weight * $curr_digit; $ones= chop($product);$sum += $ones + $product;			
+$weight = $weight % 2 + 1;}   
+if (substr($card_num, $card_len - 1, 1) == (10 - ($sum % 10)) % 10) {return 1;}
+return 0;
+}
+sub checkcallback { 
+$timekey = (time()%9000) + 1000; 
+plog "D, checkcallback:|$pgid|$ENV{'REQUEST_METHOD'}\n";
+if ($ENV{'REQUEST_METHOD'} eq 'GET') {
+if  ($pgid eq 'ok4389') { 
+my $key = int($rawkey); 
+plog "D, iclear: $QUERY\n";
+$QUERY =~ s/orderok4389,//;	
+my @pairs =  split( /&/, $QUERY);
+foreach $p (@pairs) {
+($name,$val) =  split(/=/,$p);
+$val =~ tr/+/ /; 
+$val = &retrans($val); 
+$val =~ tr/,/ /;         
+$val =~ tr/\"/\'/;       
+$ICFORM{$name} = $val; 
+}
+if ($ICFORM{'Status'} eq 'failed') {
+message(lang::get("TEXT150"),lang::get("TEXT151"),0,1);
+exit;
+}
+$key = $ICFORM{'?BasketID'};
+my @t = split(/p/,$key);
+$key = $t[0];
+my $cart=$temp_cart_dir . "/" . $key;
+plog "D, iclear: $cart\n";
+refresh_form($cart); 
+if ($t[1] != $FORM{'_timekey_'}) {
+message(lang::get("TEXT150"),lang::get("TEXT151"),0,1);
+exit;
+}
+($FORM{$pf_Name},$FORM{$pf_Vorname},$FORM{$pf_Firma},$lfirma2,$FORM{$pf_Strasse},$FORM{$pf_PLZ},$FORM{$pf_Ort},
+$FORM{$pf_LKZ},$FORM{$pf_Telefon},$FORM{$pf_eMail})=split(/::/,$ICFORM{'Lieferadresse'});
+($FORM{'icName'},$FORM{'icVorname'},$FORM{'icFirma'},
+$kfirma2,$FORM{'icStrasse'},$FORM{'icPLZ'},
+$FORM{'icOrt'},$FORM{'icLKZ'},$FORM{'icTelefon'})=split(/::/,$ICFORM{'Kundenadresse'});
+}
+!EXTERNALS_GET_CALLBACK! 
+elsif  ($pgid eq 'ok5382') { 
+my $key = int($rawkey); 
+my @t = split(/p/,$key);
+$key = $t[0];
+my $cart=$temp_cart_dir . "/" . $key;
+plog "D, mpay24: $cart $prod $poffs\n";
+if ($poffs eq 'ERROR') {exit;}
+refresh_form($cart); 
+$FORM{$pf_zahlung} = "KKarte-mpay24";
+$FORM{$pf_KGesellschaft} = "$prod Status:$poffs"; 
+}
+elsif  ($pgid eq 'ok9228') {
+my $key = int($rawkey); 
+my $cart=$temp_cart_dir . "/" . $key;
+plog "D, saferpay: $cart $prod\n";
+refresh_form($cart); 
+$FORM{$pf_zahlung} = "KKarte-saferpay";
+}
+!SAFERPAYHI1!
+else { 
+if (defined &Callback::epms_checkcallback) {
+&Callback::epms_checkcallback($pgid, 'get');
+}
+my $key = int($rawkey); 
+my $cart=$temp_cart_dir . "/" . $key;
+plog "D,33 refresh_form: $QUERY\n"; 
+refresh_form($cart);
+}	
+}	
+else {
+if ($ENV{'REQUEST_METHOD'} eq 'POST')  {
+if ($pgid =~/^ok2202=/) { 
+plog "D, worldpay: $FORM{'cartId'}, $FORM{'transStatus'}, $FORM{'_timekey_'}, $FORM{'MC_timekey'}\n";
+if ($FORM{'transStatus'} eq 'Y') { 
+my $cart = $temp_cart_dir . "/" . int($FORM{'cartId'});
+$key = int($FORM{'cartId'}); 
+$rawkey = $FORM{'cartId'}; 
+refresh_form($cart); 
+undef $cart_prod_count; 
+undef $gsubcat_selected; 
+plog "D, worldpay2: $FORM{'cartId'}, $FORM{'transStatus'}, $FORM{'_timekey_'}, $FORM{'MC_timekey'}\n";
+if ($FORM{'_timekey_'} != $FORM{'MC_timekey'}) {
+message(lang::get("TEXT150"),lang::get("TEXT151"),0,1);
+exit;
+}	
+$FORM{$pf_zahlung} = "KKarte-worldpay";
+} else {
+message(lang::get("TEXT150"),lang::get("TEXT151"),0,1);
+exit;
+}
+} 
+elsif ($pgid =~/^ok3791/) { 
+my $key = int($rawkey); 
+my $cart=$temp_cart_dir . "/" . $key;
+plog "D, paypal: $key, $FORM{'item_number'}, $FORM{'payment_status'}, $FORM{'payer_email'}, $FORM{'payer_id'}, $FORM{'payment_date'}\n";
+print "content-type: text/plain\n\n";
+$input .= '&cmd=_notify-validate';
+require LWP::UserAgent;
+my $ua = LWP::UserAgent->new(
+ssl_opts => {
+SSL_version => 'SSLv23:!SSLv3:!SSLv2',
+}
+);
+my $url = "https://ipnpb.paypal.com/cgi-bin/webscr";
+if (length($sandbox)) {
+$url = "https://ipnpb.sandbox.paypal.com/cgi-bin/webscr";
+}
+my $req = new HTTP::Request 'POST',$url;
+$req->content_type('application/x-www-form-urlencoded');
+$req->content($input);
+my $res = $ua->request($req);
+if (defined &Callback::external_payment_response) {
+&Callback::external_payment_response(
+'paypal',
+{ 
+notification        => $input,
+validation_response => $res
+}
+);
+} 
+if ($res->is_error) {
+message("PayPal Message", "HTTP-Error " . $res->status_line,0,1);
+exit;
+}
+elsif ($res->content eq 'VERIFIED') {
+if ($FORM{'payment_status'} ne 'Completed') {
+message("PayPal Message","Payment not completed: " . $FORM{'payment_status'} ,0,1);
+exit;
+}
+if (scalar(stat($cart))) { 
+refresh_form($cart); 
+undef $cart_prod_count; 
+$FORM{$pf_zahlung} = "PayPal";
+$FORM{'PayPalItemNumber'} = $FORM{'item_number'};
+$FORM{'PayPalInfos'} = join ("\n", map {"$_=$FORM{$_}"} sort keys %FORM);
+}
+{
+my $paypalsum = sprintf("%.02f", $FORM{mc_gross});
+my $sum = cart_read_var('PayPalSum'); 
+$sum = sprintf("%.02f",$sum);
+if (cart_read_var('PayPalTransactionStatus') eq $FORM{'txn_id'}) {
+exit; 
+}
+if ($sum != $paypalsum) {
+cart_write_var('PayPalTransactionStatus', "Paid price ($paypalsum) does not match ($sum)!");
+my $msubj = "PayPal: Moeglicher Betrugsversuch festgestellt / possible fraud detected!";
+my $mtext = "Der bei PayPal bezahlte Betrag ($paypalsum) entspricht nicht dem zu zahlenden Betrag ($sum)!\nZu zahlender Preis: $sum\nBei PayPal bezahlter Preis: $paypalsum\n\n";
+$mtext .= "--- PayPal Verify Data: \n";
+foreach my $key (sort(keys(%FORM))) {
+$mtext .= "- $key: " . $FORM{$key} . "\n";
+}
+mailto($h_email,$h_email,$mtext,$msubj,$h_email);
+} else {
+cart_write_var('PayPalTransactionStatus',$FORM{'txn_id'});
+}
+}
+}
+else {
+message("PayPal Message", "Transaction not verified",0,1);
+exit;
+}
+!APOSTO_CODE_CHECKCALLBACK!
+!TC2_CODE_CHECKCALLBACK!
+} elsif ($pgid =~/^tcGetOrderInfo/) { 
+plog "D, telecash callback GetOrderInfo ($FORM{tcphTransactionID},$FORM{tcphMerchantID}};\n";
+my $cart = $temp_cart_dir . "/" . int($FORM{tcphTransactionID});
+$key = int($FORM{tcphTransactionID}); 
+refresh_form($cart); 
+undef $cart_prod_count;
+my $sum=get_wktotalsum();
+$sum = sprintf("%.02f",$sum);
+print "Content-type: text/html\n\n";
+print "tcphOrderDescription=\"!TC_INFOTEXT!\"\n";
+plog "tcphOrderDescription=\"!TC_INFOTEXT!\"\n";
+print "tcphAmount=\"$sum\"\n";
+plog "tcphAmount=\"$sum\"\n";
+print "tcphCurrency=\"!PSCCURENCY!\"\n";
+plog "tcphCurrency=\"!PSCCURENCY!\"\n";
+print "tcphDeliveryType=\"!TC_DELIVERYTYPE!\"\n";
+plog "tcphDeliveryType=\"!TC_DELIVERYTYPE!\"\n";
+exit;
+} elsif ($pgid =~/^tcNotifyShop/) { 
+plog "D, telecash callback NotifyShop ($FORM{tcphTransactionID},$FORM{tcphMerchantID},$FORM{tcphResultCode}};\n";
+if ($FORM{tcphResultCode} ne 'OK') {				
+my $error_url = "$xxpath?!TC_ERRORPAGE!,$key";
+print "Content-type: text/html\n\n";
+print "tcphMerchantID=\"$FORM{tcphMerchantID}\"\n";
+plog "tcphMerchantID=\"$FORM{tcphMerchantID}\"\n";
+print "tcphNotifyResultCode=\"OK\"\n"; 
+plog "tcphNotifyResultCode=\"OK\"\n";
+print "tcphAnswerPageTemplateURL=\"$error_url\"\n";
+plog "tcphAnswerPageTemplateURL=\"$error_url\"\n";
+exit;
+}
+my $cart = $temp_cart_dir . "/" . int($FORM{tcphTransactionID});
+$key = int($FORM{tcphTransactionID}); 
+refresh_form($cart); 
+undef $cart_prod_count;
+get_cart();
+my $thankyou_url = "$xxpath?!TC_THANKYOUPAGE!,$key";
+print "Content-type: text/html\n\n";
+print "tcphMerchantID=\"$FORM{tcphMerchantID}\"\n";
+plog "tcphMerchantID=\"$FORM{tcphMerchantID}\"\n";
+print "tcphNotifyResultCode=\"OK\"\n";
+plog "tcphNotifyResultCode=\"OK\"\n";
+print "tcphAnswerPageTemplateURL=\"$thankyou_url\"\n";
+plog "tcphAnswerPageTemplateURL=\"$thankyou_url\"\n";
+return 1; 
+!SUEW_CODE_CALLBACK!
+!PAYMORROW_CALLBACK! 
+!EXTERNALS_CALLBACK! 
+}	else {  
+!PAYPAL_EXPRESS_PAYMENT!
+if (defined &Callback::epms_checkcallback) {
+&Callback::epms_checkcallback($pgid, 'post');
+}
+$input .= "&_timekey_=$timekey";
+plog "D,22 cart_form\n";
+cart_form(); 
+return 0;
+}
+}
+}	 
+}
+sub initpayment {
+my ($rc, $code, $msg, $r_amount, $r_currency);
+my $mid		 = '!PSCMERCHID!';
+my $config	 = '!PSCCONFDIR!';
+my $currency = '!PSCCURENCY!';
+my $zsid = $zahlungssystem[$gzahlungsart_index];
+if (($pgid ne "ok7845") && (($zsid == 7845)
+|| ($zsid == 7844))) {
+require Paysafe;
+my $psckey = $key ."p" . $timekey;
+my $okurl  = "$script_home/!IBOSHOP!?orderok7845,$psckey";
+my $nokurl = "$script_home/!IBOSHOP!?ordernok7845,$psckey";
+($rc, $code, $msg) = Paysafe::create_disposition($mid, $psckey, $sumto2dec,
+$currency, $okurl, $nokurl, $config);
+if ($rc == 2) {
+&ack_sys_err("not ok 1\n  (Error " . $code . ": " . $msg .")\n $mid, $psckey, $sumto2dec, $currency, $okurl, $nokurl, $config "); 
+} 
+if ($zahlungssystem[$gzahlungsart_index] == 7845) {
+$pstr ="https://customer.cc.at.paysafecard.com/psccustomer/GetCustomerPanelServlet?" .
+"mid=$mid&mtid=$psckey&amount=$sumto2dec&currency=$currency";
+} else { 
+$pstr ="https://194.196.196.243/psccustomer/GetCustomerPanelServlet?" .
+"mid=$mid&mtid=$psckey&amount=$sumto2dec&currency=$currency";
+} 
+system("!PERL! paycheck.pl $psckey > /dev/null 2>&1 &");
+plog "D, paysafe: wait for check disposition state\n";
+print "Content-type: text/html\n";
+print "Location:  $pstr\n\n";
+return 0;
+}
+if (($pgid ne "ok5382") && ($zsid == 5382)) {
+my $mpaykey = $key;
+my $parameter = "OPERATION=SELECTPAYMENT&SPID=!ICSHOPID!&TID=$mpaykey";
+my $pstr ="https://www.mpay24.com/bin/at/etpv1?$parameter";
+if (length($h_bestelldaten_vorl)) {
+$xmlstring = join('',@m_xmlalines);
+$xmlstring = subst_form_ident($xmlstring,$order,$customername,$customer,$zahlungsdaten,$h_name,$h_zusatz,1,$h_url,$h_impressum);
+$xmlstring =~s/,/\\,/g; 
+$xmlstring =~s/\n//g;   
+}
+my $xd=$temp_cart_dir . "/" . "mxd$mpaykey.xml";
+open(MXD, ">$xd") || &ack_sys_err("5382 $xd can't create xml file in $script_home/$temp_cart_dir $!\n"); 
+print MXD $xmlstring;
+close MXD;
+plog "D, mpay24: $pstr\n";
+print "Content-type: text/html\n";
+print "Location:  $pstr\n\n";
+return 0;
+}
+if (($pgid ne "ok4389") && ($zsid == 4389)) {
+my $iclearkey = $key . "p" . $timekey;
+my $net = $h_ust_netto_preise;
+my $cp;
+my $artikel;
+for ($i=0; $i <= $#product_id;++$i) {
+if (defined &Callback::modify_iclear_price) {
+$cp = &Callback::modify_iclear_price($i,$#product_cnt);
+} else {
+$cp = $compute_price[$i];
+}
+if ($net)  {
+$netto = $cp;
+$brutto = $cp * (1 + $custsatz[$i]/100);
+} else {
+if ($cp) {$netto = $cp / (1 + $custsatz[$i]/100);}
+else {$netto = 0;}
+$brutto = $cp;
+}
+plog "D,ICLEAR: $compute_price[$i] $brutto $netto \n";
+my $tmp = $cdesc[$i];
+$tmp=~tr/\n\r/ /;
+$artikel .= sprintf("%s::%s::%d::%.4f::%.4f::%.2f:::",$tmp,$raw_product_id[$i],$product_cnt[$i],$netto,$brutto,$custsatz[$i]);
+}
+if (($rbrutto < -0.001) || ($h_rabatt_immer_anz > 0)) { ++$i;
+$artikel .= sprintf("%s::%s::%d::%.4f::%.4f::%.2f:::",lang::get("TEXT012"),"_r1",1,$rnetto,$rbrutto,$g_val_add_tax[0]);
+}
+if (($minderbetrag > 0.001) || ($h_minderk_immer_anz > 0)) { ++$i;
+$artikel .= sprintf("%s::%s::%d::%.4f::%.4f::%.2f:::",lang::get("TEXT216"),"_m1",1,$mnetto,$mbrutto,$g_val_add_tax[0]);
+}
+if (($versandbetrag > 0.001) || ($h_versandk_immer_anz > 0)) { ++$i;
+$artikel .= sprintf("%s::%s::%d::%.4f::%.4f::%.2f:::",lang::get("TEXT011"),"_v1",1,$vnetto,$vbrutto,$g_val_add_tax[0]);
+}
+if (($zahlkosten != 0) || ($h_zahlungsk_immer_anz > 0)) { ++$i;
+$artikel .= sprintf("%s::%s::%d::%.4f::%.4f::%.2f:::",lang::get("TEXT217"),"_z1",1,$znetto,$zbrutto,$g_val_add_tax[0]);
+}
+$artikel = urlencode($artikel);
+my $parameter = "ShopID=!ICSHOPID!&BasketID=$iclearkey&Currency=$currency&ProductIndex=$i&Products=$artikel";
+my $pstr ="https://www.iclear.de/servlets/BuyToolUniversal2e?$parameter";
+plog "D, iclear: $pstr\n";
+print "Content-type: text/html\n";
+print "Location:  $pstr\n\n";
+return 0;
+}
+my $spaccountid = $h_XSPACCOUNTID || '!SPACCOUNTID!';
+my $spcurrency = $h_XSPCURRENCY || '!PSCCURENCY!';
+my $spdescription = $h_XSPDESCRIPT || '!SPDESCRIPTION!';
+my $scriptlink =  "$script_home/!IBOSHOP!";
+my $sec_scriptlink =  "$sec_script_home/!IBOSHOP!";
+my $spccname = $h_XSPCCNAME || '!SPCCNAME!';
+my $spautoclose = $h_XSPAUTOCLOSE || '!SPAUTOCLOSE!';
+!SAFERPAYHI2!
+my $zsid = $zahlungssystem[$gzahlungsart_index];
+if ( ($pgid ne "ok9228")&& (($zsid == 9228) || ($zsid == 9229)) ) {
+my ($spacountid,$saferpayPath) = split(":",'!SPACCOUNTID!');
+if (!length($saferpayPath)) {
+$saferpayPath = "/usr/local/saferpay/";
+}
+my ($scriptlink,$backlink,$successlink);
+if (!$secure) {
+$scriptlink =  "$script_home/!IBOSHOP!";
+$backlink = "$scriptlink?showidfr,$key,";
+$successlink = "$scriptlink?orderok9228,$key,";
+}		
+else {
+$scriptlink =  "$sec_script_home/!IBOSHOP!";
+$backlink = "$scriptlink?sshowidfr,$key,";
+$successlink = "$scriptlink?orderok9228,$key,$secflag,";
+}
+my $pstr;
+if ($zsid == 9228) {
+require soplex::saferpay::MessageFactory;
+my $MF = soplex::saferpay::MessageFactory->new();
+$MF->Open($saferpayPath);
+my %sphash = (DELIVERY => "no",
+AMOUNT => $sumto2dec*100,
+CURRENCY => '!PSCCURENCY!',
+DESCRIPTION => '!SPDESCRIPTION!',
+SUCCESSLINK => $successlink,
+BACKLINK => $backlink,
+FAILLINK => $backlink,
+ACCOUNTID => $spacountid,
+ALLOWCOLLECT => "no",
+CCCVC => "yes",
+ORDERID => $key);
+if (length("!SPAUTOCLOSE!") > 0) {		
+$sphash{'AUTOCLOSE'} = '!SPAUTOCLOSE!';
+}
+if (length("!SPSTYLING!") > 0) {
+my @pairs = split('&',"!SPSTYLING!");
+foreach my $p (@pairs){
+my ($name,$value) = split('=',$p);
+$sphash{$name} = $value;						
+}
+}
+my $MO = $MF->CreatePayInit(%sphash);
+$pstr = $MO->GetURL();
+}
+if ($zsid == 9229) {
+require Win32::OLE;
+my $MF = Win32::OLE->new("Saferpay.MessageFactory");			
+$MF->Open($saferpayPath);
+$PayInit = $MF->CreatePayInit();
+$PayInit->SetAttribute("DELIVERY", "no");
+$PayInit->SetAttribute("AMOUNT", $sumto2dec*100);
+$PayInit->SetAttribute("CURRENCY", '!PSCCURENCY!');
+$PayInit->SetAttribute("ACCOUNTID", $spacountid);
+$PayInit->SetAttribute("DESCRIPTION",'!SPDESCRIPTION!');
+$PayInit->SetAttribute("SUCCESSLINK", $successlink);
+$PayInit->SetAttribute("BACKLINK", $backlink);
+$PayInit->SetAttribute("FAILLINK", $backlink);
+$PayInit->SetAttribute("ALLOWCOLLECT", "no");
+$PayInit->SetAttribute("CCCVC","yes");
+$PayInit->SetAttribute("ORDERID", $key);
+if (length("!SPAUTOCLOSE!") > 0) {		
+$PayInit->SetAttribute("AUTOCLOSE",'!SPAUTOCLOSE!');
+}
+$pstr = $PayInit->GetURL(); 			
+}		
+print "Content-type: text/html\n";
+print "Location:  $pstr\n\n";
+return 0;
+}
+if (($pgid eq "nok7845") && (($zahlungssystem[$gzahlungsart_index] == 7845)
+|| ($zahlungssystem[$gzahlungsart_index] == 7844))) {
+message(lang::get("TEXT150"),lang::get("TEXT151"),0,1);
+exit;
+}
+if (($pgid eq "ok7845") && (($zahlungssystem[$gzahlungsart_index] == 7845)
+|| ($zahlungssystem[$gzahlungsart_index] == 7844))) {
+require Paysafe;
+($rc, $code, $msg, $sumto2dec, $currency, $state) = Paysafe::get_disposition_state ($mid, $rawkey, $config);
+plog "D,$paycheck paysafe: get_disposition_state: $rc, $code, $msg, $sumto2dec, $currency, $state \n";
+if (!$rc) {
+if ($state eq 'X') { 
+return; 
+}
+if ($state eq 'C') { 
+return; 
+}
+if ($state eq 'D') { 
+($rc, $code, $msg) = Paysafe::execute_debit($mid, $rawkey, $sumto2dec,$currency,1, $config);
+plog "D,$paycheck paysafe: execute_debit: $rc, $code, $msg\n";
+if (($rc == 2) && !$paycheck) {
+&ack_sys_err("not ok 2\n  (Error " . $code . ": " . $msg .")\n  $mid, $key, $sumto2dec, $currency, 1, $config"); 
+}
+$zahlungsdaten .= " (transaction-id: $rawkey)"; 
+return 1; 
+}
+}
+return 0; 
+}
+if ((!($pgid =~/^ok2202=/)) && ($zahlungssystem[$gzahlungsart_index] == 2202)) {
+plog "D, worldpay\n";
+print "Content-type: text/html\n\n";
+my $wpdesc = $FORM{'worldpaydesc'} || "!WPDESC!";
+my $wpcurrency = $FORM{'worldpaycurrency'} || "EUR"; 
+my $posturl = "!WPPOSTURL!" || 'https://select.worldpay.com/wcc/purchase'; 
+my $pt = qq|
+<html>
+<head>
+<meta HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<title>Transfer to WorldPay</title>
+<script type="text/javascript" language="JavaScript">
+function DoSubmit() {
+document.formwp.submit();
+}
+</script>
+</head>
+<body OnLoad=DoSubmit()>
+<p>Sie werden bald weitergeleitet ... zu WorldPay<p>
+<p>You are forwarded soon ... to WorldPay</p>
+<form Name="formwp" action="$posturl" method=post>
+<input type=hidden name="instId" value="!WPINSTID!">
+<input type=hidden name="cartId" value="$key">
+<input type=hidden name="MC_timekey" value="$timekey">
+<input type=hidden name="amount" value="$sumto2dec">
+<input type=hidden name="currency" value="$wpcurrency">
+<input type=hidden name="desc" value="$wpdesc">
+<input type=hidden name="testMode" value="!WPMODE!">
+<input type=hidden name="email" value="$FORM{$pf_eMail}">
+<input type=hidden name="name" value="$FORM{$pf_Vorname} $FORM{$pf_Name}">
+<input type=hidden name="address" value="$FORM{$pf_Strasse}\n$FORM{$pf_PLZ} $FORM{$pf_Ort}">
+<input type=hidden name="country" value="$FORM{$pf_LKZ}">
+<input type=hidden name="lang" value="$FORM{'worldpaylang'}">
+<noscript><input type=submit value="Go"></noscript> 
+</form></p>
+</body>
+</html>|;
+print $pt;
+return 0;
+}
+if (($pgid ne "ok3791") && (($zahlungssystem[$gzahlungsart_index] == 3791) ||
+($zahlungssystem[$gzahlungsart_index] == 233791)) ) {
+plog "D, paypal\n";
+my $ppbusiness = "!PPBUSINESS!";
+my $ppdescr = "!PPDESCR!";
+my $ppreturn = "!PPRETURN!";
+my $ppcancel_return = "!PPCANCEL_RETURN!";
+my $ppcurrency = "!PPCURRENCY!";
+my $item_number = transactionid_create();
+if ($zahlungssystem[$gzahlungsart_index] == 233791) { 
+my $id = $zahlungssystemid[$gzahlungsart_index];
+$ppbusiness = $ZS{$id}[0];		
+$ppdescr = $ZS{$id}[1];
+$ppreturn = $ZS{$id}[2];
+$ppcancel_return = $ZS{$id}[3];
+$ppcurrency = $ZS{$id}[4];
+}
+if ($ppreturn =~ /^\d+$/ ) { 
+$ppreturn = "$xxpath?show$ppreturn,$key,,,";
+} else { 
+$ppreturn = "$catalog_abs/$ppreturn";
+}
+if ($ppcancel_return =~ /^\d+$/ ) { 
+$ppcancel_return = "$xxpath?show$ppcancel_return,$key,,,";
+} else { 
+$ppcancel_return = "$catalog_abs/$ppcancel_return";
+}
+my	$strVorname	 = $FORM{'LVORNAME'} || $FORM{'LVorname'} || $FORM{$pf_Vorname};
+my	$strNachname = $FORM{'LNAME'}    || $FORM{'LName'}    || $FORM{$pf_Name};
+my	$strStrasse  = $FORM{'LSTRASSE'} || $FORM{'LStrasse'} || $FORM{$pf_Strasse};
+my	$strPLZ		 = $FORM{'LPLZ'}     || $FORM{$pf_PLZ};
+my	$strOrt	 	 = $FORM{'LORT'}     || $FORM{'LOrt'}     || $FORM{$pf_Ort};
+my	$strLKZ		 = $FORM{'LLKZ'}     || $FORM{$pf_LKZ};
+print "Content-type: text/html\n\n";
+my ($testmode,$body,$button);
+if (length($sandbox)) {
+$body = "<body>";
+$button = "<input type=submit value=Go>";
+$testmode = "<input type=hidden name=ipn_test value=1>";
+} else {
+$body = "<body OnLoad=DoSubmit()>";
+$button = "<noscript><input type=submit value=Go></noscript>";
+$testmode = "";
+}		
+cart_write_var('PayPalSum', $sumto2dec);
+my $pt = qq|
+<html>
+<head>
+<meta HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<title>Transfer to PayPal</title>
+<script type="text/javascript" language="JavaScript">
+function DoSubmit() {
+document.formpp.submit();
+}
+</script>
+</head>
+$body
+<p>Sie werden bald weitergeleitet ... zu PayPal<p>
+<p>You are forwarded soon ... to PayPal</p>
+<form name="formpp" action="https://www.$sandbox\paypal.com/cgi-bin/webscr" method=post>
+<input type=hidden name="cmd" value="_xclick">
+$testmode
+<input type=hidden name="business" value="$ppbusiness">
+<input type=hidden name="payer_email" value="$FORM{$pf_eMail}">
+<input type=hidden name="item_name" value="$ppdescr">
+<input type=hidden name="item_number" value="$item_number">
+<input type=hidden name="amount" value="$sumto2dec">
+<input type=hidden name="no_shipping" value="1">
+<input type=hidden name="rm" value="2">
+<input type="hidden" name="return" value="$ppreturn">
+<input type="hidden" name="cancel_return" value="$ppcancel_return">
+<input type=hidden name="notify_url" value="!XXPATH!?orderok3791,$key">
+<input type=hidden name="currency_code" value="$ppcurrency">
+<input type="hidden" name="address_override" value="1">
+<input type="hidden" name="first_name" value="$strVorname">
+<input type="hidden" name="last_name" value="$strNachname">
+<input type="hidden" name="address1" value="$strStrasse">
+<input type="hidden" name="zip" value="$strPLZ">
+<input type="hidden" name="city" value="$strOrt">
+<input type="hidden" name="country" value="$strLKZ">
+<input type="hidden" name="custom" value="$my_kundennr"> 
+$button
+</form></p>
+</body>
+</html>|;
+print $pt;
+return 0;
+}
+!APOSTO_CODE_INITPAYMENT!
+#!APOSTO_INFOTEXT!
+!TC2_CODE_INITPAYMENT!
+!TC_CODE_INITPAYMENT!
+!SUEW_CODE_INITPAYMENT!
+!PAYMORROW_INITPAYMENT!
+!EXTERNALS_INITPAYMENT!
+if (defined &Callback::epms_initpayment) {
+return &Callback::epms_initpayment($pgid, $zsid);
+}
+return 1;
+}
+sub urlencode {
+my $url = $_[0];
+my $metachars = quotemeta( ';,/?\|=+)(*&^%$#@!~`:');
+$url =~ s/([$metachars\"\'\x80-\xFF])/"%" . uc(sprintf("%2.2x",ord($1)))/eg;
+$url =~ s/ /\+/g;
+return $url;
+}
+sub transactionid_create {
+my $time = time;
+return $key . substr($time, length($time) - 5, 5);
+}
+sub transactionid_split {
+my $id = shift; # Sessionid+Timekey
+my $sessionid = -1;
+my $timekey = -1;
+if ($id =~ /^(\d+)(\d{5})$/) {
+$sessionid = $1;
+$timekey = $2;
+}
+return ($sessionid, $timekey);
+}
+return 1;

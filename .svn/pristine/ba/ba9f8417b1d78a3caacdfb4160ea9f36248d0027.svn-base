@@ -1,0 +1,13 @@
+SCC = This is a Source Code Control file
+
+[spadmin.dsp]
+SCC_Aux_Path = "\\Ruth\work\vssdata"
+SCC_Project_Name = "$/enterprise/ep2/ep2-VC7/spadmin", HKABAAAA
+
+[spadmin.dsw]
+SCC_Aux_Path = "\\Ruth\work\vssdata"
+SCC_Project_Name = "$/enterprise/ep2/ep2-VC7/spadmin", HKABAAAA
+
+[SPAdmin.vcproj]
+SCC_Aux_Path = "\\Mars\work\vssdata"
+SCC_Project_Name = "$/enterprise/ep2/ep2-VC7/spadmin", ZLABAAAA

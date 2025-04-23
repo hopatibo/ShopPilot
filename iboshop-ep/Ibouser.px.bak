@@ -1,0 +1,1186 @@
+#! Bei diesem Programmcode ist Lesbarkeit nicht beabsichtigt. Er wird automatisch durch
+#! ShopPilot erstellt und kann sich jederzeit ändern.
+#! AENDERN SIE AUF KEINEN FALL ETWAS IN DIESEM PROGRAMMCODE !
+#! 
+#! Copyright (c)  2000-2024 by IBO, All rights reserved
+#! http://www.shoppilot.de  info@shoppilot.de
+#! Author: Hans Ophüls, Mönchengladbach, Germany
+sub udcmain {
+my $pgid    = $_[0];
+my $found;
+my $cmd;
+require "Ibocart.pm"; 
+$cmd = get_udform($pgid);
+if (length($cmd)) {
+if (check_required($pgid)) {
+&$cmd($pgid,$key,$prod);  
+}
+} else { 
+ack_sys_err("ud-command not found: $pgid\n");
+}
+}
+sub get_udform {
+my $pgid = int($_[0]);
+my $sqlstr = qq{SELECT TYPE, PGID, MAIL_SUBJ, MERCH_MTEMPL, CUST_MTEMPL, NEXTPGID ,UDC,
+ATYPE,ATEMPL,CAPTCHA FROM $t_udform WHERE PGID = $pgid };
+
+$sth=$dbh->prepare($sqlstr);
+$sth->{'ChopBlanks'} =1;
+$res  = $sth->execute();
+my $found = 0;
+while ((@token) = $sth->fetchrow_array()) {
+$found = 1;
+$f_pgid{$token[0]}= $token[1];
+$f_mail_subj{$token[0]}= $token[2];
+$f_merch_mtempl{$token[0]}= $token[3];
+$f_cust_mtempl{$token[0]}= $token[4];
+$f_nextpgid{$token[0]}= $token[5];
+$f_udc{$token[0]}= $token[6]; 
+$f_atype{$token[0]} = $token[7];
+$f_atempl{$token[0]} = $token[8];
+$f_captcha{$token[0]} = $token[9];
+
+}
+if ($found) {return $f_udc{0};} 
+else  {return "";}
+}
+
+sub check_required {
+my $pgid = $_[0];
+my $email_required = $pf_eMail . "_required";
+if (defined $FORM{_CHECK}) {
+if ($FORM{_CHECK} eq "1") {
+CheckZahlungsdaten();
+}
+}
+if (defined &Callback::check_udc_action) {
+my %userdefinedErrors = &Callback::check_udc_action($pgid);
+foreach my $error (keys(%userdefinedErrors)) {
+$ERR_MESSAGE{$error} = $userdefinedErrors{$error};
+}
+}
+if ($ENV{'REQUEST_METHOD'} ne 'POST') {
+$ERR_MESSAGE{_error} = ""; 
+}
+
+
+if ( ((length($FORM{$email_required})) || (length($FORM{$pf_eMail}))) && !length($ERR_MESSAGE{$pf_eMail} )) {
+if (!CheckEmail($FORM{$pf_eMail})) {
+plog "E,021,",$log1,$log2,"\n";
+$ERR_MESSAGE{$pf_eMail} = lang::get("TEXT021");
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT001"),lang::get("TEXT021"),0);
+}
+}
+}
+
+
+if (($f_captcha{0} || length($FORM{'captcha_required'})) && !length($ERR_MESSAGE{'captcha'})) {
+my $curCaptcha = cart_read_var('captcha');
+if (!length($curCaptcha) || ($curCaptcha ne $FORM{captcha})) {
+
+
+$ERR_MESSAGE{'captcha'} = $FORM{'captcha_required'} || lang::get("TEXT430");
+}
+}
+if (keys(%ERR_MESSAGE) > 0) { 
+my $mlinemsg;
+foreach my $e (keys(%ERR_MESSAGE)) {
+$mlinemsg .= "<p>$ERR_MESSAGE{$e}</p>\n";
+}
+plog "E2,$mlinemsg\n"; 
+if (!INLINEMESSAGES!) { 
+show($pgid);  
+} else { 
+message("$mlinemsg",lang::get("TEXT001"),0);
+}
+return 0;	
+}
+return 1; 
+}
+
+
+
+
+
+sub udc_newpw {
+
+
+if ($FORM{$pf_pass} ne $FORM{$pf_pass2}) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT403"),lang::get("TEXT401"),0);
+}
+inline_error_msg($pgid,'TEXT403',lang::get("TEXT403")); 
+return;
+}
+if (length($FORM{$pf_pass}) < 4) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT402"),lang::get("TEXT401"),0);
+}
+inline_error_msg($pgid,'TEXT402',lang::get("TEXT402")); 
+return;
+}
+if (length($FORM{$pf_user}) < 1) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT410"),lang::get("TEXT410"),0);
+}
+inline_error_msg($pgid,'TEXT410',lang::get("TEXT410")); 
+return;
+}
+
+if ( length($FORM{$pf_eMail}) ) {
+if ( !CheckEmail( $FORM{$pf_eMail} ) ) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT021"),lang::get("TEXT014"),0);
+}
+inline_error_msg($pgid,'TEXT021',lang::get("TEXT021"));
+return;
+} 
+}
+if ($FORM{$pf_user} =~ /\s/) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT412"),lang::get("TEXT410"),0);
+}
+inline_error_msg($pgid,'TEXT412',lang::get("TEXT412"));
+return;
+}
+
+readUser(trans3($FORM{$pf_user}));
+if ($#u_name >= 0) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT411"),lang::get("TEXT410"),0);
+}
+inline_error_msg($pgid,'TEXT411',lang::get("TEXT411"));
+return;
+}
+
+cart_form("_npw");
+show($f_nextpgid{0});
+}
+sub inline_error_msg {
+my $pgid  = $_[0];
+my $label = $_[1];
+my $text  = $_[2];
+$ERR_MESSAGE{$label} = $text;
+my $mlinemsg;
+foreach my $e (keys(%ERR_MESSAGE)) {
+$mlinemsg .= "<p>$ERR_MESSAGE{$e}</p>\n";
+}
+plog "E2,inline $pgid $mlinemsg\n"; 
+show($pgid);  
+}
+
+
+
+sub udc_newuser {
+my %SAVE;
+
+foreach my $key (keys(%FORM)) { $SAVE{$key} = $FORM{$key}; }
+cart_get_formvars("npw");
+foreach my $key (keys(%SAVE)) { $FORM{$key} = $SAVE{$key}; }
+register_new_user();
+if (dologin() == 1) {show($f_nextpgid{0});}
+else {show(2);} # Login misslungen
+}
+sub udc_newuser_singlestep {
+
+
+if ($FORM{$pf_pass} ne $FORM{$pf_pass2}) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT403"),lang::get("TEXT401"),0);
+}
+inline_error_msg($pgid,'TEXT403',lang::get("TEXT403")); 
+return;
+}
+if (length($FORM{$pf_pass}) < 4) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT402"),lang::get("TEXT401"),0);
+}
+inline_error_msg($pgid,'TEXT402',lang::get("TEXT402")); 
+return;
+}
+if (length($FORM{$pf_user}) < 1) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT410"),lang::get("TEXT410"),0);
+}
+inline_error_msg($pgid,'TEXT410',lang::get("TEXT410")); 
+return;
+}
+
+if ( length($FORM{$pf_eMail}) ) {
+if ( !CheckEmail( $FORM{$pf_eMail} ) ) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT021"),lang::get("TEXT014"),0);
+}
+inline_error_msg($pgid,'TEXT021',lang::get("TEXT021"));
+return;
+} 
+}
+if ($FORM{$pf_user} =~ /\s/) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT412"),lang::get("TEXT410"),0);
+}
+inline_error_msg($pgid,'TEXT412',lang::get("TEXT412"));
+return;
+}
+
+readUser(trans3($FORM{$pf_user}));
+if ($#u_name >= 0) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT411"),lang::get("TEXT410"),0);
+}
+inline_error_msg($pgid,'TEXT411',lang::get("TEXT411"));
+return;
+}
+register_new_user();
+if (dologin() == 1) {show($f_nextpgid{0});}
+else {show(2);} # Login misslungen
+}
+
+
+sub writeUser {
+my $subc   = &get_subcat(); 
+my $t = $acttime;
+my $extusername_qry;
+if (defined &Callback::check_write_user) {
+if (!&Callback::check_write_user()) {
+return -1; 
+}
+}
+
+readHaendler($h_id);
+readUser("","",$h_defaultuser);
+my ($pfaktor,$rabatt);
+$rabatt = $u_rabatt[0] || 0;
+$pfaktor = $u_pfaktor[0] || 1; 
+$subc = $u_subcatid[0] || $subc;
+my $newctype = $u_ctype[0] || 1;
+
+if (defined $FORM{'PFAKTOR'}) {
+$pfaktor = $FORM{'PFAKTOR'};
+}
+
+
+if (defined $FORM{$pf_mycatalog}){
+foreach my $sub (split(":",$h_subcatid)){
+if ($sub == $FORM{$pf_mycatalog}){
+$subc = $FORM{$pf_mycatalog};
+}
+} 
+}
+my $usqlstr;
+foreach $i (@extusername) {
+if (defined $FORM{$i}) {
+$usqlstr .= ",'" . qdb($FORM{$i}) . "'";
+$extusername_qry .= ",$i";
+
+} else { 
+$usqlstr .= ",'" . qdb($$i[0]) . "'";
+$extusername_qry .= ",$i";		 
+
+}
+}
+my $max;
+
+if ("!DBVEND!" eq "MySQL") {
+my $sqlstr = qq[LOCK TABLES $t_usr WRITE];
+$sth=$dbh->prepare($sqlstr);
+if (!$sth->execute()) {plog "E,exec_sql_u136: SQLERR: $sqlstr -- " . $sth->errstr . "\n";}
+
+
+
+$sqlstr = qq[SELECT MAX(KUNDENNR + 0) FROM $t_usr WHERE (CTYPE<>2) OR (CTYPE=2 AND KUNDENNR<99000)];
+$sth=$dbh->prepare($sqlstr);
+if (!$sth->execute()) {plog "E,exec_sql_u140: SQLERR: $sqlstr -- " . $sth->errstr . "\n";}
+@token = $sth->fetchrow_array();
+$max = $token[0] + 1;
+}
+else { 
+$max = $key;
+}
+if ($max < "!STARTKDNR!") { $max = "!STARTKDNR!";}
+if ($FORM{$pf_user} eq "KUNDENNR") { 
+$FORM{$pf_user} = $max;
+}
+
+my $pwd_db = $FORM{$pf_pass};
+my $pwd_wc = $FORM{$pf_pass};
+if ($FORM{$pf_pass}) {
+my $pass_plain = $FORM{$pf_pass};
+if ($main::gMD5PWD) {
+require "Ibolib.pm";
+$pwd_db = Ibolib::make_md5($main::gMD5PWD_SALT . $pass_plain);
+
+
+if ($main::gMD5PWD_WC) {
+$pwd_wc = $pwd_db;
+} else {
+
+}
+} else {
+
+}
+}
+$sqlstr = qq[INSERT INTO $t_usr (ANREDE,VORNAME,NAME,FIRMA,STRASSE,PLZ,ORT,EMAIL,
+TEL,FAX,LKZ,PFAKTOR,RABATT,LOGIN,PASSWORD,HAENDLERID,SUBC,KUNDENNR,MODITIME,XCREATED,XLOGIN,CTYPE
+$extusername_qry)
+VALUES ('] . qdb($FORM{$pf_Anrede}) ."\',\'". qdb($FORM{$pf_Vorname})."\',\'".qdb($FORM{$pf_Name})."\',\'".qdb($FORM{$pf_Firma})
+."\',\'".qdb($FORM{$pf_Strasse})."\',\'".qdb($FORM{$pf_PLZ})."\',\'".qdb($FORM{$pf_Ort})."\',\'".qdb($FORM{$pf_eMail})
+."\',\'".qdb($FORM{$pf_Telefon})."\',\'".qdb($FORM{$pf_Fax})."\',\'".qdb($FORM{$pf_LKZ})."\',\'".qdb($pfaktor)."\',\'".qdb($rabatt)
+."\',\'".qdb(trans3($FORM{$pf_user}))."\',\'".qdb(trans3($pwd_db))."\',\'".qdb($h_id)."\',\'" . $subc . "\'," . int($max) . "," . int($t) . "," . int($t) . ",0," .int($newctype) . " $usqlstr)";
+
+$sth=$dbh->prepare($sqlstr);
+
+$sth->{'ChopBlanks'} =1;
+if (!$sth->execute()) {plog "E,exec_sql_u159: SQLERR: $sqlstr -- " . $sth->errstr . "\n";}
+if ("!DBVEND!" eq "MySQL") {
+$sqlstr = qq[UNLOCK TABLES];
+$sth=$dbh->prepare($sqlstr);
+if (!$sth->execute()) {plog "E,exec_sql_u164: SQLERR: $sqlstr -- " . $sth->errstr . "\n";}
+}
+
+my $log1 = "$args[1],$host,$acttime," . quotl($browser) .",". quotl($FORM{$pf_Anrede}) .",". quotl($FORM{$pf_Vorname})
+.",".  quotl($FORM{$pf_Name}) .",". quotl($FORM{$pf_Firma})
+.",".  quotl($FORM{$pf_Strasse}) .",". quotl($FORM{$pf_PLZ}) .",". quotl($FORM{$pf_Ort}) .",". quotl($FORM{$pf_eMail})
+.",".  quotl($FORM{$pf_Telefon}) .",". quotl($FORM{$pf_Fax}) .",". quotl($FORM{$pf_zahlung}) .",". quotl($FORM{$pf_LKZ})
+.",".  quotl($FORM{$pf_user}) .",". quotl($pwd_wc) . ",$h_id,$subc,$max,$newctype";
+if ( $FORM{$pf_zahlung} eq "Bankeinzug") {
+$log1 .= "," . quotl($FORM{$pf_Konto}) .",". quotl($FORM{$pf_BLZ});
+} elsif ($FORM{$pf_zahlung} eq "KKarte") {
+$log1 .= "," . quotl($FORM{$pf_KNr}) .",". quotl("$FORM{$pf_KGesellschaft}) $FORM{$pf_GMonat}/$FORM{$pf_GJahr}");
+} else {
+$log1 .= ",--  ,--";
+}
+foreach $i (@extusername) {
+if (defined $FORM{$i}) {
+$log1 .= "," . quotl($FORM{$i});
+
+} else { 
+$log1 .= "," . quotl($$i[0]);
+
+}
+}
+if ("!LICENSEKEY!" != 0) {
+plog "Y,",$log1,"\n";	
+} else {
+plog "J,",$log1,"\n";	
+}
+return $max;
+}
+
+sub updateUser {
+my $subc   = &get_subcat(); 
+my $t = time();
+my $usqlstr;
+foreach $i (@extusername) {
+if (defined $FORM{$i}) {
+$usqlstr .= "$i = '" . qdb(trans3($FORM{$i})) . "',"; }
+}
+if (defined $FORM{$pf_Anrede}) {
+$usqlstr .= "ANREDE  ='" . qdb(trans3($FORM{$pf_Anrede})) . "',";
+}
+if (defined $FORM{$pf_Vorname}) {
+$usqlstr .= "VORNAME  ='" . qdb(trans3($FORM{$pf_Vorname})) . "',";
+}
+if (defined $FORM{$pf_Name}) {
+$usqlstr .= "NAME  ='" . qdb(trans3($FORM{$pf_Name})) . "',";
+}
+if (defined $FORM{$pf_Firma}) {
+$usqlstr .= "FIRMA  ='" . qdb(trans3($FORM{$pf_Firma})) . "',";
+}
+if (defined $FORM{$pf_Strasse}) {
+$usqlstr .= "STRASSE  ='" . qdb(trans3($FORM{$pf_Strasse})) . "',";
+}
+if (defined $FORM{$pf_LKZ}) {
+$usqlstr .= "LKZ  ='" . qdb(trans3($FORM{$pf_LKZ})) . "',";
+}
+if (defined $FORM{$pf_PLZ}) {
+$usqlstr .= "PLZ  ='" . qdb(trans3($FORM{$pf_PLZ})) . "',";
+}
+if (defined $FORM{$pf_Ort}) {
+$usqlstr .= "ORT  ='" . qdb(trans3($FORM{$pf_Ort})) . "',";
+}
+if (defined $FORM{$pf_eMail}) {
+$usqlstr .= "EMAIL  ='" . qdb(trans3($FORM{$pf_eMail})) . "',";
+}
+if (defined $FORM{$pf_Telefon}) {
+$usqlstr .= "TEL ='" . qdb(trans3($FORM{$pf_Telefon})) . "',";
+}
+if (defined $FORM{$pf_Fax}) {
+$usqlstr .= "FAX  ='" . qdb(trans3($FORM{$pf_Fax})) . "',";
+}
+
+if (defined $FORM{$pf_pass}) {
+my $pass_plain = $FORM{$pf_pass};
+if ($main::gMD5PWD) {
+require "Ibolib.pm";
+my $pass_enc   = Ibolib::make_md5($main::gMD5PWD_SALT . $pass_plain);
+$usqlstr .= "PASSWORD  ='" . qdb(trans3($pass_enc)) . "',";
+
+
+if ($main::gMD5PWD_WC) {
+$FORM{$pf_pass} = $pass_enc;
+}
+} else {
+$usqlstr .= "PASSWORD  ='" . qdb(trans3($pass_plain)) . "',";
+}
+}
+my $sqlstr  = "UPDATE $t_usr SET\
+$usqlstr\
+MODITIME = $t WHERE LOGIN='" . qdb($userid) . "'";
+$sth=$dbh->prepare($sqlstr); 
+
+$sth->{'ChopBlanks'} =1;
+$rv = $sth->execute();
+}
+sub send_account_data {
+my $file = $_[0];
+my $to   = $_[1];
+my $subj = $_[2];
+my $from = $_[3];
+if (length($file) < 3) {return 0;} 
+$file = $catalog_home .  "/" . $file;
+
+readCatalog("",$prodlist_sql,2); # Vorbereitung für myshowcart
+buildProduktArray();  # ""
+@u_alines =();
+if ( $file =~ /\.htm?/i)  { 
+$gm_alines_html = 1;
+push(@u_alines,"MIME-Version: 1.0\nContent-Type: text/html;\n\n");
+} else {
+$gm_alines_html = 0;
+push(@u_alines,"\n"); 
+} 
+myshowcart($file,'','',"u_alines",'','',!$gm_alines_html);
+
+$customername = $FORM{$pf_Anrede}." ".$FORM{$pf_Vorname}." ".$FORM{$pf_Name};
+
+$customer  = $FORM{$pf_Firma}."\n".$customername . "\n"; 
+$customer .= $FORM{$pf_Strasse} ."\n";
+$customer .= $FORM{$pf_LKZ}." ".$FORM{$pf_PLZ}." ".$FORM{$pf_Ort}."\n";
+$customer .= "eMail: ". $FORM{$pf_eMail}."\n";
+if ($FORM{$pf_Telefon}) {
+$customer .= "Tel.: ". $FORM{$pf_Telefon}."\n";
+}
+if ($FORM{$pf_Fax}) {
+$customer .= "Fax: ". $FORM{$pf_Fax}."\n";
+}
+my ($mailtext,$ln);
+foreach $ln (@u_alines) {
+$ln = subst_form_ident($ln,$order,$customername,$customer,$zahlungsdaten,$h_name,$h_zusatz,$gm_alines_html,$h_url,$h_impressum);
+$mailtext .= $ln;
+}
+if (!length($from)) {$from = $h_emailreply;} 
+$_ = $subj;	domacro(0,-1);	$subj = $_; # macros durchführen wg. Sprachabhängigkeit
+mailto($to,$from,$mailtext,$subj,$h_emailreply);
+}
+
+sub udc_pwlost {
+if ( !CheckEmail( $FORM{$pf_eMail} ) ) {
+message(lang::get("TEXT021"),lang::get("TEXT014"),0);
+}
+readUser("",$FORM{$pf_eMail});
+my $found = -1;
+
+for (my $i=0; $i <= $#u_login; ++$i) {
+if ( length($u_login[$i]) && length($u_passwd[$i]) ){
+$found = $i;
+last;
+}
+}
+
+if (($found == -1) && (@u_login > 0)) {
+$found = 0;
+}
+if ($found >= 0) {
+$FORM{$pf_Anrede}=rtb($u_anrede[$found]);
+$FORM{$pf_Vorname}=rtb($u_vorname[$found]);
+$FORM{$pf_Name}=rtb($u_name[$found]);
+$FORM{$pf_Firma}=rtb($u_firma[$found]);
+$FORM{$pf_Ort}=rtb($u_ort[$found]);
+$FORM{$pf_PLZ}=rtb($u_PLZ[$found]);
+$FORM{$pf_Strasse}= rtb($u_strasse[$found]);
+$FORM{$pf_Telefon}=$u_tel[$found];
+$FORM{$pf_Fax}=$u_fax[$found];
+$FORM{$pf_LKZ}=$u_LKZ[$found];
+$FORM{$pf_user}=rtb($u_login[$found]);
+$FORM{$pf_pass}=rtb($u_passwd[$found]);
+
+$FORM{$pm_userhid}=$u_haendlerid[$found];
+
+
+
+if ($main::gMD5PWD) {
+if (length($FORM{$pf_eMail})) {
+require "Ibolib.pm";
+my $newpass_plain = Ibolib::generate_password();
+my $oldpass = $FORM{$pf_pass};
+$FORM{$pf_pass} = $newpass_plain;
+my $newpass_enc = Ibolib::make_md5($main::gMD5PWD_SALT . $newpass_plain);
+my $nAffectedRows = -1;
+my $sql = "UPDATE $main::t_usr SET PASSWORD='".main::qdb($newpass_enc)."' WHERE EMAIL='".main::qdb($FORM{$pf_eMail}).
+"' AND LOGIN='".main::qdb($FORM{$pf_user})."'";
+if ($main::gMD5PWD_WC) {
+
+
+
+main::exec_sql_log($sql, 0, \$nAffectedRows);
+} else {
+
+
+
+main::exec_sql_log($sql, 1, \$nAffectedRows); 
+
+$sql = "UPDATE $main::t_usr SET PASSWORD='".main::qdb($newpass_plain)."' WHERE EMAIL='".main::qdb($FORM{$pf_eMail}).
+"' AND LOGIN='".main::qdb($FORM{$pf_user})."'";
+$sql = quotl($sql);
+plog "Q,$acttime,$sql\n";
+}
+}
+}
+send_account_data($f_cust_mtempl{'0'},$FORM{$pf_eMail},$f_mail_subj{0});
+send_account_data($f_merch_mtempl{'0'},($h_formemail || $h_email),$f_mail_subj{0},$FORM{$pf_eMail});
+show($f_nextpgid{0});
+} else { 
+send_account_data($f_merch_mtempl{'10'},($h_formemail || $h_email),$f_mail_subj{10},$FORM{$pf_eMail});
+show($f_nextpgid{10});
+}
+}
+sub udc_chguserdata {
+
+if (length($FORM{$pf_eMail}) ) {
+if ( !CheckEmail( $FORM{$pf_eMail} ) ) {
+message(lang::get("TEXT021"),lang::get("TEXT014"),0);
+}
+}
+
+my $subc   = &get_subcat(); 
+
+if (defined $FORM{$pf_pre_pass}) {
+
+readUser($userid);
+
+my $pwd_db = $FORM{$pf_pre_pass};
+if ($main::gMD5PWD) {
+require "Ibolib.pm";
+$pwd_db = Ibolib::make_md5($main::gMD5PWD_SALT . $pwd_db);
+}
+if ($u_passwd[0] ne trans3($pwd_db)) { 
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT401"),lang::get("TEXT401"),0);
+}
+inline_error_msg($pgid,'TEXT401',lang::get("TEXT401"));
+return; 
+}
+}
+if (defined($FORM{$pf_pass})) {
+if ($FORM{$pf_pass} ne $FORM{$pf_pass2}) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT403"),lang::get("TEXT401"),0);
+}
+inline_error_msg($pgid,'TEXT403',lang::get("TEXT403"));
+return; 
+}
+if (length($FORM{$pf_pass}) < 4) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT402"),lang::get("TEXT401"),0);
+}
+inline_error_msg($pgid,'TEXT402',lang::get("TEXT402"));
+return; 
+}
+}
+updateUser();
+
+readUser($userid);
+
+if (!defined($main::FORM{XDEFSUBCAT})) {
+$main::FORM{_keepSubcat} = 1;
+}
+
+cart_user(0);
+
+my $log1 = "$args[1],$host,$acttime," . quotl($browser) .",". quotl($FORM{$pf_Anrede}) .",". quotl($FORM{$pf_Vorname})
+.",".  quotl($FORM{$pf_Name}) .",". quotl($FORM{$pf_Firma})
+.",".  quotl($FORM{$pf_Strasse}) .",". quotl($FORM{$pf_PLZ}) .",". quotl($FORM{$pf_Ort}) .",". quotl($FORM{$pf_eMail})
+.",".  quotl($FORM{$pf_Telefon}) .",". quotl($FORM{$pf_Fax}) .",". quotl($FORM{$pf_zahlung}) .",". quotl($FORM{$pf_LKZ})
+.",".  quotl($FORM{$pf_user}) .",". quotl($FORM{$pf_pass}) . ",$h_id,$subc,$my_kundennr,,";
+foreach $i (@extusername) { 
+$log1 .= "," . quotl($FORM{$i});
+}
+if ("!LICENSEKEY!" != 0) {
+plog "Z,",$log1,"\n";	
+} else {
+plog "K,",$log1,"\n";	
+}
+
+$FORM{$pf_Anrede}=rtb($u_anrede[0]);
+$FORM{$pf_Vorname}=rtb($u_vorname[0]);
+$FORM{$pf_Name}=rtb($u_name[0]);
+$FORM{$pf_Firma}=rtb($u_firma[0]);
+$FORM{$pf_Ort}=rtb($u_ort[0]);
+$FORM{$pf_PLZ}=rtb($u_PLZ[0]);
+$FORM{$pf_Strasse}= rtb($u_strasse[0]);
+$FORM{$pf_Telefon}=$u_tel[0];
+$FORM{$pf_Fax}=$u_fax[0];
+$FORM{$pf_LKZ}=$u_LKZ [0];
+$FORM{$pf_user}=rtb($u_login[0]);
+$FORM{$pf_pass}=rtb($u_passwd[0]);
+$FORM{$pf_eMail}=$u_email[0];
+send_account_data($f_cust_mtempl{'0'},$FORM{$pf_eMail},$f_mail_subj{0});
+send_account_data($f_merch_mtempl{'0'},($h_formemail || $h_email),$f_mail_subj{0},$FORM{$pf_eMail});
+if ($f_atype{0}) { do_action($f_atype{0},$f_atempl{0}); } # do_action vor Account data
+show($f_nextpgid{0});
+}
+sub udc_recommend {
+my $pgid   = $_[0];
+my $key     = $_[1];
+
+
+
+if (length($FORM{'femail'}) ) {
+if ( !CheckEmail( $FORM{'femail'}) ) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT021"),lang::get("TEXT014"),0);
+}
+inline_error_msg($pgid,'TEXT021',lang::get("TEXT021"));
+return; 
+}
+}
+if (length($FORM{'myemail'}) ) {
+if ( !CheckEmail( $FORM{'myemail'}) ) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT021"),lang::get("TEXT014"),0);
+}
+inline_error_msg($pgid,'TEXT021',lang::get("TEXT021")); 
+return; 
+}
+}
+
+send_recommend_mail($f_merch_mtempl{'0'},$FORM{'femail'},$FORM{'myemail'},$f_mail_subj{0});
+
+if (length($f_cust_mtempl{'0'})) {
+send_recommend_mail($f_cust_mtempl{'0'},($h_formemail || $h_email), $FORM{'myemail'}, $f_mail_subj{0});
+}
+show($f_nextpgid{0});
+}
+sub send_recommend_mail {
+my $file = $catalog_home .  "/" . $_[0];
+my $to   = $_[1];
+my $from = $_[2];
+my $subj = $_[3];
+@u_alines =();
+push(@u_alines,"MIME-Version: 1.0\nContent-Type: text/html;\n\n");
+showd('','','',$prod,$file,"u_alines");
+my ($mailtext,$ln);
+foreach $ln (@u_alines) {
+$ln = subst_form_ident($ln,$order,$customername,$customer,$zahlungsdaten,$h_name,$h_zusatz,1,$h_url,$h_impressum);
+$mailtext .= $ln;
+}
+$_ = $subj;	domacro(0,-1);	$subj = $_; # macros durchführen wg. Sprachabhängigkeit
+mailto($to,$from,$mailtext,$subj,$h_emailreply);
+}
+sub udc_newuser_autopw {
+if (autopw()) {
+my %SAVE;
+
+foreach my $key (keys(%FORM)) { $SAVE{$key} = $FORM{$key}; }
+cart_get_formvars("feb");  # Variablen aus Feedbackformular
+foreach my $key (keys(%SAVE)) { $FORM{$key} = $SAVE{$key}; }
+register_new_user();
+show($f_nextpgid{0});
+}
+}
+sub udc_newuser_autopw_check {
+
+
+
+my @domainlist = split(/,/,$h_zusatz); 
+
+my @maild = split(/\@/,$FORM{$pf_eMail});
+my $found = 0;
+foreach my $domain (@domainlist) {
+if($domain =~ /$maild[1]$/i) {
+$found=1;
+};
+}
+if (!$found) {
+show($f_nextpgid{10}); 
+return;
+}
+autopw();
+my %SAVE;
+
+foreach my $key (keys(%FORM)) { $SAVE{$key} = $FORM{$key}; }
+cart_get_formvars("feb");  # Variablen aus Feedbackformular
+foreach my $key (keys(%SAVE)) { $FORM{$key} = $SAVE{$key}; }
+register_new_user();
+show($f_nextpgid{0});
+}
+sub autopw {
+if ( !CheckEmail( $FORM{$pf_eMail} ) ) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT021"),lang::get("TEXT014"),0);
+}
+inline_error_msg($pgid,'TEXT021',lang::get("TEXT014"));
+return 0; 
+}
+
+readUser($FORM{$pf_user});
+if ($#u_name >= 0) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT411"),lang::get("TEXT410"),0);
+}
+inline_error_msg($pgid,'TEXT411',lang::get("TEXT411"));
+return 0; 
+}
+if ($FORM{$pf_user} =~ /\s/) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT412"),lang::get("TEXT410"),0);
+}
+inline_error_msg($pgid,'TEXT412',lang::get("TEXT412")); 
+return 0; 
+}
+
+srand(time ^ ($$ + ($$ << 15)));
+$FORM{$pf_pass} = int((rand(90000)+10000));
+return 1;
+}
+sub register_new_user {
+
+if ( length($FORM{$pf_eMail}) ) {
+if ( !CheckEmail( $FORM{$pf_eMail} ) ) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT021"),lang::get("TEXT014"),0);
+}
+inline_error_msg($pgid,'TEXT021',lang::get("TEXT014")); 
+}
+}
+
+my $subc   = &get_subcat(); 
+my $kdnr = writeUser();
+$FORM{$pf_Kundennr} = $kdnr;
+$my_kundennr = $kdnr; 
+if ($f_atype{0}) { do_action($f_atype{0},$f_atempl{0}); } # do_action vor Account data
+send_account_data($f_cust_mtempl{'0'},$FORM{$pf_eMail},$f_mail_subj{0});
+send_account_data($f_merch_mtempl{'0'},($h_formemail || $h_email),$f_mail_subj{0},$FORM{$pf_eMail});
+}
+sub register_new_user_alterorder {  
+my $merch_mtempl =   $_[0];
+my $cust_mtempl =    $_[1];
+my $mail_subject =   $_[2];
+my $actiontemplate = $_[3];
+
+if (length($actiontemplate))  { do_action(4,$actiontemplate); }
+send_account_data($cust_mtempl,$FORM{$pf_eMail},$mail_subject);
+send_account_data($merch_mtempl,($h_formemail || $h_email),$mail_subject,$FORM{$pf_eMail});
+}
+
+sub udc_feedback {
+do_feedback(0);
+}
+sub do_feedback {
+my $f = $_[0]; 
+my %SAVE;
+
+if ( length($FORM{$pf_eMail}) ) {
+if ( !CheckEmail( $FORM{$pf_eMail} ) ) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT021"),lang::get("TEXT014"),0);
+}
+inline_error_msg($pgid,'TEXT021',lang::get("TEXT021")); 
+}
+}
+
+if (length($FORM{'zahlartwert'})) {
+cart_zahl($FORM{'zahlartwert'});
+}
+if (length($FORM{'zone'})) {
+cart_zone($FORM{'zone'});
+} elsif (length($FORM{'zonebyname'})) {
+for my $z (keys(%LZ)) {
+if ($LZ{$z}[0] eq $FORM{'zonebyname'}) {
+cart_zone($z);
+last;
+}
+}
+}
+
+foreach my $key (keys(%FORM)) { $SAVE{$key} = $FORM{$key}; }
+cart_get_formvars("feb");  
+foreach my $key (keys(%SAVE)) { $FORM{$key} = $SAVE{$key}; }
+
+if ($f_nextpgid{$f} < 1300000000) {
+if ($f_atype{$f}) {do_action($f_atype{$f},$f_atempl{$f});} # do_action vor Account data
+send_account_data($f_cust_mtempl{$f},$FORM{$pf_eMail},$f_mail_subj{$f});
+send_account_data($f_merch_mtempl{$f},($h_formemail || $h_email),$f_mail_subj{$f},$FORM{$pf_eMail});
+} else {
+cart_form("_feb", 1); 
+}
+show($f_nextpgid{$f});
+}
+
+sub udc_cond_feedback {
+if ($FORM{'UDCCOND'} > 0) { # wenn nicht 0
+do_feedback(10);
+} else {
+do_feedback(0);
+}
+}
+
+sub udc_auction_data {
+
+
+my %SAVE;
+
+foreach my $key (keys(%FORM)) { $SAVE{$key} = $FORM{$key}; }
+cart_get_formvars("feb");  # Variablen aus Feedbackformular
+foreach my $key (keys(%SAVE)) { $FORM{$key} = $SAVE{$key}; }
+autopw();
+
+if ( length($FORM{$pf_eMail}) ) {
+if ( !CheckEmail( $FORM{$pf_eMail} ) ) {
+if (!INLINEMESSAGES! == 0) { 
+message(lang::get("TEXT021"),lang::get("TEXT014"),0);
+}
+inline_error_msg($pgid,'TEXT021',lang::get("TEXT021")); 
+}
+}
+
+if (!defined($FORM{$pf_user})) {$FORM{$pf_user} = $FORM{$pf_eMail};} 
+$userid = $FORM{$pf_user};
+
+if (readUser($FORM{$pf_user})) {
+
+
+$FORM{pass} = $u_passwd[0];
+}
+if ($#u_name < 0) { # neuer User
+register_new_user();
+} else {
+
+
+send_account_data($f_cust_mtempl{'0'},$FORM{$pf_eMail},$f_mail_subj{0});
+send_account_data($f_merch_mtempl{'0'},($h_formemail || $h_email),$f_mail_subj{0},$FORM{$pf_eMail});
+}
+readUser($FORM{$pf_user});
+cart_user(0);
+myplacecart(1); # keine Seite generieren
+cart_haendler(9990001); 
+undef $cart_prod_count; 
+show($f_nextpgid{0});
+}
+
+sub udc_show_cart {
+
+updateUser();
+
+readUser($userid);
+
+cart_user(0);
+
+
+my $myzone;
+if (length($FORM{'LLKZ'}) &&  length($FORM{LNAME}) &&  length($FORM{LORT})) {
+$myzone = $FORM{'LLKZ'};
+}
+else {
+$myzone = $my_LKZ;
+}
+if (length($FORM{'zone'})) {	
+$myzone = $FORM{'zone'};
+}
+
+foreach my $k (keys(%LZ)){
+if ($LZ{$k}[0] eq $myzone) {
+cart_zone($k);
+last;
+}
+}
+
+readCatalog("","",2); # Vorbereitung für myshowcart
+buildProduktArray();  # ""
+my $i;
+foreach my $p (@ppagenr) {
+if ($p == $f_nextpgid{0}) {$foundp=1; last;} ++$i;}
+myshowcart("$catalog_home/$template[$i]");
+}
+
+
+sub mysmail {
+if ($rawkey != int("!LICENSEKEY2!")) {
+&syserr("735 Operation not allowed.<br>Notification has been sent to webmaster.\n");
+return;
+}
+require "Ibocart.pm";
+head();
+my @usernames = ($pf_Anrede,$pf_Vorname,$pf_Name,$pf_Firma,$pf_Strasse,$pf_PLZ,$pf_Ort,$pf_eMail,
+$pf_Telefon,$pf_Fax,$pf_LKZ,$pf_user,$pf_pass,$pf_myrabatt,$pf_hid,$pf_mycatalog,$pf_Kundennr,
+"preisfaktor");
+push(@usernames,@extusername);
+
+
+
+
+
+$FORM{'subject'} = deqform($FORM{'subject'});
+my $bodytempl = deqrawf($RAWF{'body'});
+$bodytempl =~ s/%([a-fA-F0-9][a-fA-F0-9])/pack("C",hex($1))/eg;
+$bodytempl =~ tr/+/ /; 
+
+if ($FORM{'type'} =~ /htm/) {
+$bodytempl ="MIME-Version: 1.0\nContent-Type: text/html;\n\n" . $bodytempl;
+}
+@rlist = split(";",$FORM{'recipients'});
+foreach my $kdnr (@rlist) {
+sleep(1);
+my $body = $bodytempl;
+if(&readUser("","",$kdnr)) {
+print("- $kdnr $u_email[0]<br>                                                       \n"); 
+my %userdata = ();
+$userdata{$usernames[0]} =$u_anrede[0];
+$userdata{$usernames[1]} =$u_vorname[0];
+$userdata{$usernames[2]} =$u_name[0];
+$userdata{$usernames[3]} =$u_firma[0];
+$userdata{$usernames[4]} =$u_ort[0];
+$userdata{$usernames[5]} =$u_PLZ[0];
+$userdata{$usernames[6]} =$u_strasse[0];
+$userdata{$usernames[7]} =$u_email[0];
+$userdata{$usernames[8]} =$u_tel[0];
+$userdata{$usernames[9]} =$u_fax[0];
+$userdata{$usernames[10]} =$u_LKZ[0];
+$userdata{$usernames[11]} =$u_login[0];
+$userdata{$usernames[12]} =$u_passwd[0];
+$userdata{$usernames[13]} =$u_rabatt[0];
+$userdata{$usernames[14]} =$u_haendlerid[0];
+$userdata{$usernames[15]} =$u_subcatid[0];
+$userdata{$usernames[16]} =$u_kundennr[0];
+$userdata{$usernames[17]} =$u_pfaktor[0];
+foreach my $i (@extusername) {
+$userdata{$i} = $i[0];
+}
+foreach my $name (@usernames) {
+
+$body =~ s/__$name\__/$userdata{$name}/g ;
+}
+
+if (CheckEmail($u_email[0])) {
+mailto($u_email[0],$FORM{'from'},$body,$FORM{'subject'},$FORM{'from'});
+}
+} else {
+print("*** not found $kdnr ***<br>\n"); 
+}
+}
+my $k  =  $#rlist + 1;
+print "Anzahl Mails: $k versandt<br>fertig.<br>\n";
+print("</body></html>");
+}
+
+sub get_user_flag {
+my $flag = $_[0];
+foreach my $name (@extusername) {
+if ($name eq $flag) {
+if ($$name[0]) {
+return 1;
+}
+}
+}
+return 0;
+}
+sub restore_cart_data {
+my $userid = $_[0];
+my $key    = $_[1];
+require Ibodata;
+my @content=();
+
+my $oldkey = int(readUsrDyn($userid));
+if (($oldkey) && ($oldkey != $key)) {
+
+my @clines;
+my $cart="$temp_cart_dir/$oldkey";
+openCart("<", $cart); 
+@clines = <CART>; closeCart();
+if ($#clines == -1) { 
+goto ende;
+}
+my $collbs;
+foreach my $ex (@extitemname) {
+if ($ex eq "LBSAUTO") { 
+$collbs = $ex; }
+}
+my $scollbs;
+foreach my $ex (@extsitemname) {
+if ($ex eq "LBSAUTO") { 
+$scollbs = $ex; }
+}
+foreach my $line (@clines) {
+my @token = split( /$FD/o, $line);
+if ($token[0] eq "ord0") { 
+if (!($token[1] =~ /^$KZGS/)) { 
+
+if (length(is_item_valid($token[1],$collbs,$scollbs))) {
+push(@content,$line);
+}
+}
+}
+}
+}
+ende:
+
+setUsrDyn($userid,$key,$oldkey); 
+if ($oldkey) { unlink "$temp_cart_dir/$oldkey"; } 
+
+return @content;
+}
+sub do_action {
+my $atype = $_[0];
+my $atempl = $_[1];
+require "Ibosicom.pm";
+if ($atype == 1) { 
+mypostorder($atempl,0,$atype);
+}
+if ($atype == 2) { 
+mypostorder($atempl,1,$atype); 
+}
+if ($atype == 3) { 
+mypostorder($atempl,1,$atype); 
+}
+if ($atype == 4) { 
+mypostorder($atempl,1,$atype); 
+}
+}
+
+sub suggest_words { 
+
+my $str = $_[0]; 
+require LWP::UserAgent;
+my $ua = LWP::UserAgent->new;
+$ua->timeout(5);
+$ua->agent("User-Agent:iboshop $IBOShop_version");
+my $url = qq|http://!FUZZYSERVER!/cgi-bin/fuzzy/fuzzy.cgi|; 
+
+my $req = new HTTP::Request 'POST',"$url";
+$req->content_type('application/x-www-form-urlencoded');
+$catalog_abs =~ /^https?:\/\/([\w|\d\.|\-|:]*)\//; 
+my $dom  = $1;
+my $form ="domain=$dom&language=DE&query=$str&maxresults=3";
+require "Ibolib.pm";
+$form = Ibolib::urlencode($form);
+$req->content($form);
+my $res = $ua->request($req);
+my $content = $res->content; 
+if (!$res->is_success) {  
+plog "D,suggestion: $content"; 
+return;
+}
+
+
+my @full_result = split(/\|/,qat(qdb($content)));
+my ($one_term) = split(/~/,$full_result[0]);
+plog "D,suggestion: $content\n";
+
+return ($one_term,@full_result);
+}
+sub lookup_synonyms {
+my $str = shift;
+my @words = split(" ", $str);
+my @new_words;
+my $new_s = "";
+foreach my $ele (@words)
+{
+my $sqlstr = qq {SELECT SYNONYM FROM $t_synonym WHERE KEYWORD='$ele'};
+$sth=$dbh->prepare($sqlstr);
+if (!$sth->execute()) {plog "E,exec_sql_231: SQLERR: $sqlstr -- " . $sth->errstr . "\n";}
+my @token = $sth->fetchrow_array();
+if (@token)
+{
+push (@new_words, @token[0]);
+}
+}
+$new_s = join(" ", @new_words);
+return $new_s;
+}
+
+
+sub captcha_getIndex {
+my $pOut = shift; # Ref. auf Hash
+my $captcha = "$catalog_home/captcha.bin";
+my $offsetData = 0;
+if (open(CAPTCHA, "<$captcha")) {
+binmode CAPTCHA;
+my $nFiles;
+my $nChars;
+read(CAPTCHA, $nFiles, 10); $nFiles = int($nFiles);
+read(CAPTCHA, $nChars, 10); $nChars = int($nChars);
+read(CAPTCHA, $chars, $nChars);
+
+for (my $curFile = 0; $curFile < $nFiles; $curFile++) {
+my $cChar = 0;
+my $nOffset = 0;
+my $nLength = 0;
+read(CAPTCHA, $cChar, 1);
+read(CAPTCHA, $nOffset, 20); $nOffset = int($nOffset);
+read(CAPTCHA, $nLength, 20); $nLength = int($nLength);
+push(@{$pOut->{$cChar}}, { offset => $nOffset, filesize => $nLength });
+}
+$offsetData = tell(CAPTCHA);
+close(CAPTCHA);
+} else {
+plog("D, couldnt open captcha file ($captcha): $!\n");
+}
+return $offsetData;
+}
+
+sub captcha_getAvailableChars {
+my $chars = "";
+my $nFiles = 0;
+my $nChars = 0;
+my $captcha = "$catalog_home/captcha.bin";
+if (open(CAPTCHA, "<$captcha")) {
+binmode CAPTCHA;
+read(CAPTCHA, $nFiles, 10); $nFiles = int($nFiles);
+read(CAPTCHA, $nChars, 10); $nFiles = int($nChars);
+read(CAPTCHA, $chars, $nChars);
+close(CAPTCHA);
+} else {
+plog("D,couldnt open captcha file ($captcha): $!\n");
+}
+return $chars;
+}
+
+
+sub captcha_getImageForChar {
+my $char = shift;
+my $pOut = shift;
+my $captcha = "$catalog_home/captcha.bin";
+my %indexdata;
+my $dataOffset = captcha_getIndex(\%indexData);
+my $availableImages = scalar(@{$indexData{$char}}); # Anzahl Darstellungen pro Char
+my $useindex = int(rand($availableImages)); # Bestimmen des Bildes, welches ausgegeben wird
+my $curOffset = $indexData{$char}[$useindex]{offset};
+my $curLength = $indexData{$char}[$useindex]{filesize};
+if (open(CAPTCHA, "<$captcha")) {
+my $nFiles = 0;
+my $chars = "";
+binmode CAPTCHA;
+
+seek(CAPTCHA, $dataOffset + $curOffset, 0);
+my $read = read(CAPTCHA, $$pOut, $curLength);
+close(CAPTCHA);
+} else {
+plog("D,couldnt open captcha file ($captcha): $!\n");
+}
+}
+
+sub mycaptcha {
+binmode STDOUT;
+print "Content-type: image/gif\n\n";
+my $curIndex = int($FORM{index}); # Aktuelle Stelle im Captcha
+my $curCode = cart_read_var('captcha'); # Darzustellender Code
+my $curChar = substr($curCode, $curIndex-1, 1); # Dieses Zeichen muss jetzt dargestellt werden
+
+my $gif = "";
+captcha_getImageForChar($curChar, \$gif);
+print $gif;
+exit 0;
+}
+return 1;

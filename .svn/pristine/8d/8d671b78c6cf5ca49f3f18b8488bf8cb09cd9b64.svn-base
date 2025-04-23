@@ -1,0 +1,162 @@
+#include "stdafx.h"
+#include ".\istoolauftrlistview_kunde.h"
+#include "resource.h"
+
+#include "catobj.h"
+#include "statobj.h"
+#include "mainfrm.h"
+#include "istoolrvorder.h"
+
+IMPLEMENT_DYNCREATE(CIstoolAuftrListView_Kunde, CIstoolAuftrListView)
+
+CIstoolAuftrListView_Kunde::CIstoolAuftrListView_Kunde(void)
+{
+}
+
+CIstoolAuftrListView_Kunde::~CIstoolAuftrListView_Kunde(void)
+{
+}
+BEGIN_MESSAGE_MAP(CIstoolAuftrListView_Kunde, CIstoolAuftrListView)
+	ON_WM_CREATE()
+	ON_NOTIFY(LVN_ITEMCHANGED, IDS_AUFTR_LV_KUNDE, OnSelchangeAuftrag)
+END_MESSAGE_MAP()
+
+int CIstoolAuftrListView_Kunde::OnCreate(LPCREATESTRUCT lpCreateStruct)
+{
+	if (CIstoolAuftrListView::OnCreate(lpCreateStruct) == -1)
+		return -1;
+
+	CRect r = CRect(lpCreateStruct->x, lpCreateStruct->y, lpCreateStruct->x + lpCreateStruct->cx,
+		lpCreateStruct->y + lpCreateStruct->cy);
+	
+    myImageList.Create( IDB_IMAGESTAT, 16, 1, RGB(255,255,255) );
+
+	DWORD dwExStyle = this->GetExStyle();
+
+	DWORD dwStyle = (WS_CHILD|WS_VISIBLE|LVS_REPORT|LVS_SHOWSELALWAYS);
+	m_AuftrList = new CFlatVListCtrlAuftr;
+	if (!m_AuftrList->CreateEx(dwExStyle, dwStyle,
+		r, this, IDS_AUFTR_LV_KUNDE))
+		ASSERT(0);//return;
+
+	m_AuftrList->SetExtendedStyle(LVS_EX_HEADERDRAGDROP|LVS_EX_FULLROWSELECT); 
+
+	//-----------------------------------------------------------------------
+	LV_COLUMN aColumn;
+	m_AuftrList->SetImageList( &myImageList, LVSIL_SMALL );
+
+	int iCol = 0;
+	aColumn.mask= LVCF_TEXT|LVCF_FMT|LVCF_SUBITEM|LVCF_TEXT|LVCF_WIDTH;
+	aColumn.fmt = LVCFMT_LEFT;
+	aColumn.cx  = 60;
+	aColumn.pszText="Bestell-Nr.";
+	aColumn.iSubItem = iCol;
+	iCol = m_AuftrList->InsertColumn(iCol,&aColumn);
+	m_AuftrList->SetColumnType(iCol,dtDEC);
+	iCol++;
+
+	aColumn.mask= LVCF_TEXT|LVCF_FMT|LVCF_SUBITEM|LVCF_TEXT|LVCF_WIDTH;
+	aColumn.fmt = LVCFMT_LEFT;
+	aColumn.cx  = 80;
+	aColumn.pszText="Datum";
+	aColumn.iSubItem = iCol;
+	iCol = m_AuftrList->InsertColumn(iCol,&aColumn);
+	m_AuftrList->SetColumnType(iCol,dtDATETIME);
+	iCol++;
+
+	aColumn.mask= LVCF_TEXT|LVCF_FMT|LVCF_SUBITEM|LVCF_TEXT|LVCF_WIDTH;
+	aColumn.fmt = LVCFMT_LEFT;
+	aColumn.cx  = 100;
+	aColumn.pszText="Name";
+	aColumn.iSubItem = iCol;
+	iCol = m_AuftrList->InsertColumn(iCol,&aColumn);
+	m_AuftrList->SetColumnType(iCol,dtSTRING);
+	iCol++;
+
+	aColumn.mask= LVCF_TEXT|LVCF_FMT|LVCF_SUBITEM|LVCF_TEXT|LVCF_WIDTH;
+	aColumn.fmt = LVCFMT_LEFT;
+	aColumn.cx  = 80;
+	aColumn.pszText="Kd-Nr.";
+	aColumn.iSubItem = iCol;
+	iCol = m_AuftrList->InsertColumn(iCol,&aColumn);
+	m_AuftrList->SetColumnType(iCol,dtSTRING);
+	iCol++;
+
+	aColumn.mask= LVCF_TEXT|LVCF_FMT|LVCF_SUBITEM|LVCF_TEXT|LVCF_WIDTH;
+	aColumn.fmt = LVCFMT_LEFT;
+	aColumn.cx  = 80;
+	aColumn.pszText="Firma";
+	aColumn.iSubItem = iCol;
+	iCol = m_AuftrList->InsertColumn(iCol,&aColumn);
+	m_AuftrList->SetColumnType(iCol,dtSTRING);
+	iCol++;
+
+	aColumn.mask= LVCF_TEXT|LVCF_FMT|LVCF_SUBITEM|LVCF_TEXT|LVCF_WIDTH;
+	aColumn.fmt = LVCFMT_LEFT;
+	aColumn.cx  = 80;
+	aColumn.pszText="Ort";
+	aColumn.iSubItem = iCol;
+	iCol = m_AuftrList->InsertColumn(iCol,&aColumn);
+	m_AuftrList->SetColumnType(iCol,dtSTRING);
+	iCol++;
+
+	aColumn.mask= LVCF_TEXT|LVCF_FMT|LVCF_SUBITEM|LVCF_TEXT|LVCF_WIDTH;
+	aColumn.fmt = LVCFMT_LEFT;
+	aColumn.cx  = 80;
+	aColumn.pszText="Land";
+	aColumn.iSubItem = iCol;
+	iCol = m_AuftrList->InsertColumn(iCol,&aColumn);
+	m_AuftrList->SetColumnType(iCol,dtSTRING);
+	iCol++;
+	
+	aColumn.mask= LVCF_TEXT|LVCF_FMT|LVCF_SUBITEM|LVCF_TEXT|LVCF_WIDTH;
+	aColumn.fmt = LVCFMT_LEFT;
+	aColumn.cx  = 80;
+	aColumn.pszText="PLZ";
+	aColumn.iSubItem = iCol;
+	iCol = m_AuftrList->InsertColumn(iCol,&aColumn);
+	m_AuftrList->SetColumnType(iCol,dtDEC);
+	iCol++;
+
+	aColumn.mask= LVCF_TEXT|LVCF_FMT|LVCF_SUBITEM|LVCF_TEXT|LVCF_WIDTH;
+	aColumn.fmt = LVCFMT_LEFT;
+	aColumn.cx  = 80;
+	aColumn.pszText="Händler";
+	aColumn.iSubItem = iCol;
+	iCol = m_AuftrList->InsertColumn(iCol,&aColumn);
+	m_AuftrList->SetColumnType(iCol,dtDEC);
+	iCol++;
+
+	aColumn.mask= LVCF_TEXT|LVCF_FMT|LVCF_SUBITEM|LVCF_TEXT|LVCF_WIDTH;
+	aColumn.fmt = LVCFMT_LEFT;
+	aColumn.cx  = 80;
+	aColumn.pszText="SubCat";
+	aColumn.iSubItem = iCol;
+	iCol = m_AuftrList->InsertColumn(iCol,&aColumn);
+	m_AuftrList->SetColumnType(iCol,dtDEC);
+	iCol++;
+
+	return 0;
+}
+
+void CIstoolAuftrListView_Kunde::OnSelchangeAuftrag(NMHDR* pNMHDR, LRESULT* pResult) 
+{
+	NM_LISTVIEW* pNMListView = (NM_LISTVIEW*)pNMHDR;
+	if (LVCHANGED) {
+		COrderItem *oi = (COrderItem*) m_AuftrList->GetItemData(pNMListView->iItem);
+		if (oi) {
+			if (oi->IsKindOf(RUNTIME_CLASS(COrderItem))) {
+				//done TODO: switchviews
+				*pResult = 0;
+				//SetFocus();
+				pMFRAME->SwitchViews(MF_VIEW_RIGHTVIEWORDER);
+				CIstoolRVOrder* pView = (CIstoolRVOrder*) pMFRAME->GetView(MF_VIEW_RIGHTVIEWORDER);
+				if (pView) {
+					*pResult = 0;
+					pView->UpdatePropSheet(oi, pNMListView->iItem, EDIT_ITEM_OK, NULL, m_AuftrList);
+				}
+			}
+		}
+	}
+	*pResult = 0;
+}

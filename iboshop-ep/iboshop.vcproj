@@ -1,0 +1,1035 @@
+<?xml version="1.0" encoding="Windows-1252"?>
+<VisualStudioProject
+	ProjectType="Visual C++"
+	Version="7.10"
+	Name="iboshop"
+	ProjectGUID="{34908A7B-D21E-463A-8718-0BC8F5F4DA51}"
+	RootNamespace="iboshop"
+	SccProjectName="&quot;$/enterprise/ep2/ep2-VC7/iboshop-ep&quot;, MISAAAAA"
+	SccAuxPath=""
+	SccLocalPath="."
+	SccProvider="MSSCCI:Microsoft Visual SourceSafe"
+	Keyword="MFCProj">
+	<Platforms>
+		<Platform
+			Name="Win32"/>
+	</Platforms>
+	<Configurations>
+		<Configuration
+			Name="Release|Win32"
+			OutputDirectory=".\Release"
+			IntermediateDirectory=".\Release"
+			ConfigurationType="1"
+			UseOfMFC="1"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE"
+			CharacterSet="2">
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="2"
+				InlineFunctionExpansion="1"
+				PreprocessorDefinitions="WIN32;NDEBUG;_CONSOLE"
+				StringPooling="TRUE"
+				RuntimeLibrary="0"
+				EnableFunctionLevelLinking="TRUE"
+				UsePrecompiledHeader="2"
+				PrecompiledHeaderFile=".\Release/iboshop.pch"
+				AssemblerListingLocation=".\Release/"
+				ObjectFile=".\Release/"
+				ProgramDataBaseFileName=".\Release/"
+				WarningLevel="3"
+				SuppressStartupBanner="TRUE"/>
+			<Tool
+				Name="VCCustomBuildTool"
+				CommandLine="copy iboshop.cgi iboshop.cgx
+copy Ibocart.pm Ibocart.px
+copy Ibodata.pm Ibodata.px
+copy Ibouser.pm Ibouser.px
+copy Ibossp.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopay.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+copy Ibolib.pm Ibolib.px
+copy Ibostatic.pm Ibostatic.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/use CGI::Carp qw.*//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Iboesd.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Iboesd.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Iboesd.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibosicom.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibosicom.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibosicom.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibolib.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibolib.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibolib.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibostatic.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibostatic.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibostatic.px
+copy ibolib.px  ..\..\..\shoppilot-ep\bin\Ibolib.px
+copy jsfunct.js  ..\..\..\shoppilot-ep\bin\jsfunct.js
+copy iboshop.cgx  ..\..\..\shoppilot-ep\bin\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ep\bin\Ibocart.px
+copy ibodata.px  ..\..\..\shoppilot-ep\bin\Ibodata.px
+copy ibouser.px  ..\..\..\shoppilot-ep\bin\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ep\bin\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ep\bin\Ibosb.px
+copy ibopay.px  ..\..\..\shoppilot-ep\bin\Ibopay.px
+copy iboesd.px  ..\..\..\shoppilot-ep\bin\Iboesd.px
+copy ibosicom.px  ..\..\..\shoppilot-ep\bin\Ibosicom.px
+copy Ibostatic.px ..\..\..\shoppilot-ep\bin\Ibostatic.px
+copy *.isl ..\..\..\shoppilot-ep\bin
+copy html2pdf* ..\..\..\shoppilot-ep\bin
+
+"
+				Outputs="$(OutDir)$(TargetName)"/>
+			<Tool
+				Name="VCLinkerTool"
+				OutputFile=".\Release/iboshop.exe"
+				LinkIncremental="1"
+				SuppressStartupBanner="TRUE"
+				ProgramDatabaseFile=".\Release/iboshop.pdb"
+				SubSystem="1"
+				TargetMachine="1"/>
+			<Tool
+				Name="VCMIDLTool"
+				TypeLibraryName=".\Release/iboshop.tlb"
+				HeaderFileName=""/>
+			<Tool
+				Name="VCPostBuildEventTool"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="NDEBUG"
+				Culture="1031"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCWebDeploymentTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+		<Configuration
+			Name="Debug|Win32"
+			OutputDirectory=".\Debug"
+			IntermediateDirectory=".\Debug"
+			ConfigurationType="1"
+			UseOfMFC="0"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE"
+			CharacterSet="2">
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="0"
+				PreprocessorDefinitions="WIN32;_DEBUG;_CONSOLE"
+				RuntimeLibrary="5"
+				UsePrecompiledHeader="2"
+				PrecompiledHeaderFile=".\Debug/iboshop.pch"
+				AssemblerListingLocation=".\Debug/"
+				ObjectFile=".\Debug/"
+				ProgramDataBaseFileName=".\Debug/"
+				WarningLevel="3"
+				SuppressStartupBanner="TRUE"
+				DebugInformationFormat="4"/>
+			<Tool
+				Name="VCCustomBuildTool"
+				CommandLine="copy iboshop.cgi  iboshop.cgx
+copy Ibocart.pm Ibocart.px
+copy Ibodata.pm Ibodata.px
+copy Ibouser.pm Ibouser.px
+copy Ibossp.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopay.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+copy Ibolib.pm Ibolib.px
+copy Ibostatic.pm Ibostatic.px
+copy jsfunct.js ..\..\..\shoppilot-ep\bin\jsfunct.js
+copy iboshop.cgx ..\..\..\shoppilot-ep\bin\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ep\bin\Ibocart.px
+copy ibodata.px ..\..\..\shoppilot-ep\bin\Ibodata.px
+copy ibouser.px ..\..\..\shoppilot-ep\bin\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ep\bin\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ep\bin\Ibosb.px
+copy ibopay.px ..\..\..\shoppilot-ep\bin\Ibopay.px
+copy iboesd.px ..\..\..\shoppilot-ep\bin\Iboesd.px
+copy Ibosicom.px ..\..\..\shoppilot-ep\bin\Ibosicom.px
+copy Ibolib.px ..\..\..\shoppilot-ep\bin\Ibolib.px
+copy Ibostatic.px ..\..\..\shoppilot-ep\bin\Ibostatic.px
+copy *.isl ..\..\..\shoppilot-ep\bin
+"
+				AdditionalDependencies="c:\xxxx.xxx"
+				Outputs="$(OutDir)$(TargetName)"/>
+			<Tool
+				Name="VCLinkerTool"
+				AdditionalDependencies="odbc32.lib odbccp32.lib md5.lib"
+				OutputFile=".\Debug/iboshop.exe"
+				LinkIncremental="1"
+				SuppressStartupBanner="TRUE"
+				GenerateDebugInformation="TRUE"
+				ProgramDatabaseFile=".\Debug/iboshop.pdb"
+				SubSystem="1"
+				TargetMachine="1"/>
+			<Tool
+				Name="VCMIDLTool"
+				TypeLibraryName=".\Debug/iboshop.tlb"
+				HeaderFileName=""/>
+			<Tool
+				Name="VCPostBuildEventTool"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="_DEBUG"
+				Culture="1031"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCWebDeploymentTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+		<Configuration
+			Name="Release-Demo|Win32"
+			OutputDirectory="$(ConfigurationName)"
+			IntermediateDirectory="$(ConfigurationName)"
+			ConfigurationType="1"
+			UseOfMFC="1"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE"
+			CharacterSet="2">
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="2"
+				InlineFunctionExpansion="1"
+				PreprocessorDefinitions="WIN32;NDEBUG;_CONSOLE"
+				StringPooling="TRUE"
+				RuntimeLibrary="0"
+				EnableFunctionLevelLinking="TRUE"
+				UsePrecompiledHeader="2"
+				PrecompiledHeaderFile=".\Release/iboshop.pch"
+				AssemblerListingLocation=".\Release/"
+				ObjectFile=".\Release/"
+				ProgramDataBaseFileName=".\Release/"
+				WarningLevel="3"
+				SuppressStartupBanner="TRUE"/>
+			<Tool
+				Name="VCCustomBuildTool"
+				CommandLine="copy iboshop.cgi  iboshop.cgx
+copy Ibocart.pm Ibocart.px
+copy Ibodata.pm Ibodata.px
+copy Ibouser.pm Ibouser.px
+copy Ibossp.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopay.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; iboshop.cgx
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; iboshop.cgx
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; iboshop.cgx
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; iboshop.cgx
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibodata.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibodata.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibodata.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibodata.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibocart.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibocart.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibocart.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibocart.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/use CGI::Carp qw.*//&quot; iboshop.cgx
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibouser.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibouser.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibouser.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibouser.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibossp.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibossp.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibossp.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibossp.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibosb.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibosb.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibosb.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibosb.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibossp.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibopay.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibopay.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibopay.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibopay.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Iboesd.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Iboesd.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Iboesd.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibosicom.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibosicom.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibosicom.px
+copy iboshop.cgx  \work\shoppilot-ep\bin\iboshop.cgx
+copy ibocart.px  \work\shoppilot-ep\bin\Ibocart.px
+copy ibodata.px  \work\shoppilot-ep\bin\Ibodata.px
+copy ibouser.px  \work\shoppilot-ep\bin\Ibouser.px
+copy ibossp.px  \work\shoppilot-ep\bin\Ibossp.px
+copy ibosb.px  \work\shoppilot-ep\bin\Ibosb.px
+copy ibopay.px  \work\shoppilot-ep\bin\Ibopay.px
+copy iboesd.px  \work\shoppilot-ep\bin\Iboesd.px
+copy ibosicom.px  \work\shoppilot-ep\bin\Ibosicom.px
+copy *.isl \work\shoppilot-ep\bin
+"
+				AdditionalDependencies="c:\xxxx.xxx"
+				Outputs="$(OutDir)$(TargetName)"/>
+			<Tool
+				Name="VCLinkerTool"
+				OutputFile=".\Release/iboshop.exe"
+				LinkIncremental="1"
+				SuppressStartupBanner="TRUE"
+				ProgramDatabaseFile=".\Release/iboshop.pdb"
+				SubSystem="1"
+				TargetMachine="1"/>
+			<Tool
+				Name="VCMIDLTool"
+				TypeLibraryName=".\Release/iboshop.tlb"
+				HeaderFileName=""/>
+			<Tool
+				Name="VCPostBuildEventTool"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="NDEBUG"
+				Culture="1031"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCWebDeploymentTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+		<Configuration
+			Name="Demo|Win32"
+			OutputDirectory="$(ConfigurationName)"
+			IntermediateDirectory="$(ConfigurationName)"
+			ConfigurationType="1"
+			UseOfMFC="1"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE"
+			CharacterSet="2">
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="2"
+				InlineFunctionExpansion="1"
+				PreprocessorDefinitions="WIN32;NDEBUG;_CONSOLE"
+				StringPooling="TRUE"
+				RuntimeLibrary="0"
+				EnableFunctionLevelLinking="TRUE"
+				UsePrecompiledHeader="2"
+				PrecompiledHeaderFile=".\Release/iboshop.pch"
+				AssemblerListingLocation=".\Release/"
+				ObjectFile=".\Release/"
+				ProgramDataBaseFileName=".\Release/"
+				WarningLevel="3"
+				SuppressStartupBanner="TRUE"/>
+			<Tool
+				Name="VCCustomBuildTool"
+				CommandLine="copy iboshop.cgi iboshop.cgx
+copy Ibocart.pm Ibocart.px
+copy Ibodata.pm Ibodata.px
+copy Ibouser.pm Ibouser.px
+copy Ibossp.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopay.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+copy Ibolib.pm Ibolib.px
+copy Ibostatic.pm Ibostatic.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/use CGI::Carp qw.*//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Iboesd.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Iboesd.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Iboesd.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibosicom.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibosicom.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibosicom.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibolib.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibolib.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibolib.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibostatic.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibostatic.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibostatic.px
+copy ibolib.px  ..\..\..\shoppilot-ep\bin\Ibolib.px
+copy jsfunct.js  ..\..\..\shoppilot-ep\bin\jsfunct.js
+copy iboshop.cgx  ..\..\..\shoppilot-ep\bin\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ep\bin\Ibocart.px
+copy ibodata.px  ..\..\..\shoppilot-ep\bin\Ibodata.px
+copy ibouser.px  ..\..\..\shoppilot-ep\bin\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ep\bin\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ep\bin\Ibosb.px
+copy ibopay.px  ..\..\..\shoppilot-ep\bin\Ibopay.px
+copy iboesd.px  ..\..\..\shoppilot-ep\bin\Iboesd.px
+copy ibosicom.px  ..\..\..\shoppilot-ep\bin\Ibosicom.px
+copy Ibostatic.px ..\..\..\shoppilot-ep\bin\Ibostatic.px
+copy *.isl ..\..\..\shoppilot-ep\bin
+copy html2pdf* ..\..\..\shoppilot-ep\bin
+"
+				Outputs="$(OutDir)$(TargetName)"/>
+			<Tool
+				Name="VCLinkerTool"
+				OutputFile=".\Release/iboshop.exe"
+				LinkIncremental="1"
+				SuppressStartupBanner="TRUE"
+				ProgramDatabaseFile=".\Release/iboshop.pdb"
+				SubSystem="1"
+				TargetMachine="1"/>
+			<Tool
+				Name="VCMIDLTool"
+				TypeLibraryName=".\Release/iboshop.tlb"
+				HeaderFileName=""/>
+			<Tool
+				Name="VCPostBuildEventTool"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="NDEBUG"
+				Culture="1031"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCWebDeploymentTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+		<Configuration
+			Name="Debug_AHE|Win32"
+			OutputDirectory="$(ConfigurationName)"
+			IntermediateDirectory="$(ConfigurationName)"
+			ConfigurationType="1"
+			UseOfMFC="0"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE"
+			CharacterSet="2">
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="0"
+				PreprocessorDefinitions="WIN32;_DEBUG;_CONSOLE"
+				RuntimeLibrary="5"
+				UsePrecompiledHeader="2"
+				PrecompiledHeaderFile=".\Debug/iboshop.pch"
+				AssemblerListingLocation=".\Debug/"
+				ObjectFile=".\Debug/"
+				ProgramDataBaseFileName=".\Debug/"
+				WarningLevel="3"
+				SuppressStartupBanner="TRUE"
+				DebugInformationFormat="4"/>
+			<Tool
+				Name="VCCustomBuildTool"
+				CommandLine="copy iboshop.cgi  iboshop.cgx
+copy Ibocart.pm Ibocart.px
+copy Ibodata.pm Ibodata.px
+copy Ibouser.pm Ibouser.px
+copy Ibossp.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopay.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+copy iboshop.cgx ..\..\..\shoppilot-ep\bin\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ep\bin\Ibocart.px
+copy ibodata.px ..\..\..\shoppilot-ep\bin\Ibodata.px
+copy ibouser.px ..\..\..\shoppilot-ep\bin\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ep\bin\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ep\bin\Ibosb.px
+copy ibopay.px ..\..\..\shoppilot-ep\bin\Ibopay.px
+copy iboesd.px ..\..\..\shoppilot-ep\bin\Iboesd.px
+copy Ibosicom.px ..\..\..\shoppilot-ep\bin\Ibosicom.px
+copy *.isl ..\..\..\shoppilot-ep\bin
+"
+				AdditionalDependencies="c:\xxxx.xxx"
+				Outputs="$(OutDir)$(TargetName)"/>
+			<Tool
+				Name="VCLinkerTool"
+				AdditionalDependencies="odbc32.lib odbccp32.lib md5.lib"
+				OutputFile=".\Debug/iboshop.exe"
+				LinkIncremental="1"
+				SuppressStartupBanner="TRUE"
+				GenerateDebugInformation="TRUE"
+				ProgramDatabaseFile=".\Debug/iboshop.pdb"
+				SubSystem="1"
+				TargetMachine="1"/>
+			<Tool
+				Name="VCMIDLTool"
+				TypeLibraryName=".\Debug/iboshop.tlb"
+				HeaderFileName=""/>
+			<Tool
+				Name="VCPostBuildEventTool"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="_DEBUG"
+				Culture="1031"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCWebDeploymentTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+		<Configuration
+			Name="OL2-Debug|Win32"
+			OutputDirectory="$(ConfigurationName)"
+			IntermediateDirectory="$(ConfigurationName)"
+			ConfigurationType="1"
+			UseOfMFC="0"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE"
+			CharacterSet="2">
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="0"
+				PreprocessorDefinitions="WIN32;_DEBUG;_CONSOLE"
+				RuntimeLibrary="5"
+				UsePrecompiledHeader="2"
+				PrecompiledHeaderFile=".\Debug/iboshop.pch"
+				AssemblerListingLocation=".\Debug/"
+				ObjectFile=".\Debug/"
+				ProgramDataBaseFileName=".\Debug/"
+				WarningLevel="3"
+				SuppressStartupBanner="TRUE"
+				DebugInformationFormat="4"/>
+			<Tool
+				Name="VCCustomBuildTool"
+				CommandLine="copy iboshopol.cgi iboshop.cgx
+copy Ibocartol.pm Ibocart.px
+copy Ibodataol.pm Ibodata.px
+copy Ibouserol.pm Ibouser.px
+copy Ibosspol.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopayol.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+copy Ibolib.pm Ibolib.px
+copy Ibostatic.pm Ibostatic.px
+copy jsfunct.js  ..\..\..\shoppilot-ep\binol\jsfunct.js
+copy iboshop.cgx  ..\..\..\shoppilot-ep\binol\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ep\binol\Ibocart.px
+copy ibodata.px  ..\..\..\shoppilot-ep\binol\Ibodata.px
+copy ibouser.px  ..\..\..\shoppilot-ep\binol\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ep\binol\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ep\binol\Ibosb.px
+copy ibopay.px  ..\..\..\shoppilot-ep\binol\Ibopay.px
+copy iboesd.px  ..\..\..\shoppilot-ep\binol\Iboesd.px
+copy ibosicom.px  ..\..\..\shoppilot-ep\binol\Ibosicom.px
+copy ibolib.px  ..\..\..\shoppilot-ep\binol\Ibolib.px
+copy Ibostatic.px ..\..\..\shoppilot-ep\bin\Ibostatic.px
+copy *.isl ..\..\..\shoppilot-ep\binol
+"
+				AdditionalDependencies="c:\xxxx.xxx"
+				Outputs="$(OutDir)$(TargetName)"/>
+			<Tool
+				Name="VCLinkerTool"
+				AdditionalDependencies="odbc32.lib odbccp32.lib md5.lib"
+				OutputFile=".\Debug/iboshop.exe"
+				LinkIncremental="1"
+				SuppressStartupBanner="TRUE"
+				GenerateDebugInformation="TRUE"
+				ProgramDatabaseFile=".\Debug/iboshop.pdb"
+				SubSystem="1"
+				TargetMachine="1"/>
+			<Tool
+				Name="VCMIDLTool"
+				TypeLibraryName=".\Debug/iboshop.tlb"
+				HeaderFileName=""/>
+			<Tool
+				Name="VCPostBuildEventTool"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="_DEBUG"
+				Culture="1031"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCWebDeploymentTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+		<Configuration
+			Name="OL2-Release|Win32"
+			OutputDirectory="$(ConfigurationName)"
+			IntermediateDirectory="$(ConfigurationName)"
+			ConfigurationType="1"
+			UseOfMFC="0"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE"
+			CharacterSet="2">
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="0"
+				PreprocessorDefinitions="WIN32;_DEBUG;_CONSOLE"
+				RuntimeLibrary="5"
+				UsePrecompiledHeader="2"
+				PrecompiledHeaderFile=".\Debug/iboshop.pch"
+				AssemblerListingLocation=".\Debug/"
+				ObjectFile=".\Debug/"
+				ProgramDataBaseFileName=".\Debug/"
+				WarningLevel="3"
+				SuppressStartupBanner="TRUE"
+				DebugInformationFormat="4"/>
+			<Tool
+				Name="VCCustomBuildTool"
+				CommandLine="copy iboshop.cgi  iboshop.cgx
+copy Ibocart.pm Ibocart.px
+copy Ibodata.pm Ibodata.px
+copy Ibouser.pm Ibouser.px
+copy Ibossp.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopay.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+copy Ibostatic.pm Ibostatic.px
+copy iboshop.cgx ..\..\..\shoppilot-ep\bin\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ep\bin\Ibocart.px
+copy ibodata.px ..\..\..\shoppilot-ep\bin\Ibodata.px
+copy ibouser.px ..\..\..\shoppilot-ep\bin\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ep\bin\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ep\bin\Ibosb.px
+copy ibopay.px ..\..\..\shoppilot-ep\bin\Ibopay.px
+copy iboesd.px ..\..\..\shoppilot-ep\bin\Iboesd.px
+copy Ibosicom.px ..\..\..\shoppilot-ep\bin\Ibosicom.px
+copy Ibostatic.px ..\..\..\shoppilot-ep\bin\Ibostatic.px
+copy *.isl ..\..\..\shoppilot-ep\bin
+"
+				AdditionalDependencies="c:\xxxx.xxx"
+				Outputs="$(OutDir)$(TargetName)"/>
+			<Tool
+				Name="VCLinkerTool"
+				AdditionalDependencies="odbc32.lib odbccp32.lib md5.lib"
+				OutputFile=".\Debug/iboshop.exe"
+				LinkIncremental="1"
+				SuppressStartupBanner="TRUE"
+				GenerateDebugInformation="TRUE"
+				ProgramDatabaseFile=".\Debug/iboshop.pdb"
+				SubSystem="1"
+				TargetMachine="1"/>
+			<Tool
+				Name="VCMIDLTool"
+				TypeLibraryName=".\Debug/iboshop.tlb"
+				HeaderFileName=""/>
+			<Tool
+				Name="VCPostBuildEventTool"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="_DEBUG"
+				Culture="1031"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCWebDeploymentTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+		<Configuration
+			Name="O2-Release|Win32"
+			OutputDirectory="$(ConfigurationName)"
+			IntermediateDirectory="$(ConfigurationName)"
+			ConfigurationType="1"
+			UseOfMFC="1"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE"
+			CharacterSet="2">
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="2"
+				InlineFunctionExpansion="1"
+				PreprocessorDefinitions="WIN32;NDEBUG;_CONSOLE"
+				StringPooling="TRUE"
+				RuntimeLibrary="0"
+				EnableFunctionLevelLinking="TRUE"
+				UsePrecompiledHeader="2"
+				PrecompiledHeaderFile=".\Release/iboshop.pch"
+				AssemblerListingLocation=".\Release/"
+				ObjectFile=".\Release/"
+				ProgramDataBaseFileName=".\Release/"
+				WarningLevel="3"
+				SuppressStartupBanner="TRUE"/>
+			<Tool
+				Name="VCCustomBuildTool"
+				CommandLine="copy iboshop.cgi iboshop.cgx
+copy Ibocart.pm Ibocart.px
+copy Ibodata.pm Ibodata.px
+copy Ibouser.pm Ibouser.px
+copy Ibossp.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopay.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/use CGI::Carp qw.*//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Iboesd.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Iboesd.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Iboesd.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibosicom.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibosicom.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibosicom.px
+copy iboshop.cgx  ..\..\..\shoppilot-ep\bin\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ep\bin\Ibocart.px
+copy ibodata.px  ..\..\..\shoppilot-ep\bin\Ibodata.px
+copy ibouser.px  ..\..\..\shoppilot-ep\bin\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ep\bin\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ep\bin\Ibosb.px
+copy ibopay.px  ..\..\..\shoppilot-ep\bin\Ibopay.px
+copy iboesd.px  ..\..\..\shoppilot-ep\bin\Iboesd.px
+copy ibosicom.px  ..\..\..\shoppilot-ep\bin\Ibosicom.px
+copy *.isl ..\..\..\shoppilot-ep\bin
+"
+				Outputs="$(OutDir)$(TargetName)"/>
+			<Tool
+				Name="VCLinkerTool"
+				OutputFile=".\Release/iboshop.exe"
+				LinkIncremental="1"
+				SuppressStartupBanner="TRUE"
+				ProgramDatabaseFile=".\Release/iboshop.pdb"
+				SubSystem="1"
+				TargetMachine="1"/>
+			<Tool
+				Name="VCMIDLTool"
+				TypeLibraryName=".\Release/iboshop.tlb"
+				HeaderFileName=""/>
+			<Tool
+				Name="VCPostBuildEventTool"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="NDEBUG"
+				Culture="1031"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCWebDeploymentTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+		<Configuration
+			Name="OL2Release|Win32"
+			OutputDirectory="$(ConfigurationName)"
+			IntermediateDirectory="$(ConfigurationName)"
+			ConfigurationType="1"
+			UseOfMFC="1"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE"
+			CharacterSet="2">
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="2"
+				InlineFunctionExpansion="1"
+				PreprocessorDefinitions="WIN32;NDEBUG;_CONSOLE"
+				StringPooling="TRUE"
+				RuntimeLibrary="0"
+				EnableFunctionLevelLinking="TRUE"
+				UsePrecompiledHeader="2"
+				PrecompiledHeaderFile=".\Release/iboshop.pch"
+				AssemblerListingLocation=".\Release/"
+				ObjectFile=".\Release/"
+				ProgramDataBaseFileName=".\Release/"
+				WarningLevel="3"
+				SuppressStartupBanner="TRUE"/>
+			<Tool
+				Name="VCCustomBuildTool"
+				CommandLine="copy iboshopol.cgi iboshop.cgx
+copy Ibocartol.pm Ibocart.px
+copy Ibodataol.pm Ibodata.px
+copy Ibouserol.pm Ibouser.px
+copy Ibosspol.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopayol.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+copy Ibolib.pm Ibolib.px
+copy Ibostatic.pm Ibostatic.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/use CGI::Carp qw.*//&quot; iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+//&quot; Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Iboesd.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Iboesd.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Iboesd.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibosicom.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibosicom.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibosicom.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibolib.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibolib.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibolib.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^#[^!].*//&quot; Ibostatic.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/##.*//&quot; Ibostatic.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e &quot;s/^\s+$//&quot; Ibostatic.px
+copy jsfunct.js  ..\..\..\shoppilot-ol\bin\jsfunct.js
+copy iboshop.cgx  ..\..\..\shoppilot-ol\bin\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ol\bin\Ibocart.px
+copy ibodata.px  ..\..\..\shoppilot-ol\bin\Ibodata.px
+copy ibouser.px  ..\..\..\shoppilot-ol\bin\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ol\bin\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ol\bin\Ibosb.px
+copy ibopay.px  ..\..\..\shoppilot-ol\bin\Ibopay.px
+copy iboesd.px  ..\..\..\shoppilot-ol\bin\Iboesd.px
+copy ibosicom.px  ..\..\..\shoppilot-ol\bin\Ibosicom.px
+copy ibolib.px  ..\..\..\shoppilot-ol\bin\Ibolib.px
+copy Ibostatic.px ..\..\..\shoppilot-ep\bin\Ibostatic.px
+copy *.isl ..\..\..\shoppilot-ol\bin
+"
+				Outputs="$(OutDir)$(TargetName)"/>
+			<Tool
+				Name="VCLinkerTool"
+				OutputFile=".\Release/iboshop.exe"
+				LinkIncremental="1"
+				SuppressStartupBanner="TRUE"
+				ProgramDatabaseFile=".\Release/iboshop.pdb"
+				SubSystem="1"
+				TargetMachine="1"/>
+			<Tool
+				Name="VCMIDLTool"
+				TypeLibraryName=".\Release/iboshop.tlb"
+				HeaderFileName=""/>
+			<Tool
+				Name="VCPostBuildEventTool"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="NDEBUG"
+				Culture="1031"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCWebDeploymentTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+	</Configurations>
+	<References>
+	</References>
+	<Files>
+		<File
+			RelativePath=".\checkimages.pl">
+		</File>
+		<File
+			RelativePath="deutsch.isl">
+		</File>
+		<File
+			RelativePath="english.isl">
+		</File>
+		<File
+			RelativePath=".\francais.isl">
+		</File>
+		<File
+			RelativePath=".\html2pdf.cgi">
+		</File>
+		<File
+			RelativePath=".\html2pdfcfg.ipl">
+		</File>
+		<File
+			RelativePath=".\iboadmin.pm">
+		</File>
+		<File
+			RelativePath="ibocart.pm">
+		</File>
+		<File
+			RelativePath="ibodata.pm">
+		</File>
+		<File
+			RelativePath="Iboesd.pm">
+		</File>
+		<File
+			RelativePath=".\Ibolib.pm">
+		</File>
+		<File
+			RelativePath="ibonews.cgi">
+		</File>
+		<File
+			RelativePath="ibopay.pm">
+		</File>
+		<File
+			RelativePath="Ibosb.pm">
+		</File>
+		<File
+			RelativePath="iboshop.cgi">
+		</File>
+		<File
+			RelativePath=".\Ibosicom.pm">
+		</File>
+		<File
+			RelativePath="Ibossp.pm">
+		</File>
+		<File
+			RelativePath=".\Ibostatic.pm">
+		</File>
+		<File
+			RelativePath="Ibouser.pm">
+		</File>
+		<File
+			RelativePath=".\importitems.pl">
+		</File>
+		<File
+			RelativePath=".\importuser.pl">
+		</File>
+		<File
+			RelativePath=".\jsfunct.js">
+		</File>
+	</Files>
+	<Globals>
+	</Globals>
+</VisualStudioProject>

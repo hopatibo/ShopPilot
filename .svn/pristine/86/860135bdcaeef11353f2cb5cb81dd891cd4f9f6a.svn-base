@@ -1,0 +1,531 @@
+// FlatVListCtrl.cpp : implementation file
+//
+
+#include "stdafx.h"
+#include "FlatVListCtrl.h"
+#include "CatObj.h"
+#include "StatObj.h"
+
+
+#ifdef _DEBUG
+#define new DEBUG_NEW
+#undef THIS_FILE
+static char THIS_FILE[] = __FILE__;
+#endif
+
+
+BOOL CFlatVListCtrlUser::bSortAscending;
+EDataType  CFlatVListCtrlUser::SortType;
+CString CFlatVListCtrlUser::SortColName;
+
+
+/////////////////////////////////////////////////////////////////////////////
+// CFlatVListCtrlUser
+
+CFlatVListCtrlUser::CFlatVListCtrlUser()
+{
+	pArray.SetSize(0,1024);
+}
+
+CFlatVListCtrlUser::~CFlatVListCtrlUser()
+{
+}
+
+
+BEGIN_MESSAGE_MAP(CFlatVListCtrlUser, CListCtrl)
+	//{{AFX_MSG_MAP(CFlatVListCtrl)
+	ON_NOTIFY_REFLECT(LVN_COLUMNCLICK, OnColumnClick)
+	ON_NOTIFY_REFLECT(LVN_GETDISPINFO, OnGetdispinfo)
+	ON_WM_CREATE()
+	//}}AFX_MSG_MAP
+END_MESSAGE_MAP()
+
+/////////////////////////////////////////////////////////////////////////////
+// CFlatVListCtrlUser message handlers
+
+int CFlatVListCtrlUser::OnCreate(LPCREATESTRUCT lpCreateStruct) 
+{
+	CListCtrl::OnCreate(lpCreateStruct);
+	CHeaderCtrl *x= GetHeaderCtrl();
+	m_wndFlatHeader.SubclassWindow(::GetDlgItem(m_hWnd,0));
+	return 0;
+}
+
+BOOL CFlatVListCtrlUser::PreCreateWindow(CREATESTRUCT &cs) 
+{
+//	cs.style |= LVS_REPORT;
+	return CListCtrl::PreCreateWindow(cs);
+}
+
+void CFlatVListCtrlUser::OnColumnClick(NMHDR* pNMHDR, LRESULT* pResult) 
+{
+	NM_LISTVIEW* pNMListView = (NM_LISTVIEW*)pNMHDR;
+
+
+	// If clicked on already sorted column, reverse sort order
+	if(pNMListView->iSubItem == m_wndFlatHeader.GetSortColumn(&bSortAscending))
+		bSortAscending = !bSortAscending;
+	else
+        bSortAscending = TRUE;
+
+	m_wndFlatHeader.SetSortColumn(pNMListView->iSubItem, bSortAscending);
+
+
+	SortType = m_wndFlatHeader.m_arrayColumnTyp[pNMListView->iSubItem];
+
+	HDITEM hdi;
+
+	TCHAR  lpBuffer[256];
+
+	hdi.mask = HDI_TEXT;
+	hdi.pszText = lpBuffer;
+	hdi.cchTextMax = 256;
+
+	m_wndFlatHeader.GetItem(pNMListView->iSubItem, &hdi);
+
+	SortColName = hdi.pszText;
+
+
+	Sort();
+
+	SetItemCount(pArray.GetSize() + 1);	//force redraw
+
+
+	*pResult = 0;
+}
+
+
+void CFlatVListCtrlUser::Sort(GENERICCOMPAREFN pfnCompare)
+{
+	CUserData ** prgstr = (CUserData**) pArray.GetData();
+
+	qsort(prgstr,pArray.GetSize(),sizeof(CObject*),(GENERICCOMPAREFN)pfnCompare);
+}
+	
+
+
+void CFlatVListCtrlUser::SetColumnType(int index, EDataType ctype) {
+	m_wndFlatHeader.m_arrayColumnTyp.InsertAt(index,ctype);
+}
+
+
+
+void CFlatVListCtrlUser::addItem(CObject *o) {
+	pArray.Add(o);	
+}
+
+void CFlatVListCtrlUser::redraw() {
+	SetItemCount(pArray.GetSize() +1);
+}
+
+long CFlatVListCtrlUser::GetItemData(int i) {
+	return (long) pArray[i-1];
+}
+
+void CFlatVListCtrlUser::insertItem(CObject *o, int i) {
+	pArray.InsertAt(i-1,o);	
+	SetItemCount(pArray.GetSize() + 1);	//force redraw
+}
+
+void CFlatVListCtrlUser::deleteItem(int i, BOOL redraw) {
+	DeleteItem(i-1);
+	pArray.RemoveAt(i-1);
+	if (redraw)	SetItemCount(pArray.GetSize() + 1);	//force redraw
+}
+
+void CFlatVListCtrlUser::deleteAllItems() {
+	pArray.RemoveAll();
+	DeleteAllItems();
+	SetItemCount(pArray.GetSize() + 1);	//force redraw
+}
+
+
+int CFlatVListCtrlUser::findItem(CObject *o) {
+	int size = pArray.GetSize();
+	for (int i =0; i < size; ++i) {
+		if (pArray[i] == o) return (i + 1);
+	}
+	return 1;
+}
+
+
+int CFlatVListCtrlUser::Compare(const void* lParam1,const void* lParam2)
+{
+
+	CUserData *x1 = *((CUserData **) (lParam1));
+	CUserData *x2 = *((CUserData **) (lParam2));
+
+//	CUserData **item1 = (CUserData **) (lParam1);
+//	CUserData **item2 = (CUserData **) (lParam2);
+
+
+//	CUserData* x1 = *item1;
+//	CUserData* x2 = *item2;
+	
+//	ASSERT(*item1 && *item2);
+	
+	int sOrder;
+	if (bSortAscending) 
+		sOrder = 1;
+	else
+		sOrder = -1;
+
+	// declare typed buffers
+	COleDateTime t1, t2;
+	__time64_t i1,i2;
+
+	switch (SortType)
+	{
+	case  dtINT:
+		return (atol(x1->GetDatabyName(SortColName)) - atol(x2->GetDatabyName(SortColName)))*sOrder;
+	case  dtDEC:
+		return (atof(x1->GetDatabyName(SortColName)) < atof(x2->GetDatabyName(SortColName)) ? -1 : 1)*sOrder;
+	case  dtDATETIME:
+		{
+		i1 = x1->GetDataTimeValuebyName(SortColName); 
+		i2 = x2->GetDataTimeValuebyName(SortColName);
+		return (int)((i1 - i2) * sOrder);
+		}
+	case  dtDATE:
+		{ 
+			CString t1,t2;
+			int p1,p2;
+			t1 = x1->GetDatabyName(SortColName);
+			t2 = x2->GetDatabyName(SortColName);
+			p1= t1.Find(".");
+			p2= t2.Find(".");
+			int day1 = atoi(t1.Left(p1));
+			int day2 = atoi(t2.Left(p2));
+			p1= t1.Find(".");
+			p2= t2.Find(".");
+			t1 = t1.Right(t1.GetLength() - p1 - 1);
+			t2 = t2.Right(t2.GetLength() - p2 - 1);
+			int month1 = atoi(t1.Left(p1));
+			int month2 = atoi(t2.Left(p2));
+			t1 = t1.Right(t1.GetLength() - p1 - 1);
+			t2 = t2.Right(t2.GetLength() - p2 - 1);
+			int year1 = atoi(t1);
+			int year2 = atoi(t2);
+			if (year1 - year2) {
+				return (year1 - year2) *sOrder;;
+			}
+			if (month1 - month2) {
+				return (month1 - month2) *sOrder;;
+			}
+			return (day1 - day2) *sOrder;
+		}
+
+	case  dtSTRING: {
+//		CString a1 = x1->GetDatabyName(SortColName);
+//		CString a2 = x2->GetDatabyName(SortColName);
+		int i = x1->GetDatabyName(SortColName).CompareNoCase(x2->GetDatabyName(SortColName))*sOrder;
+		return i;
+		}
+	default:
+		ASSERT("Error: attempt to sort a column without type.");
+		return 0;
+	}
+}
+
+//Windows is asking for the text to display, at item(iItemIndex), subitem(pItem->iSubItem)
+void CFlatVListCtrlUser::OnGetdispinfo(NMHDR* pNMHDR, LRESULT* pResult) 
+{
+	LV_DISPINFO* pDispInfo = (LV_DISPINFO*)pNMHDR;
+	HDITEM  aHeaderItem; 
+
+	LV_ITEM* pItem= &(pDispInfo)->item;
+	int index= pItem->iItem;
+
+	*pResult = 0;
+
+	CUserData* puser;
+
+
+	if (index) puser = (CUserData*) pArray[index-1]; //wegen neu Button
+		
+	if(pItem->mask & LVIF_TEXT)
+	{
+		if (index == 0) {
+		   if (pItem->iSubItem == 0)
+		 		lstrcpyn(pItem->pszText,"Neuer Kunde", pItem->cchTextMax);
+		} else {
+
+			int i = pArray.GetSize();
+			if (i == 0) return; //Array ist leer
+
+			CString Name;
+			aHeaderItem.mask = HDI_TEXT;
+			aHeaderItem.cchTextMax = 256;
+			aHeaderItem.pszText = Name.GetBuffer(256);
+			m_wndFlatHeader.GetItem(pItem->iSubItem,&aHeaderItem);
+			lstrcpyn(pItem->pszText, puser->GetDatabyName(Name), pItem->cchTextMax);
+		}
+	}
+	if(pItem->mask & LVIF_PARAM)
+	{
+		if (index) pItem->lParam = (long) puser;
+	}
+
+    if(pItem->mask & LVIF_IMAGE){
+         //  Fill in the image information.
+		if (index == 0) 
+         pItem->iImage = 14; // neuer Eintrag
+		else
+			if (puser->cttype == CUserData::CT_NORMAL)
+		         pItem->iImage = 10;
+			else if (puser->cttype == CUserData::CT_ONLINE) 
+	 					 pItem->iImage = 13;
+			else if (puser->cttype == CUserData::CT_ADMIN) 
+	 					 pItem->iImage = 18;
+			else if (puser->cttype == CUserData::CT_PROXY) 
+	 					 pItem->iImage = 19;
+
+	    }
+	*pResult = 0;
+}
+
+//#################################################################
+
+
+BOOL CFlatVListCtrlAuftr::bSortAscending;
+EDataType  CFlatVListCtrlAuftr::SortType;
+CString CFlatVListCtrlAuftr::SortColName;
+
+
+/////////////////////////////////////////////////////////////////////////////
+// CFlatVListCtrlAuftr
+
+CFlatVListCtrlAuftr::CFlatVListCtrlAuftr()
+{
+	pArray.SetSize(0,1024);
+}
+
+CFlatVListCtrlAuftr::~CFlatVListCtrlAuftr()
+{
+}
+
+
+BEGIN_MESSAGE_MAP(CFlatVListCtrlAuftr, CListCtrl)
+	//{{AFX_MSG_MAP(CFlatVListCtrlAuftr)
+	ON_NOTIFY_REFLECT(LVN_COLUMNCLICK, OnColumnClick)
+	ON_NOTIFY_REFLECT(LVN_GETDISPINFO, OnGetdispinfo)
+	ON_WM_CREATE()
+	//}}AFX_MSG_MAP
+END_MESSAGE_MAP()
+
+/////////////////////////////////////////////////////////////////////////////
+// CFlatVListCtrlAuftr message handlers
+
+int CFlatVListCtrlAuftr::OnCreate(LPCREATESTRUCT lpCreateStruct) 
+{
+	CListCtrl::OnCreate(lpCreateStruct);
+	CHeaderCtrl *x= GetHeaderCtrl();
+	m_wndFlatHeader.SubclassWindow(::GetDlgItem(m_hWnd,0));
+	return 0;
+}
+
+BOOL CFlatVListCtrlAuftr::PreCreateWindow(CREATESTRUCT &cs) 
+{
+//	cs.style |= LVS_REPORT;
+	return CListCtrl::PreCreateWindow(cs);
+}
+
+void CFlatVListCtrlAuftr::OnColumnClick(NMHDR* pNMHDR, LRESULT* pResult) 
+{
+	NM_LISTVIEW* pNMListView = (NM_LISTVIEW*)pNMHDR;
+
+
+	// If clicked on already sorted column, reverse sort order
+	if(pNMListView->iSubItem == m_wndFlatHeader.GetSortColumn(&bSortAscending))
+		bSortAscending = !bSortAscending;
+	else
+        bSortAscending = TRUE;
+
+	m_wndFlatHeader.SetSortColumn(pNMListView->iSubItem, bSortAscending);
+
+
+	SortType = m_wndFlatHeader.m_arrayColumnTyp[pNMListView->iSubItem];
+
+	HDITEM hdi;
+
+	TCHAR  lpBuffer[256];
+
+	hdi.mask = HDI_TEXT;
+	hdi.pszText = lpBuffer;
+	hdi.cchTextMax = 256;
+
+	m_wndFlatHeader.GetItem(pNMListView->iSubItem, &hdi);
+
+	SortColName = hdi.pszText;
+
+
+	Sort();
+
+	SetItemCount(pArray.GetSize() + 1);	//force redraw
+
+
+	*pResult = 0;
+}
+
+
+void CFlatVListCtrlAuftr::Sort(GENERICCOMPAREFN pfnCompare)
+{
+	CUserData ** prgstr = (CUserData**) pArray.GetData();
+
+	qsort(prgstr,pArray.GetSize(),sizeof(CObject*),(GENERICCOMPAREFN)pfnCompare);
+}
+	
+
+
+void CFlatVListCtrlAuftr::SetColumnType(int index, EDataType ctype) {
+	m_wndFlatHeader.m_arrayColumnTyp.InsertAt(index,ctype);
+}
+
+
+
+void CFlatVListCtrlAuftr::addItem(CObject *o) {
+	pArray.Add(o);	
+}
+
+void CFlatVListCtrlAuftr::redraw() {
+	SetItemCount(pArray.GetSize() +1);
+}
+
+long CFlatVListCtrlAuftr::GetItemData(int i) {
+	return (long) pArray[i-1];
+}
+
+void CFlatVListCtrlAuftr::insertItem(CObject *o, int i) {
+	pArray.InsertAt(i-1,o);	
+	SetItemCount(pArray.GetSize() + 1);	//force redraw
+}
+
+void CFlatVListCtrlAuftr::deleteItem(int i, BOOL redraw) {
+	DeleteItem(i-1);
+	pArray.RemoveAt(i-1);
+	if (redraw)	SetItemCount(pArray.GetSize() + 1);	//force redraw
+}
+
+void CFlatVListCtrlAuftr::deleteAllItems() {
+	pArray.RemoveAll();
+	DeleteAllItems();
+	SetItemCount(pArray.GetSize() + 1);	//force redraw
+}
+
+
+int CFlatVListCtrlAuftr::findItem(CObject *o) {
+	int size = pArray.GetSize();
+	for (int i =0; i < size; ++i) {
+		if (pArray[i] == o) return (i + 1);
+	}
+	return 1;
+}
+
+
+int CFlatVListCtrlAuftr::Compare(const void* lParam1,const void* lParam2)
+{
+
+	COrderItem *x1 = *((COrderItem **) (lParam1));
+	COrderItem *x2 = *((COrderItem **) (lParam2));
+
+	int sOrder;
+	if (bSortAscending) 
+		sOrder = 1;
+	else
+		sOrder = -1;
+
+	// declare typed buffers
+	COleDateTime t1, t2;
+	__time64_t i1,i2;
+
+	switch (SortType)
+	{
+	case  dtINT:
+		return (atol(x1->GetDatabyName(SortColName)) - atol(x2->GetDatabyName(SortColName)))*sOrder;
+	case  dtDEC:
+		return (atof(x1->GetDatabyName(SortColName)) < atof(x2->GetDatabyName(SortColName)) ? -1 : 1)*sOrder;
+/*	case  dtDATETIME:
+		{
+		i1 = x1->GetDataTimeValuebyName(SortColName); 
+		i2 = x2->GetDataTimeValuebyName(SortColName);
+		return (int)((i1 - i2) * sOrder);
+		} */
+	case  dtDATE:
+		{ 
+			CString t1,t2;
+			int p1,p2;
+			t1 = x1->GetDatabyName(SortColName);
+			t2 = x2->GetDatabyName(SortColName);
+			p1= t1.Find(".");
+			p2= t2.Find(".");
+			int day1 = atoi(t1.Left(p1));
+			int day2 = atoi(t2.Left(p2));
+			p1= t1.Find(".");
+			p2= t2.Find(".");
+			t1 = t1.Right(t1.GetLength() - p1 - 1);
+			t2 = t2.Right(t2.GetLength() - p2 - 1);
+			int month1 = atoi(t1.Left(p1));
+			int month2 = atoi(t2.Left(p2));
+			t1 = t1.Right(t1.GetLength() - p1 - 1);
+			t2 = t2.Right(t2.GetLength() - p2 - 1);
+			int year1 = atoi(t1);
+			int year2 = atoi(t2);
+			if (year1 - year2) {
+				return (year1 - year2) *sOrder;;
+			}
+			if (month1 - month2) {
+				return (month1 - month2) *sOrder;;
+			}
+			return (day1 - day2) *sOrder;
+		}
+
+	case  dtSTRING: {
+//		CString a1 = x1->GetDatabyName(SortColName);
+//		CString a2 = x2->GetDatabyName(SortColName);
+		int i = x1->GetDatabyName(SortColName).CompareNoCase(x2->GetDatabyName(SortColName))*sOrder;
+		return i;
+		}
+	default:
+		ASSERT("Error: attempt to sort a column without type.");
+		return 0;
+	}
+}
+
+//Windows is asking for the text to display, at item(iItemIndex), subitem(pItem->iSubItem)
+void CFlatVListCtrlAuftr::OnGetdispinfo(NMHDR* pNMHDR, LRESULT* pResult) 
+{
+	LV_DISPINFO* pDispInfo = (LV_DISPINFO*)pNMHDR;
+	HDITEM  aHeaderItem; 
+
+	LV_ITEM* pItem= &(pDispInfo)->item;
+	int index= pItem->iItem;
+
+	*pResult = 0;
+
+	COrderItem* poi;
+
+    return;
+	if (index) poi = (COrderItem*) pArray[index-1]; //wegen neu Button
+		
+	if(pItem->mask & LVIF_TEXT)
+	{
+			int i = pArray.GetSize();
+			if (i == 0) return; //Array ist leer
+
+			CString Name;
+			aHeaderItem.mask = HDI_TEXT;
+			aHeaderItem.cchTextMax = 256;
+			aHeaderItem.pszText = Name.GetBuffer(256);
+			m_wndFlatHeader.GetItem(pItem->iSubItem,&aHeaderItem);
+			lstrcpyn(pItem->pszText, poi->GetDatabyName(Name), pItem->cchTextMax);
+	}
+	if(pItem->mask & LVIF_PARAM)
+	{
+		if (index) pItem->lParam = (long) poi;
+	}
+
+    if(pItem->mask & LVIF_IMAGE){
+         //  Fill in the image information.
+    }
+	*pResult = 0;
+}

@@ -1,0 +1,7 @@
+
+
+$gesamt = 80000;
+$liste =  25000;
+
+$x = $gesamt/$liste;
+print $x;

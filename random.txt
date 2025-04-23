@@ -1,0 +1,50 @@
+	
+
+use strict;
+
+sub vartable {
+	my $index = $_[2];
+	my $anzahl = $_[3];
+	my ($color,$nocolumns);
+	my @colnames = ('FELDA','FELDB', 'FELDC', 'FELDD', 'FELDE', 'FELDF');
+
+ 	my $out =  qq {
+  	<tr class="artikelliste1">
+	  <td >Art.Nr.</td>
+	};
+	
+	$nocolumns = 1;
+	my $colindex;
+	foreach my $colname (@colnames) {
+	    my $col = ssp::get_var_article($colname);
+		if (length($col) > 1) {++$nocolumns;}
+		else {last;} 
+	 	$out .=  qq {
+		      <td>$col</td>
+		};
+   	}
+
+ 	$out .=  qq {
+      <td>Preis</td>
+      <td>Anzahl</td>
+	  <td>Bestand</td>
+	 </tr>
+	};
+
+
+    for(my $index = 0; $index < $anzahl ; ++$index) {  
+
+		my $artnr = ssp::get_var_varticle('itemid');
+		
+		if ($index % 2) {
+			$color = "artikelliste1";
+		} else {
+			$color = "artikelliste2";
+		}
+   
+   	    for(my $i = 0; $i < $nocolumns ; ++$i) { 
+			my $val= ssp::get_var_varticle($colnames[$i],$index);
+			$out .= qq{<td>$val</td>\n};
+		}
+	}
+}

@@ -1,0 +1,27 @@
+// IsFileDlg.cpp: Implementierung der Klasse CIsFileDlg.
+//
+//////////////////////////////////////////////////////////////////////
+
+#include "stdafx.h"
+#include "stdafx.h"
+#include "IsFileDlg.h"
+
+#ifdef _DEBUG
+#undef THIS_FILE
+static char THIS_FILE[]=__FILE__;
+#define new DEBUG_NEW
+#endif
+
+//////////////////////////////////////////////////////////////////////
+// Konstruktion/Destruktion
+//////////////////////////////////////////////////////////////////////
+
+CIsFileDlg::CIsFileDlg()
+{
+
+}
+
+CIsFileDlg::~CIsFileDlg()
+{
+
+}

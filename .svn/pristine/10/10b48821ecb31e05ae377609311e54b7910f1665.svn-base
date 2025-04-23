@@ -1,0 +1,66 @@
+// OrderParaPg.cpp: Implementierungsdatei
+//
+
+#include "stdafx.h"
+#include "istool.h"
+#include "OrderUstPg.h"
+#include "Shop.h"
+
+#ifdef _DEBUG
+#define new DEBUG_NEW
+#undef THIS_FILE
+static char THIS_FILE[] = __FILE__;
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+// Eigenschaftenseite OrderUst 
+
+IMPLEMENT_DYNCREATE(COrderUstPg, CPropertyPage)
+
+COrderUstPg::COrderUstPg(CShop *s) : CPropertyPage(COrderUstPg::IDD)
+{
+	mys = s;
+	m_ustsatz       = mys->m_UstSatz  ;
+	m_ustsatz2      = mys->m_UstSatz2  ;
+	m_ustsatz3      = mys->m_UstSatz3  ;
+
+	m_usttext      = mys->m_UstText  ;
+}
+
+COrderUstPg::~COrderUstPg()
+{
+}
+
+void COrderUstPg::DoDataExchange(CDataExchange* pDX)
+{
+	CPropertyPage::DoDataExchange(pDX);
+	//{{AFX_DATA_MAP(COrderUstPg)
+	DDX_Text(pDX, IDC_USTSATZ, m_ustsatz);
+	DDV_MinMaxFloat(pDX, m_ustsatz, 0.f, 100.f);
+	DDX_Text(pDX, IDC_USTTEXT, m_usttext);
+	DDX_Text(pDX, IDC_USTSATZ2, m_ustsatz2);
+	DDV_MinMaxFloat(pDX, m_ustsatz2, 0.f, 100.f);
+	DDX_Text(pDX, IDC_USTSATZ3, m_ustsatz3);
+	DDV_MinMaxFloat(pDX, m_ustsatz3, 0.f, 100.f);
+	//}}AFX_DATA_MAP
+}
+
+
+BEGIN_MESSAGE_MAP(COrderUstPg, CPropertyPage)
+	//{{AFX_MSG_MAP(COrderUstPg)
+		// HINWEIS: Der Klassen-Assistent fügt hier Zuordnungsmakros für Nachrichten ein
+	//}}AFX_MSG_MAP
+END_MESSAGE_MAP()
+
+/////////////////////////////////////////////////////////////////////////////
+// Behandlungsroutinen für Nachrichten OrderUst 
+
+void COrderUstPg::OnOK() 
+{
+	UpdateData();
+	mys->m_UstSatz   = m_ustsatz;
+	mys->m_UstSatz2  = m_ustsatz2;
+	mys->m_UstSatz3  = m_ustsatz3;
+	mys->m_UstText   = m_usttext;
+	CPropertyPage::OnOK();
+}

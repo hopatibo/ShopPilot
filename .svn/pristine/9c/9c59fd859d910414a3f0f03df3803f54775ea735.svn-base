@@ -1,0 +1,2438 @@
+%mytexts = (
+
+##############################################################################
+# alle Text mit TEXTxxx sind Systemtrexte und dürfen nicht gelöscht werden.
+# Sie werden für interne Meldungen und Fehlermeldungen benutzt
+
+    #xxx => {
+    #    de => '',
+    #    en => '',
+    #    fr => '',
+    #    it => '',
+    #},
+
+# Kurzbezeichnung der verfügbaren Sprachen      
+    TEXT000 => {
+        de => 'de',
+        en => 'en',
+        fr => 'fr',
+        it => 'it',
+    },
+
+# Fehler beim Ausfüllen des Bestellformulars
+	TEXT001 => {
+        de => 'unvollst&auml;ndige Angaben',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT002 => {
+        de => '<br />Bitte ergänzen Sie die Angaben.<br />',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT003 => {
+        de => 'Daten sind registriert',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT004 => {
+        de => '<br /><h2>Vielen Dank für Ihre verbindliche Bestellung.</H2> In wenigen Minuten werden Sie eine Antwort erhalten.',
+        en => '',
+        fr => '',
+        it => '',
+    },
+
+
+
+
+# Bestätigungsmail
+	TEXT006 => {
+        de => 'Artikel',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT007 => {
+        de => 'Beschreibung',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT008 => {
+        de => 'Anz',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT009 => {
+        de => 'Preis',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT010 => {
+        de => 'Gesamt',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT011 => {
+        de => 'Versandkosten',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT012 => {
+        de => 'Rabatt',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT013 => {
+        de => 'enthaltene MwSt.',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT214 => {
+        de => 'Gesamtzahl:',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT215 => {
+        de => 'Summe:',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT216 => {
+        de => 'Mindermenge',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT217 => {
+        de => 'Zahlungskosten',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT218 => {
+        de => 'Zwischensumme',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT219 => {
+        de => 'Nettobetrag',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT220 => {
+        de => 'Kunden Rabatt',
+        en => '',
+        fr => '',
+        it => '',
+    },
+
+# Fehler beim Ausfüllen des Bestellformulars 
+	TEXT014 => {
+        de => 'Fehlerhafte Angaben',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT015 => {
+        de => '<br /><h2>Die gewählte Zahlungsart ist nicht möglich<h2><br />Bitte wählen Sie eine andere Zahlungsart<br />',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT017 => {
+        de => '<br /><h2>Die Zahlungsdaten sind nicht plausibel</h2><br />Bitte überprüfen Sie die Zahlungsdaten<br />',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT019 => {
+        de => '<br /><h2>Die Kreditkartendaten sind nicht plausibel</h2><br />Bitte überprüfen Sie den ausgewählten Kartentyp und die Nummer<br />',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT021 => {
+        de => '<br /><h2>Die eMail-Adresse ist nicht korrekt</h2><br /> Bitte überprüfen Sie den Eintrag $email für die eMail-Adresse<br />',
+        en => '',
+        fr => '',
+        it => '',
+    },
+
+
+# Warenkorb
+
+
+	TEXT022 => {
+        de => 'ändern',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT023 => {
+        de => 'ok',
+        en => '',
+        fr => '',
+        it => '',
+    },
+
+# Seiten oder Artikel fehlen 
+
+	TEXT024 => {
+        de => 'kein Artikel vorhanden',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT026 => {
+        de => 'diese Seite ist im Aufbau',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT028 => {
+        de => 'keine Produkte oder Verzeichniseintrag vorhanden',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT029 => {
+        de => 'Seite ist noch nicht verfügbar',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT030 => {
+        de => '<b>Mit dem Ausbau des Shops wird diese Seite bald zu Verfügung stehen</b>',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT031 => {
+        de => '<p>Es befindet sich kein Artikel im Warenkorb.<br />Wählen Sie zunächst den Artikel aus (in den Warenkorb legen) und führen Sie dann die Bestellfunktion aus.</p>',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT032 => {
+        de => 'kein Artikel ausgewählt',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT033 => {
+        de => '<p>Es ist keine Zahlungsart (Nachnahme, Kredikarte o.a.) ausgewählt.<br />Im Warenkorb finden Sie verschiedene Möglichkeiten.<br />Wählen Sie bitte die von Ihnen gewünschte Zahlungsart aus.</p>',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT034 => {
+        de => 'keine Zahlungsart ausgewählt',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT035 => {
+        de => 'Ihr Bestellsummme ist leider zu gering, um den Gutschein einzulösen. Sie können die Bestellsumme erhöhen oder den Gutschein aus dem Warenkorb entfernen.',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT036 => {
+        de => 'Bestellsumme zu gering für Gutscheineinlösung',
+        en => '',
+        fr => '',
+        it => '',
+    },
+#sonstiges
+	TEXT040 => {
+        de => '&lt; zurück',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT041 => {
+        de => 'schließen',
+        en => '',
+        fr => '',
+        it => '',
+    },
+
+#Dezimalzeichen
+	TEXT050 => {
+        de => ',',
+        en => '',
+        fr => '',
+        it => '',
+    },
+#interne texte
+	TEXT100 => {
+        de => 'Detail',
+        en => '',
+        fr => '',
+        it => '',
+    },
+
+	TEXT101 => {
+        de => 'Inhalt',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT102 => {
+        de => 'zurück',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT103 => {
+        de => 'in den Warenkorb',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT104 => {
+        de => 'bestellen',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT105 => {
+        de => 'verschlüsselte Bestellung',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT106 => {
+        de => 'Warenkorb',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT107 => {
+        de => 'Warenkorb anzeigen',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT109 => {
+        de => 'Warenkorb löschen',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT111 => {
+        de => 'suchen',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT112 => {
+        de => 'merken',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT113 => {
+        de => 'loeschen',
+        en => '',
+        fr => '',
+        it => '',
+    },
+# Wenn bei Radiobutton keine Button gedrückt ist (JS POPUP Window)
+	TEXT120 => {
+        de => 'Wählen Sie bitte einen Artikel aus.',
+        en => '',
+        fr => '',
+        it => '',
+    },
+# Default für Zahlungsart Listbox
+	TEXT121 => {
+        de => '--Bitte ausw&auml;hlen!--',
+        en => '',
+        fr => '',
+        it => '',
+    },
+# Wenn bei Varianten keine Selektiert wurde (JS POPUP Window)
+	TEXT122 => {
+        de => 'Wählen Sie bitte einen Artikel aus.',
+        en => '',
+        fr => '',
+        it => '',
+    },
+# Wenn bei Listboxen kein Eintrag selektiert wurde (JS POPUP Window)
+	TEXT124 => {
+        de => 'Wählen Sie bitte eine Eigenschaft aus.',
+        en => '',
+        fr => '',
+        it => '',
+    },
+# 1. Text in der Listbox
+	TEXT125 => {
+        de => 'Bitte wählen!',
+        en => '',
+        fr => '',
+        it => '',
+    },
+# Zahlungssysteme
+	TEXT150 => {
+        de => 'Ihre Bestellung kann mit dieser Zahlungsart nicht ausgef&uuml;hrt werden.<br />Wählen Sie bitte im Warenkorb eine andere Zahlungsart aus. ',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT151 => {
+        de => 'Bestellung abgebrochen !',
+        en => '',
+        fr => '',
+        it => '',
+    },
+# POSH Service
+	TEXT170 => {
+        de => 'Die angegebenen Kreditkartendaten sind ung&uuml;ltig. Bitte &uuml;berpr&uuml;fen Sie Ihre Angaben.',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT171 => {
+        de => 'Die Pr&uuml;fung der Zahlungsdaten ist zur Zeit nicht m&ouml;glich. Bitte w&auml;hlen Sie eine andere Zahlungsart oder warten Sie einige Minuten und versuchen es dann erneut.',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT172 => {
+        de => 'Interner Fehler. Bitte w&auml;hlen Sie eine andere Zahlungsart.',
+        en => '',
+        fr => '',
+        it => '',
+    },
+# Enterprise
+# Anzahl entspricht nicht der Packungsgroesse (JS POPUP Window)
+
+	TEXT200 => {
+        de => 'Die Anzahl entspricht nicht der Packungsgroesse. Bitte geben Sie die Anzahl erneut ein.',
+        en => '',
+        fr => '',
+        it => '',
+    },
+# Anzahl zu unterschreitet die Mindestmenge (JS POPUP Window)
+	TEXT202	=> {
+        de => 'Für diesen Artikel gibt es eine Mindestmenge. Bitte geben Sie die Anzahl erneut ein.',
+        en => '',
+        fr => '',
+        it => '',
+    },
+# weitereseiten
+	TEXT203 => {
+        de => '&lt;&lt;',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT204 => {
+        de => '&gt;&gt;',
+        en => '',
+        fr => '',
+        it => '',
+    },
+# Trenner zwischen Kategorien in den gruppierten Suchergebnissen
+	TEXT210 => {
+        de => '&nbsp;&gt;&nbsp;',
+        en => '',
+        fr => '',
+        it => '',
+    },
+# Suche
+	TEXT230 => {
+        de => 'Ihre Suche ergab keine Treffer.<br />Suche erneut mit:',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT231 => {
+        de => 'Meinten Sie:.*?class=spell><b><i>(.*?)<\/i>',
+        en => '',
+        fr => '',
+        it => '',
+    },
+
+#Kundenaccount ist deaktiviert
+	TEXT240 => {
+        de => 'Dieser Account ist momentan deaktiviert.',
+        en => '',
+        fr => '',
+        it => '',
+    },
+
+#Lagerbestand LBSAUTO
+	TEXT250 => {
+        de => 'Der Lagerbestand reicht nicht aus.',
+        en => '',
+        fr => '',
+        it => '',
+    },
+# Artikel pro Seite
+	TEXT260 => {
+        de => 'Artikel pro Seite',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT261 => {
+        de => 'ok',
+        en => '',
+        fr => '',
+        it => '',
+    },
+
+
+######## ShopPilot Forms ################
+	TEXT401 => {
+        de => 'Fehler bei Passworteingabe',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT402 => {
+        de => 'Passwort ist zu kurz, mindestens 4 Zeichen sind notwendig',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT403 => {
+        de => 'Passwörter sind nicht identisch',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT410 => {
+        de => 'Benutzername ungültig ',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT411 => {
+        de => 'Benutzer ist schon vorhanden, wählen Sie einen anderen Namen',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT412 => {
+        de => 'Enthält Leerzeichen, wählen Sie einen Namen der nur aus Buchstaben und Zahlen besteht',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT420 => {
+        de => 'Ein Benutzer mit dieser Mailadresse ist schon angemeldet.',
+        en => '',
+        fr => '',
+        it => '',
+    },
+	TEXT430 => {
+        de => 'Formular fordert Captacha.',
+        en => '',
+        fr => '',
+        it => '',
+    },
+#######################################################################################################
+# Ende Systemtexte
+    page_home => {
+        de => 'Startseite',
+        en => 'Homepage',
+    },
+    page_searchresults => {
+        de => 'Suchergebnisse',
+        en => 'Search results',
+    },
+    page_login => {
+        de => 'Login',
+        en => 'Login',
+    },
+    page_cart => {
+        de => 'Warenkorb',
+        en => 'Cart',
+    },
+    page_order => {
+        de => 'Bestellung',
+        en => 'Order',
+    },
+    page_useraccount => {
+        de => 'Kundenbereich',
+        en => 'Useraccount',
+    },
+    page_imprint => {
+        de => 'Impressum',
+        en => 'Imprint',
+    },
+    
+    
+    cart_title => {
+        de => 'Ihr Warenkorb',
+        en => 'Ihr Warenkorb',
+    },
+    
+    cart_artikel => {
+        de => 'Artikel',
+        en => 'Product',
+    },
+    
+    cart_beschreibung => {
+        de => 'Beschreibung',
+        en => 'Description',
+    },
+    
+    cart_menge => {
+        de => 'Menge',
+        en => 'Amount',
+    },
+    
+    cart_preis => {
+        de => 'Preis',
+        en => 'Price',
+    },
+    
+    cart_total => {
+        de => 'Total',
+        en => 'Total',
+    },
+    
+    cart_aendern => {
+        de => 'Ändern',
+        en => 'Change',
+    },
+    
+    cart_loeschen => {
+        de => 'Löschen',
+        en => 'Remove',
+    },
+    
+    cart_loeschen_confirm => {
+        de => 'Möchten Sie diesen Artikel wirklich aus dem Warenkorb entfernen?',
+        en => 'Are you sure that you want to remove this product from your cart?',
+    },
+    
+    ja => {
+        de => 'Ja',
+        en => 'Yes',
+    },
+    
+    nein => {
+        de => 'Nein',
+        en => 'No',
+    },
+    
+    item => {
+        de => 'Artikel',
+        en => 'Article',
+    },
+    
+    items => {
+        de => 'Artikel',
+        en => 'Article',
+    },
+    
+    cart_summary_prodsum => {
+        de => 'Zwischensumme / Warenwert',
+        en => 'Goods value',
+    },
+    
+    cart_summary_minder => {
+        de => 'Mindermengenzuschlag',
+        en => 'Less add',
+    },
+    
+    cart_summary_shipping => {
+        de => 'Versandkosten',
+        en => 'Shipping',
+    },
+    
+    cart_summary_total1 => {
+        de => 'Gesamt netto',
+        en => 'Total net',
+    },
+    
+    cart_summary_tax => {
+        de => 'MWST',
+        en => 'Tax',
+    },
+    
+    cart_summary_total2 => {
+        de => 'Zwischensumme / Gesamt brutto',
+        en => 'Total',
+    },
+    
+    cart_summary_total3 => {
+        de => 'Rechnungsbetrag',
+        en => 'Invoice value',
+    },
+    
+    forms_altorder_title => {
+        de => 'Bestellart',
+        en => 'order type',
+    },
+        
+    forms_altorder_ordertype_header1 => {
+        de => 'Ohne Anmeldung einkaufen',
+        en => 'Order without user account',
+    },
+        
+    forms_altorder_ordertype_info1 => {
+        de => 'Bestellen Sie ohne Kundenkonto',
+        en => 'Order without an user account',
+    },
+    
+    forms_altorder_ordertype_header2 => {
+        de => 'Neu Registrieren',
+        en => 'Create an user account',
+    },
+    
+    forms_altorder_ordertype_info2 => {
+        de => 'Bestellen Sie ohne bestehendes Kundenkonto,
+                aber registrieren Sie sich bei uns während des Bestellvorgangs.
+                Beim nächsten Mal können Sie sich dann einfach mit
+                Ihrem Usernamen, Ihrer Mailadresse oder Ihrer Kundennummer einloggen.',
+        en => 'You are odering without an existing user account,
+                please register while ordering.',
+    },
+    
+    forms_altorder_ordertype_header3 => {
+        de => 'Ich bin schon Kunde',
+        en => 'Use an existing user account',
+    },
+    
+    forms_altorder_ordertype_info3 => {
+        de => 'Bestellen Sie über Ihr bestehendes Kundenkonto.
+                Geben Sie dazu unten Ihre Anmeldedaten ein.',
+        en => 'Order with an user account',
+    },
+    
+    useraccount_login_title => {
+        de => 'Bitte melden Sie sich an',
+        en => 'Please do your registration',
+    },
+    
+    useraccount_login_login_label => {
+        de => 'Login',
+        en => 'Login',
+    },
+    
+    useraccount_login_pass_label => {
+        de => 'Passwort',
+        en => 'Password',
+    },
+    
+    useraccount_login_pass_repeat_label => {
+        de => 'Passwort wiederholen',
+        en => 'repeat password',
+    },
+    
+    useraccount_login_stay_logged => {
+        de => 'angemeldet bleiben',
+        en => 'stay logged in',
+    },
+    
+    placecart_btn => {
+        de => 'In den Warenkorb',
+        en => 'Place to cart',
+    },
+    
+    placecart_successdlg_title => {
+        de => 'Der Artikel ist nun in Ihrem Warenkorb',
+        en => 'The product is in your cart now',
+    },
+    
+    placecart_successdlg_order => {
+        de => 'Warenkorb anzeigen',
+        en => 'Show cart',
+    },
+    
+    placecart_successdlg_close => {
+        de => 'Weiter einkaufen',
+        en => 'Continue shopping',
+    },
+    
+    merch_logo => {
+        de => '',
+        en => '',
+    },
+    
+    merch_email => {
+        de => 'info@shoppilot.de',
+        en => 'info@shoppilot.de',
+    },
+    
+    merch_phone => {
+        de => '+49 (0)2166-9989 530',
+        en => '+49 (0)2166-9989 530',
+    },
+    
+    merch_phone_raw => {
+        de => '+4921669989530',
+        en => '+4921669989530',
+    },
+    
+    password_lost_title => {
+        de => 'Passwort vergessen',
+        en => 'Passwort vergessen',
+    },
+    
+    password_lost_info => {
+        de => 'Um Ihre Zugangsdaten von uns anzufordern geben Sie bitte die Emailadresse an, <br>
+                mit der Sie sich im Shop registriert haben und w&auml;hlen Sie "Zugangsdaten anfordern".',
+        en => 'Um Ihre Zugangsdaten von uns anzufordern geben Sie bitte die Emailadresse an, <br>
+                mit der Sie sich im Shop registriert haben und w&auml;hlen Sie "Zugangsdaten anfordern".',
+    },
+    
+    password_lost_email => {
+        de => 'Ihre registrierte Emailadresse',
+        en => 'Ihre registrierte Emailadresse',
+    },
+    
+    password_lost_submit => {
+        de => 'Zugangsdaten anfordern',
+        en => 'Zugangsdaten anfordern',
+    },
+    
+    password_link_sent_title => {
+        de => 'Passworterinnerung',
+        en => 'Passworterinnerung',
+    },
+    
+    password_link_sent_info => {
+        de => 'Wir haben Ihnen eine Email zum Zurücksetzen Ihres Passwortes zugesendet.',
+        en => 'Wir haben Ihnen eine Email zum Zurücksetzen Ihres Passwortes zugesendet.',
+    },
+    
+    password_link_error_title => {
+        de => 'Passworterinnerung',
+        en => 'Passworterinnerung',
+    },
+    
+    password_link_error_info => {
+        de => 'Es trat ein interner Fehler auf.<br>Bitte wenden Sie sich an den Support.',
+        en => 'Es trat ein interner Fehler auf.<br>Bitte wenden Sie sich an den Support.',
+    },
+    
+    password_reset_ok_title => {
+        de => 'Passworterinnerung',
+        en => 'Passworterinnerung',
+    },
+    
+    password_reset_ok_info => {
+        de => 'Sie haben Ihr Passwort erfolgreich zurückgesetzt.<br>Sie können sich mit dem folgenden Passwort anmelden:<br><kbd class="password_lost_newpass">$newpass</kbd><br>Bitte ändern Sie das neue Passwort umgehend!',
+        en => 'Sie haben Ihr Passwort erfolgreich zurückgesetzt.<br>Sie können sich mit dem folgenden Passwort anmelden:<br><kbd class="password_lost_newpass">$newpass</kbd><br>Bitte ändern Sie das neue Passwort umgehend!',
+    },
+    
+    password_reset_error_title => {
+        de => 'Passworterinnerung',
+        en => 'Passworterinnerung',
+    },
+    
+    password_reset_error_info => {
+        de => 'Es trat ein Fehler auf.<br>Bitte überprüfen Sie, ob der aufgerufene Link dem in der Email aufgeführten Link entspricht.<br>Sollte das Problem weiterhin bestehen, wenden Sie sich bitte an den Support.',
+        en => 'Es trat ein Fehler auf.<br>Bitte überprüfen Sie, ob der aufgerufene Link dem in der Email aufgeführten Link entspricht.<br>Sollte das Problem weiterhin bestehen, wenden Sie sich bitte an den Support.',
+    },
+    
+    voucher_add_title => {
+        de => 'Gutscheineingabe',
+        en => 'Gutscheineingabe',
+    },
+    voucher_add_info => {
+        de => 'Haben Sie einen Gutschein erhalten?<br>Lösen Sie ihn hier ein.',
+        en => 'Haben Sie einen Gutschein erhalten?<br>Lösen Sie ihn hier ein.',
+    },
+    voucher_add_hint_demoshop => {
+        de => 'Im Demoshop können Sie den Gutschein <b>_GS_testgutschein</b> einlösen.',
+        en => 'Im Demoshop können Sie den Gutschein <b>_GS_testgutschein</b> einlösen.',
+    },
+    voucher_add_input_label => {
+        de => 'Gutschein-Code',
+        en => 'Gutschein-Code',
+    },
+    voucher_add_submit => {
+        de => 'einlösen',
+        en => 'einlösen',
+    },
+    voucher_add_res_no_coupon => {
+        de => 'Der eingegebene Code ist ungültig',
+        en => 'Der eingegebene Code ist ungültig',
+    },
+    voucher_add_res_not_found => {
+        de => 'Der eingegebene Code ist ungültig',
+        en => 'Der eingegebene Code ist ungültig',
+    },
+    voucher_add_res_min_value_not_reached => {
+        de => 'Der erforderliche Mindestbestellwert wurde noch nicht erreicht',
+        en => 'Der erforderliche Mindestbestellwert wurde noch nicht erreicht',
+    },
+    voucher_add_res_expired => {
+        de => 'Der Code ist nicht mehr gültig',
+        en => 'Der Code ist nicht mehr gültig',
+    },
+    voucher_add_res_already_used => {
+        de => 'Der Code wurde schon verwendet',
+        en => 'Der Code wurde schon verwendet',
+    },
+    voucher_add_res_ok => {
+        de => 'Der Code wurde erfolgreich eingetragen',
+        en => 'Der Code wurde erfolgreich eingetragen',
+    },
+    
+    error => {
+        de => 'Fehler',
+        en => 'Fehler',
+    },
+    
+    fav_add_ok => {
+        de => 'Der Artikel wurde in die Merkliste eingetragen',
+        en => 'Der Artikel wurde in die Merkliste eingetragen',
+    },
+    
+    fav_add_err_login => {
+        de => 'Sie müssen sich im Shop einloggen um Artikel auf die Merkliste legen zu können',
+        en => 'Sie müssen sich im Shop einloggen um Artikel auf die Merkliste legen zu können',
+    },
+    
+    fav_add_err_internal => {
+        de => 'Interner Fehler',
+        en => 'Interner Fehler',
+    },
+    
+    fav_del_ok => {
+        de => 'Der Artikel wurde von der Merkliste entfernt',
+        en => 'Der Artikel wurde von der Merkliste entfernt',
+    },
+    
+    fav_del_err_login => {
+        de => 'Sie müssen sich im Shop einloggen um Zugriff auf die Merkliste zu haben',
+        en => 'Sie müssen sich im Shop einloggen um Zugriff auf die Merkliste zu haben',
+    },
+    
+    fav_del_err_internal => {
+        de => 'Interner Fehler',
+        en => 'Interner Fehler',
+    },
+    
+    fav_del_all_ok => {
+        de => 'Die Merkliste wurde gelöscht',
+        en => 'Die Merkliste wurde gelöscht',
+    },
+    
+    shopsearch_nothing_found => {
+        de => 'Keine Artikel gefunden',
+        en => 'Keine Artikel gefunden',
+    },
+    
+    shopsearch_matching_items => {
+        de => 'Passende Artikel',
+        en => 'Passende Artikel',
+    },
+    
+    shopsearch_search_all => {
+        de => 'Alle Artikel suchen',
+        en => 'Alle Artikel suchen',
+    },
+    
+    show_item => {
+        de => 'Artikel anzeigen',
+        en => 'Artikel anzeigen',
+    },
+    
+    back => {
+        de => 'zurück',
+        en => 'zurück',
+    },
+    
+    previous => {
+        de => 'zurück',
+        en => 'zurück',
+    },
+    
+    next => {
+        de => 'weiter',
+        en => 'weiter',
+    },
+    
+    topsellers_title => {
+        de => 'Unsere Topseller',
+        en => 'Unsere Topseller',
+    },
+    
+    contact_title => {
+        de => 'Kontaktformular',
+        en => 'Kontaktformular',
+    },
+    
+    contact_teaser => {
+        de => 'Die einfachste Möglichkeit mit uns Kontakt aufzunehmen',
+        en => 'Die einfachste Möglichkeit mit uns Kontakt aufzunehmen',
+    },
+    
+    contact_teaser_link => {
+        de => 'unser Kontaktformular',
+        en => 'unser Kontaktformular',
+    },
+    
+    hotline_title => {
+        de => 'Hotline',
+        en => 'Hotline',
+    },
+    
+    hotline_teaser => {
+        de => 'Sie können uns über folgende Nummer telefonisch erreichen',
+        en => 'Sie können uns über folgende Nummer telefonisch erreichen',
+    },
+    
+    email_title => {
+        de => 'eMail',
+        en => 'eMail',
+    },
+    
+    email_teaser => {
+        de => 'Schreiben Sie uns eine eMail',
+        en => 'Schreiben Sie uns eine eMail',
+    },
+    
+    shop_title => {
+        de => 'Demoshop',
+        en => 'Demoshop',
+    },
+    
+    shop_title_teaser => {
+        de => 'Die Freiheit Erfolg zu haben...',
+        en => 'Die Freiheit Erfolg zu haben...',
+    },
+    
+    agb => {
+        de => 'AGB',
+        en => 'AGB',
+    },
+    
+    information => {
+        de => 'Informationen',
+        en => 'Informationen',
+    },
+    
+    shipping_cost => {
+        de => 'Versandkosten',
+        en => 'Versandkosten',
+    },
+    
+    contact => {
+        de => 'Kontakt',
+        en => 'Kontakt',
+    },
+    
+    categories => {
+        de => 'Kategorien',
+        en => 'Kategorien',
+    },
+    
+    search_placeholder => {
+        de => 'Suchen nach...',
+        en => 'Suchen nach...',
+    },
+    
+    login_error_title => {
+        de => 'Login fehlgeschlagen',
+        en => 'Login fehlgeschlagen',
+    },
+    
+    login_error_message => {
+        de => 'Vielleicht haben Sie sich vertippt, versuchen Sie es noch mal. 
+                Falls Sie Ihre Zugangsdaten nicht mehr wissen
+                oder noch keine haben,&nbsp; wählen Sie unten eine entsprechende
+                Möglichkeit. Der Login ist nicht identisch mit dem Login auf das
+                Kundenverzeichnis.',
+        en => 'Vielleicht haben Sie sich vertippt, versuchen Sie es noch mal. 
+                Falls Sie Ihre Zugangsdaten nicht mehr wissen
+                oder noch keine haben,&nbsp; wählen Sie unten eine entsprechende
+                Möglichkeit. Der Login ist nicht identisch mit dem Login auf das
+                Kundenverzeichnis.',
+    },
+    
+    login_error_demo_account_info => {
+        de => '<p>Geben Sie <b>kunde, kunde</b> ein.</p>',
+        en => '<p>Geben Sie <b>kunde, kunde</b> ein.</p>',
+    },
+    
+    login_submit => {
+        de => 'einloggen',
+        en => 'einloggen',
+    },
+    
+    login_required_title => {
+        de => 'Login erforderlich',
+        en => 'Login erforderlich',
+    },
+    
+    login_required_message => {
+        de => 'Um den Shop betreten zu können, müssen Sie sich einloggen.',
+        en => 'Um den Shop betreten zu können, müssen Sie sich einloggen.',
+    },
+    
+    login_ok_title => {
+        de => 'Willkommen im Shop!',
+        en => 'Willkommen im Shop!',
+    },
+    
+    login_ok_message => {
+        de => qq|Hallo __Anrede__ __Vorname__ __Name__|,
+        en => qq|Hallo __Anrede__ __Vorname__ __Name__|,
+    },
+    
+    login_ok_continue => {
+        de => 'Einkauf starten...',
+        en => 'Einkauf starten...',
+    },
+    
+    shipping_address_select => {
+        de => 'Hierhin liefern',
+        en => 'Hierhin liefern',
+    },
+    
+    shipping_address_manage => {
+        de => 'Lieferadressen verwalten',
+        en => 'Lieferadressen verwalten',
+    },
+    
+    shipping_address_stored_title => {
+        de => 'Hinterlegte Lieferadressen',
+        en => 'Hinterlegte Lieferadressen',
+    },
+    
+    shipping_address_info => {
+        de => 'Wussten Sie, dass Sie als angemeldeter Kunde mehrere Lieferadressen in Ihrem Account hinterlegen können?<br>
+                    So haben Sie bei zukünftigen Bestellungen die gewünschte Lieferadresse schnell zur Hand.<br><br>
+                    <a href="$ssp::xxpath?showbynameKundenkonto_Lieferadresse,$ssp::xxpath">Klicken Sie hier um Lieferadressen in Ihrem Account zu hinterlegen.</a>',
+        en => 'Wussten Sie, dass Sie als angemeldeter Kunde mehrere Lieferadressen in Ihrem Account hinterlegen können?<br>
+                    So haben Sie bei zukünftigen Bestellungen die gewünschte Lieferadresse schnell zur Hand.<br><br>
+                    <a href="$ssp::xxpath?showbynameKundenkonto_Lieferadresse,$ssp::xxpath">Klicken Sie hier um Lieferadressen in Ihrem Account zu hinterlegen.</a>',
+    },
+    
+    shipping_address_shipto_invoiceaddress => {
+        de => 'Lieferung an die Rechnungsanschrift',
+        en => 'Lieferung an die Rechnungsanschrift',
+    },
+    
+    payment_method_title => {
+        de => 'Zahlungsart',
+        en => 'Zahlungsart',
+    },
+    
+    payment_method_select => {
+        de => 'Zahlungsart wählen',
+        en => 'Zahlungsart wählen',
+    },
+    
+    payment_method_seleced => {
+        de => 'Ausgewählte Zahlart',
+        en => 'Ausgewählte Zahlart',
+    },
+    
+    payment_in_advance_info => {
+        de => '<br>Die Ware wird erst nach Zahlungseingang versendet.
+            <br>Dies kann eine Verzögerung von 2 Werktagen bedeuten.',
+        en => '<br>Die Ware wird erst nach Zahlungseingang versendet.
+            <br>Dies kann eine Verzögerung von 2 Werktagen bedeuten.',
+    },
+    
+    message_title => {
+        de => 'Ihre Mitteilung an uns',
+        en => 'Ihre Mitteilung an uns',
+    },
+    
+    message_empty => {
+        de => 'keine Mitteilung',
+        en => 'keine Mitteilung',
+    },
+    
+    change => {
+        de => 'ändern',
+        en => 'ändern',
+    },
+    
+    invoice_address => {
+        de => 'Rechnungsanschrift',
+        en => 'Rechnungsanschrift',
+    },
+    
+    shipping_address => {
+        de => 'Lieferanschrift',
+        en => 'Lieferanschrift',
+    },
+    
+    order_register_title => {
+        de => 'Passwort für Ihren Account',
+        en => 'Passwort für Ihren Account',
+    },
+    
+    order_register_info => {
+        de => 'Bitte geben Sie hier Ihr neues Passwort an.<br>Der Benutzername entspricht der unten angegebenen Email.',
+        en => 'Bitte geben Sie hier Ihr neues Passwort an.<br>Der Benutzername entspricht der unten angegebenen Email.',
+    },
+    
+    order_register_pass1 => {
+        de => 'Ihr neues Paswort',
+        en => 'Ihr neues Paswort',
+    },
+    
+    order_register_pass2 => {
+        de => 'Passwort wiederholen',
+        en => 'Passwort wiederholen',
+    },
+    
+    order_summary_title => {
+        de => 'Zusammenfassung Ihrer Bestellung',
+        en => 'Zusammenfassung Ihrer Bestellung',
+    },
+    
+    order_summary_info1 => {
+        de => 'Bitte überprüfen Sie die folgenden Daten und korrigieren Sie diese gegebenenfalls vor dem Abschicken dieser Bestellung.',
+        en => 'Bitte überprüfen Sie die folgenden Daten und korrigieren Sie diese gegebenenfalls vor dem Abschicken dieser Bestellung.',
+    },
+    
+    order_summary_title => {
+        de => '',
+        en => '',
+    },
+    
+    order_summary_title => {
+        de => '',
+        en => '',
+    },
+    
+    order_summary_title => {
+        de => '',
+        en => '',
+    },
+    
+    order_summary_title => {
+        de => '',
+        en => '',
+    },
+    
+    order_summary_title => {
+        de => '',
+        en => '',
+    },
+    
+    order_summary_title => {
+        de => '',
+        en => '',
+    },
+    
+    order_summary_title => {
+        de => '',
+        en => '',
+    },
+    
+    order_summary_title => {
+        de => '',
+        en => '',
+    },
+    
+    order_summary_title => {
+        de => '',
+        en => '',
+    },
+    
+    order_summary_title => {
+        de => '',
+        en => '',
+    },
+    
+    order_ok_title => {
+        de => 'Vielen Dank für Ihre Bestellung!',
+        en => 'Vielen Dank für Ihre Bestellung!',
+    },
+    
+    order_ok_message => {
+        de => '<p>In wenigen Minuten erhalten Sie Bestellbestätigung per Mail.</p>
+                <p>Bestellnummer: Bestellnummer:  __Bestellnr__ <br>
+                   Kundennummer: Kundennummer: __Kundennr__
+                </p>',
+        en => '<p>In wenigen Minuten erhalten Sie Bestellbestätigung per Mail.</p>
+                <p>Bestellnummer: Bestellnummer:  __Bestellnr__ <br>
+                   Kundennummer: Kundennummer: __Kundennr__
+                </p>',
+    },
+    
+    short_description => {
+        de => 'Einsatzbereich',
+        en => 'Einsatzbereich',
+    },
+    
+    technical_description => {
+        de => 'Technische Daten',
+        en => 'Technische Daten',
+    },
+    
+    long_description => {
+        de => 'Beschreibung / Anwendung',
+        en => 'Beschreibung / Anwendung',
+    },
+    
+    
+    availability_available => {
+        de => 'sofort lieferbar',
+        en => 'sofort lieferbar',
+    },
+    availability_limited => {
+        de => 'nur noch wenige Stück sofort lieferbar',
+        en => 'nur noch wenige Stück sofort lieferbar',
+    },
+    availability_notavailable => {
+        de => 'Lieferzeit: 3-4 Tage',
+        en => 'Lieferzeit: 3-4 Tage',
+    },
+    
+    cross_items => {
+        de => 'Zubehör',
+        en => 'Zubehör',
+    },
+    
+    detailpage_nav_product => {
+        de => 'Produkt',
+        en => 'Produkt',
+    },
+    
+    detailpage_nav_short_description => {
+        de => 'Einsatzbereich',
+        en => 'Einsatzbereich',
+    },
+    
+    detailpage_nav_long_description => {
+        de => 'Beschreibung / Anwendung',
+        en => 'Beschreibung / Anwendung',
+    },
+    
+    detailpage_nav_technical_description => {
+        de => 'Technische Daten',
+        en => 'Technische Daten',
+    },
+    
+    detailpage_nav_cross => {
+        de => 'Zubehör',
+        en => 'Zubehör',
+    },
+    
+    detailpage_nav_btn_buy => {
+        de => 'kaufen',
+        en => 'kaufen',
+    },
+        
+    variants_select_title => {
+        de => 'Bitte wählen Sie Ihre Ausführung',
+        en => 'Bitte wählen Sie Ihre Ausführung',
+    },
+    
+    variants_descr_prefix => {
+        de => 'Ausführung',
+        en => 'Ausführung',
+    },
+    
+    fav_add_btn => {
+        de => 'Artikel merken',
+        en => 'Artikel merken',
+    },
+    
+    fav_add_already_listed_info => {
+        de => 'Dieser Artikel befindet sich auf Ihrer Merkliste.',
+        en => 'Dieser Artikel befindet sich auf Ihrer Merkliste.',
+    },
+    
+    fav_del_btn => {
+        de => 'Artikel von Merkliste entfernen',
+        en => 'Artikel von Merkliste entfernen',
+    },
+    
+    fav_del_confirm => {
+        de => 'Möchten Sie diesen Artikel wirklich von der Merkliste löschen?',
+        en => 'Möchten Sie diesen Artikel wirklich von der Merkliste löschen?',
+    },
+    
+    fav_del_all_btn => {
+        de => 'Merkliste löschen',
+        en => 'Merkliste löschen',
+    },
+    
+    fav_del_all_confirm => {
+        de => 'Möchten Sie die Merkliste wirklich löschen?',
+        en => 'Möchten Sie die Merkliste wirklich löschen?',
+    },
+    
+    fav_list_title => {
+        de => 'Ihre Merkliste',
+        en => 'Ihre Merkliste',
+    },
+    
+    fav_list_empty => {
+        de => 'Es befinden sich noch keine Artikel auf Ihrer Merkliste.',
+        en => 'Es befinden sich noch keine Artikel auf Ihrer Merkliste.',
+    },
+    
+    fav_list_not_logged_in => {
+        de => 'Sie müssen sich im Shop einloggen um Artikel auf die Merkliste legen zu können.',
+        en => 'Sie müssen sich im Shop einloggen um Artikel auf die Merkliste legen zu können.',
+    },
+    
+    fav_list_link_full_list => {
+        de => 'gesamte Merkliste anzeigen',
+        en => 'gesamte Merkliste anzeigen',
+    },
+    
+    captcha_label => {
+        de => 'Spamschutz',
+        en => 'Spamschutz',
+    },
+    captcha_info => {
+        de => 'Bitte tragen Sie den angezeigten Code ein.',
+        en => 'Bitte tragen Sie den angezeigten Code ein.',
+    },
+    captcha_error => {
+        de => 'Der eingegebene Code ist nicht korrekt',
+        en => 'Der eingegebene Code ist nicht korrekt',
+    },
+    
+    feedback_title => {
+        de => 'Kontakt',
+        en => 'Kontakt',
+    },
+    
+    feedback_message => {
+        de => 'Wenn Sie Vorschl&auml;ge, Anregungen oder Kritik an uns 
+                schicken m&ouml;chten, k&ouml;nnen Sie dieses Formular dazu benutzen!',
+        en => 'Wenn Sie Vorschl&auml;ge, Anregungen oder Kritik an uns 
+                schicken m&ouml;chten, k&ouml;nnen Sie dieses Formular dazu benutzen!',
+    },
+    
+    feedback_form_title => {
+        de => 'Kontaktdaten',
+        en => 'Kontaktdaten',
+    },
+    feedback_form_text => {
+        de => 'Ihr Text',
+        en => 'Ihr Text',
+    },
+    
+    feedback_submit => {
+        de => 'Mitteilung abschicken',
+        en => 'Mitteilung abschicken',
+    },
+    
+    feedback_ok_title => {
+        de => 'Ihre Mitteilung wurde erfolgreich registriert',
+        en => '',
+    },
+    
+    feedback_ok_message => {
+        de => 'Vielen Dank!<br>Wir werden Ihre Anfrage schnellstmöglich bearbeiten.',
+        en => 'Vielen Dank!<br>Wir werden Ihre Anfrage schnellstmöglich bearbeiten.',
+    },
+    
+    account_register_title => {
+        de => 'Kundenkonto erstellen / Registrierung',
+        en => 'Kundenkonto erstellen / Registrierung',
+    },
+    
+    account_register_submit => {
+        de => 'Kundenkonto erstellen',
+        en => 'Kundenkonto erstellen',
+    },
+    
+    account_register_ok_title => {
+        de => 'Vielen Dank',
+        en => 'Vielen Dank',
+    },
+    
+    account_register_ok_message => {
+        de => 'Ihre Registrierung war erfolgreich.',
+        en => 'Ihre Registrierung war erfolgreich.',
+    },
+    
+    by_brand => {
+        de => 'von',
+        en => 'von',
+    },
+    
+    brands_list_title => {
+        de => 'Unsere Marken',
+        en => 'Unsere Marken',
+    },
+    
+    search_results_title => {
+        de => 'Suchergebnisse',
+        en => 'Suchergebnisse',
+    },
+    
+    sort_by => {
+        de => 'Sortierung',
+        en => 'Sortierung',
+    },
+    
+    sort_order_asc => {
+        de => 'aufsteigend',
+        en => 'aufsteigend',
+    },
+    
+    sort_order_desc => {
+        de => 'absteigend',
+        en => 'absteigend',
+    },
+    
+    price => {
+        de => 'Preis',
+        en => 'Preis',
+    },
+    
+    price_single => {
+        de => 'Einzelpreis',
+        en => 'Einzelpreis',
+    },
+    
+    itemid => {
+        de => 'Artikel-Nr.',
+        en => 'Artikel-Nr.',
+    },
+    
+    amount => {
+        de => 'Anzahl',
+        en => 'Anzahl',
+    },
+    
+    description => {
+        de => 'Beschreibung',
+        en => 'Beschreibung',
+    },
+    
+    please_select => {
+        de => 'Bitte wählen',
+        en => 'Please select',
+    },
+    
+    customerid => {
+        de => 'Kundennummer',
+        en => 'Customer ID',
+    },
+    
+    firstname => {
+        de => 'Vorname',
+        en => 'First Name',
+    },
+    
+    lastname => {
+        de => 'Name',
+        en => 'Last Name',
+    },
+    
+    title => {
+        de => 'Anrede',
+        en => 'Title',
+    },
+    
+    title_male => {
+        de => 'Herr',
+        en => 'Mr.',
+    },
+    
+    title_female => {
+        de => 'Frau',
+        en => 'Mrs.',
+    },
+    
+    title_required => {
+        de => 'Bitte wählen Sie eine Anrede',
+        en => 'Please select a title',
+    },
+    
+    company => {
+        de => 'Firma',
+        en => 'Company',
+    },
+    
+    addressadd => {
+        de => 'Adresszusatz',
+        de => 'Address add',
+    },
+    
+    street => {
+        de => 'Strasse',
+        en => 'Street',
+    },
+    street_error_no_housenr => {
+        de => 'Bitte eine Hausnummer angeben.',
+        en => 'Bitte eine Hausnummer angeben.',
+    },
+    
+    city => {
+        de => 'Ort',
+        en => 'City',
+    },
+    
+    zipcode => {
+        de => 'PLZ',
+        en => 'Zip',
+    },
+    
+    country => {
+        de => 'Land',
+        en => 'Country',
+    },
+    
+    email => {
+        de => 'eMail',
+        en => 'eMail',
+    },
+    
+    email_required => {
+        de => 'Bitte geben Sie eine gültige eMail Adresse an.',
+        en => 'Please enter a valid email.',
+    },
+    
+    phone => {
+        de => 'Telefon',
+        en => 'Phone',
+    },
+    
+    phone_short => {
+        de => 'Tel.',
+        en => 'Phone',
+    },
+    
+    fax => {
+        de => 'Fax',
+        en => 'Fax',
+    },
+    
+    field_required => {
+        de => 'Bitte füllen Sie dieses Feld aus.',
+        en => 'Bitte füllen Sie dieses Feld aus.',
+    },
+    field_required_placeholder => {
+        de => '(Pflichtfeld)',
+        en => '(Pflichtfeld)',
+    },
+    
+    
+    search_results_asn_title => {
+        de => '',
+        en => '',
+    },
+    
+    search_results_asn_message => {
+        de => 'Wählen Sie einer der folgenden Kategorien um die Suche auf diese Kategorie zu beschränken.',
+        en => 'Wählen Sie einer der folgenden Kategorien um die Suche auf diese Kategorie zu beschränken.',
+    },
+    
+    search_results_not_found_title => {
+        de => 'Entschuldigung',
+        en => 'Entschuldigung',
+    },
+    
+    search_results_not_found_message => {
+        de => 'Zu dem von Ihnen angegebenem Suchbegriff konnten wir leider keine Ergebnisse finden.<br>Bitte überprüfen Sie, ob Sie sich vielleicht vertippt haben.',
+        en => 'Zu dem von Ihnen angegebenem Suchbegriff konnten wir leider keine Ergebnisse finden.<br>Bitte überprüfen Sie, ob Sie sich vielleicht vertippt haben.',
+    },
+    
+    shipping_title => {
+        de => 'Versandkosten',
+        en => 'Versandkosten',
+    },
+    
+    logout => {
+        de => "ausloggen",
+        en => "log out",
+    },
+    
+    myshop_menu_start => {
+        de => 'Kundenkonto',
+        en => 'Kundenkonto',
+    },
+    
+    myshop_menu_orderhistory => {
+        de => 'Bestellhistorie',
+        en => 'Bestellhistorie',
+    },
+    
+    myshop_menu_userdata => {
+        de => 'Stammdaten',
+        en => 'Stammdaten',
+    },
+    
+    myshop_menu_shippingdata => {
+        de => 'Lieferdaten',
+        en => 'Lieferdaten',
+    },
+    
+    myshop_menu_settings => {
+        de => 'Einstellungen',
+        en => 'Einstellungen',
+    },
+    
+    myshop_menu_changepassword => {
+        de => 'Passwort ändern',
+        en => 'Passwort ändern',
+    },
+    
+    myshop_start_info => {
+        de => 'In diesem Bereich können Sie Ihre Kundendaten verwalten und Ihre Bestellhistorie einsehen.',
+        en => 'In diesem Bereich können Sie Ihre Kundendaten verwalten und Ihre Bestellhistorie einsehen.',
+    },
+    
+    myshop_orderhistory_title => {
+        de => 'Kundenkonto - Bestellhistorie',
+        en => 'Kundenkonto - Bestellhistorie',
+    },
+    
+    myshop_orderhistory_ordernr => {
+        de => 'Bestellnr.',
+        en => 'Bestellnr.',
+    },
+    
+    myshop_orderhistory_date => {
+        de => 'Datum',
+        en => 'Datum',
+    },
+    
+    myshop_orderhistory_positions => {
+        de => 'Pos.',
+        en => 'Pos.',
+    },
+    
+    myshop_orderhistory_value => {
+        de => 'Auftragswert',
+        en => 'Auftragswert',
+    },
+    
+    myshop_orderhistory_state => {
+        de => 'Auftragsstatus',
+        en => 'Auftragsstatus',
+    },
+    
+    myshop_orderhistory_shippinginfo => {
+        de => 'Versandinfo',
+        en => 'Versandinfo',
+    },
+    
+    myshop_orderhistory_showorder => {
+        de => 'anzeigen',
+        en => 'anzeigen',
+    },
+    
+    myshop_orderhistory_detail_title => {
+        de => 'Kundenkonto - Bestelldetails',
+        en => 'Kundenkonto - Bestelldetails',
+    },
+    
+    myshop_orderhistory_detail_title1 => {
+        de => 'Ihre Bestellung vom:',
+        en => 'Ihre Bestellung vom:',
+    },
+    
+    myshop_orderhistory_detail_back => {
+        de => 'zurück zur Bestellhistorie',
+        en => 'zurück zur Bestellhistorie',
+    },
+    
+    myshop_userdata_title => {
+        de => 'Kundenkonto - Stammdaten',
+        en => 'Kundenkonto - Stammdaten',
+    },
+    
+    myshop_userdata_submit => {
+        de => 'Änderungen übernehmen',
+        en => 'Änderungen übernehmen',
+    },
+    
+    myshop_data_ok => {
+        de => 'Die Änderungen wurden übernommen',
+        en => 'Die Änderungen wurden übernommen',
+    },
+    
+    myshop_changepassword_title => {
+        de => 'Kundenkonto - Passwort ändern',
+        en => 'Kundenkonto - Passwort ändern',
+    },
+    
+    myshop_changepassword_oldpassword => {
+        de => 'Altes Passwort',
+        en => 'Altes Passwort',
+    },
+    
+    myshop_changepassword_newpassword1 => {
+        de => 'Neues Passwort',
+        en => 'Neues Passwort',
+    },
+    
+    myshop_changepassword_newpassword2 => {
+        de => 'Neues Passwort wiederholen',
+        en => 'Neues Passwort wiederholen',
+    },
+    
+    myshop_changepassword_submit => {
+        de => 'Neues Passwort übernehmen',
+        en => 'Neues Passwort übernehmen',
+    },
+    
+    not_set => {
+        de => 'nicht vorgegeben',
+        en => 'nicht vorgegeben',
+    },
+    activated => {
+        de => 'aktiviert',
+        en => 'aaktiviert',
+    },
+    
+    deactivated => {
+        de => 'deaktiviert',
+        en => 'deaktiviert',
+    },
+    
+    delete => {
+        de => 'löschen',
+        en => 'löschen',
+    },
+    dont_delete => {
+        de => 'nicht löschen',
+        en => 'do not delete',
+    },
+    
+    save => {
+        de => 'speichern',
+        en => 'speichern',
+    },
+    dont_save => {
+        de => 'nicht speichern',
+        en => 'nicht speichern',
+    },
+    
+    cancel => {
+        de => 'abbrechen',
+        en => 'abbrechen',
+    },
+    
+    edit => {
+        de => 'bearbeiten',
+        en => 'bearbeiten',
+    },
+    
+    
+    myshop_settings_title => {
+        de => 'Kundenkonto - Einstellungen',
+        en => 'Kundenkonto - Einstellungen',
+    },
+    
+    myshop_settings_paymentmethod => {
+        de => 'Zahlungsart',
+        en => 'Zahlungsart',
+    },
+    
+    myshop_settings_nocookie => {
+        de => 'Keine Cookies verwenden',
+        en => 'Keine Cookies verwenden',
+    },
+    
+    myshop_settings_nofavorder => {
+        de => 'Bestellte Artikel autom. zu Favoriten hinzufügen',
+        en => 'Bestellte Artikel autom. zu Favoriten hinzufügen',
+    },
+    
+    myshop_settings_xcclear => {
+        de => 'Warenkorb löschen nach Bestellung',
+        en => 'Warenkorb löschen nach Bestellung',
+    },
+    
+    myshop_settings_xcstore => {
+        de => 'Warenkorb speichern beim Logout',
+        en => 'Warenkorb speichern beim Logout',
+    },
+    
+    myshop_settings_submit => {
+        de => 'Änderungen übernehmen',
+        en => 'Änderungen übernehmen',
+    },
+    
+    myshop_shippingdata_title => {
+        de => 'Kundenkonto - Lieferadresse',
+        en => 'Kundenkonto - Lieferadresse',
+    },
+    
+    myshop_shippingdata_add_title => {
+        de => 'Neue Lieferadresse eintragen',
+        en => 'Neue Lieferadresse eintragen',
+    },
+    
+    myshop_shippingdata_edit_title => {
+        de => 'Lieferadresse bearbeiten',
+        en => 'Lieferadresse bearbeiten',
+    },
+    
+    myshop_shippingdata_delete_confirm => {
+        de => 'Möchten Sie diese Lieferadresse wirklich löschen?',
+        en => 'Möchten Sie diese Lieferadresse wirklich löschen?',
+    },
+    
+    myshop_shippingdata_add_select_type => {
+        de => 'Bitte wählen Sie die Art der Lieferadresse',
+        en => 'Bitte wählen Sie die Art der Lieferadresse',
+    },
+    
+    myshop_shippingdata_add_type_dhl => {
+        de => 'DHL Packstation',
+        en => 'DHL Packstation',
+    },
+    
+    myshop_shippingdata_add_type_address => {
+        de => 'Abweichende Adresse',
+        en => 'Abweichende Adresse',
+    },
+    
+    myshop_shippingdata_add_type_dhl_title => {
+        de => 'Lieferadresse (Packstation)',
+        en => 'Lieferadresse (Packstation)',
+    },
+    
+    myshop_shippingdata_packstation_postnr => {
+        de => 'Post-Nr.',
+        en => 'Post-Nr.',
+    },
+    myshop_shippingdata_packstation_postnr_placeholder => {
+        de => 'Post-Nr. (siehe Goldcard)',
+        en => 'Post-Nr. (siehe Goldcard)',
+    },
+    myshop_shippingdata_packstation_postnr_placeholder_required => {
+        de => 'Post-Nr. (siehe Goldcard) (Pflichtfeld)',
+        en => 'Post-Nr. (siehe Goldcard) (Pflichtfeld)',
+    },
+    
+    myshop_shippingdata_packstation_packstationnr => {
+        de => 'Packstation-Nr.',
+        en => 'Packstation-Nr.',
+    },
+    myshop_shippingdata_packstation_packstationnr_placeholder => {
+        de => 'Packstation-Nr. (siehe Goldcard)',
+        en => 'Packstation-Nr. (siehe Goldcard)',
+    },
+    myshop_shippingdata_packstation_packstationnr_placeholder_required => {
+        de => 'Packstation-Nr. (siehe Goldcard) (Pflichtfeld)',
+        en => 'Packstation-Nr. (siehe Goldcard) (Pflichtfeld)',
+    },
+    
+    myshop_shippingdata_list_empty => {
+        de => 'Sie haben noch keine Lieferadressen hinterlegt.',
+        en => 'Sie haben noch keine Lieferadressen hinterlegt.',
+    },
+    
+    order_form_address_title => {
+        de => 'Ihre Rechnungsdaten',
+        en => 'Ihre Rechnungsdaten',
+    },
+    order_form_shipping_select_title => {
+        de => 'Lieferung an...',
+        en => 'Lieferung an...',
+    },
+    order_form_shipping_select_option_invoiceaddress => {
+        de => 'Lieferung an die oben genannte Rechnungsadresse',
+        en => 'Lieferung an die oben genannte Rechnungsadresse',
+    },
+    order_form_shipping_select_option_shippingaddress => {
+        de => 'Abweichende Lieferadresse',
+        en => 'Abweichende Lieferadresse',
+    },
+    order_form_shipping_select_option_packstation => {
+        de => 'Lieferung an eine DHL Packstation',
+        en => 'Lieferung an eine DHL Packstation',
+    },
+    
+    order_form_shipping_title => {
+        de => 'Abweichende Lieferadresse',
+        en => 'Abweichende Lieferadresse',
+    },
+    order_form_shipping_packstation_title => {
+        de => 'Lieferung an eine DHL Packstation',
+        en => 'Lieferung an eine DHL Packstation',
+    },
+    
+    order_form_message_title => {
+        de => 'Ihre Mitteilung an uns',
+        en => 'Ihre Mitteilung an uns',
+    },
+    order_form_message_info => {
+        de => 'Wenn Sie uns noch etwas mitteilen möchten, können Sie hier Ihre Nachricht eintragen.',
+        en => 'Wenn Sie uns noch etwas mitteilen möchten, können Sie hier Ihre Nachricht eintragen.',
+    },
+    order_form_message_label => {
+        de => 'Mitteilung',
+        en => 'Mitteilung',
+    },
+    
+    order_form_accepts_title => {
+        de => 'Sonstiges',
+        en => 'Sonstiges',
+    },
+    order_form_accepts_agb => {
+        de => qq|Zum Bestellen akzeptieren Sie bitte unsere <a href="$ssp::xxpath?showbynameAGB,$ssp::xxsession" style="text-decoration:underline;" target="_blank">unsere Allgemeinen Geschäftsbedingungen</a>|,
+        en => qq|Zum Bestellen akzeptieren Sie bitte unsere <a href="$ssp::xxpath?showbynameAGB,$ssp::xxsession" style="text-decoration:underline;" target="_blank">unsere Allgemeinen Geschäftsbedingungen</a>|,
+    },
+    order_form_accepts_agb_required => {
+        de => qq|Zum Bestellen akzeptieren Sie bitte unsere unsere Allgemeinen Geschäftsbedingungen|,
+        en => qq|Zum Bestellen akzeptieren Sie bitte unsere unsere Allgemeinen Geschäftsbedingungen|,
+    },
+    order_form_accepts_withdrawal => {
+        de => qq|Ich habe Kenntnis von der <a href="$ssp::xxpath?showbynameAGB,$ssp::xxsession,#wiederrufsrecht" style="text-decoration:underline;" target="_blank">Widerrufsbelehrung</a> genommen|,
+        en => qq|Ich habe Kenntnis von der <a href="$ssp::xxpath?showbynameAGB,$ssp::xxsession,#wiederrufsrecht" style="text-decoration:underline;" target="_blank">Widerrufsbelehrung</a> genommen|,
+    },
+    order_form_accepts_withdrawal_required => {
+        de => qq|Zum Bestellen akzeptieren Sie bitte unsere unsere Widerrufsbelehrung|,
+        en => qq|Zum Bestellen akzeptieren Sie bitte unsere unsere Widerrufsbelehrung|,
+    },
+    
+    sepa_title => {
+        de => '',
+        en => '',
+    },
+    
+    sepa_name => {
+        de => 'Name des Kontoinhabers',
+        en => 'Name des Kontoinhabers',
+    },
+    
+    sepa_bank => {
+        de => 'Name des Kreditinstituts',
+        en => 'Name des Kreditinstituts',
+    },
+    
+    sepa_iban => {
+        de => 'IBAN',
+        en => 'IBAN',
+    },
+    
+    sepa_bic => {
+        de => 'BIC',
+        en => 'BIC',
+    },
+    
+    sepa_check_info => {
+        de => qq|
+                    <h2>Sepa Lastschriftmandat</h2>
+                    <p>Ich ermächtige/Wir ermächtigen die [FIRMA], Zahlungen von meinem/unserem Konto mittels SEPA-Basislastschrift einzuziehen. Zugleich weise ich mein/weisen wir unser Kreditinstitut an, die von [FIRMA] auf mein/unser Konto gezogene Lastschriften einzulösen.</p>
+                    <p>Hinweis: Ich kann/Wir können innerhalb von acht Wochen, beginnend mit dem Belastungsdatum, die Erstattung des belasteten Betrages verlangen. Es gelten dabei die mit meinem/unserem Kreditinstitut vereinbarten Bedingungen.</p>
+                |,
+        en => qq|
+                    <h2>Sepa Lastschriftmandat</h2>
+                    <p>Ich ermächtige/Wir ermächtigen die [FIRMA], Zahlungen von meinem/unserem Konto mittels SEPA-Basislastschrift einzuziehen. Zugleich weise ich mein/weisen wir unser Kreditinstitut an, die von [FIRMA] auf mein/unser Konto gezogene Lastschriften einzulösen.</p>
+                    <p>Hinweis: Ich kann/Wir können innerhalb von acht Wochen, beginnend mit dem Belastungsdatum, die Erstattung des belasteten Betrages verlangen. Es gelten dabei die mit meinem/unserem Kreditinstitut vereinbarten Bedingungen.</p>
+                |,
+    },
+    
+    sepa_check_title => {
+        de => 'Ich möchte das Mandat erteilen',
+        en => 'Ich möchte das Mandat erteilen',
+    },
+    
+    sepa_check_required => {
+        de => 'Bitte erteilen Sie das Mandat',
+        en => 'Bitte erteilen Sie das Mandat',
+    },
+    
+    account_register_form_title => {
+        de => 'Kundendaten',
+        en => 'Kundendaten',
+    },
+    
+    voucher_add_title => {
+        de => 'Gutschein einlösen',
+        en => 'Gutschein einlösen',
+    },
+    
+    voucher_add_itemid => {
+        de => 'Gutschein-Nr.',
+        en => 'Gutschein-Nr.',
+    },
+    
+    categories_title => {
+        de => 'Unsere Kategorien',
+        en => 'Unsere Kategorien',
+    },
+    
+    
+    orderprocess_cart => {
+        de => 'Warenkorb',
+        en => 'Warenkorb',
+    },
+    orderprocess_cart_btn_back => {
+        de => 'weiter einkaufen',
+        en => 'weiter einkaufen',
+    },
+    orderprocess_cart_btn_next => {
+        de => 'nächster Schritt',
+        en => 'nächster Schritt',
+    },
+    
+    orderprocess_ordertype => {
+        de => 'Bestellart',
+        en => 'Bestellart',
+    },
+    orderprocess_ordertype_btn_back => {
+        de => 'Schritt zurück',
+        en => '',
+    },
+    orderprocess_ordertype_btn_next => {
+        de => 'nächster Schritt',
+        en => 'nächster Schritt',
+    },
+    
+    orderprocess_data => {
+        de => 'Anschrift',
+        en => 'Anschrift',
+    },
+    orderprocess_data_btn_back => {
+        de => 'Schritt zurück',
+        en => 'Schritt zurück',
+    },
+    orderprocess_data_btn_next => {
+        de => 'nächster Schritt',
+        en => 'nächster Schritt',
+    },
+    
+    orderprocess_payment => {
+        de => 'Zahlungsart',
+        en => 'Zahlungsart',
+    },
+    orderprocess_payment_btn_back => {
+        de => 'Schritt zurück',
+        en => 'Schritt zurück',
+    },
+    orderprocess_payment_btn_next => {
+        de => 'nächster Schritt',
+        en => 'nächster Schritt',
+    },
+    
+    orderprocess_summary => {
+        de => 'Überprüfen / Bestellen',
+        en => 'Überprüfen / Bestellen',
+    },
+    orderprocess_summary_btn_back => {
+        de => 'Schritt zurück',
+        en => 'Schritt zurück',
+    },
+    orderprocess_summary_btn_next => {
+        de => 'kostenpflichtig bestellen',
+        en => 'kostenpflichtig bestellen',
+    },
+    
+    welcome => {
+        de => 'Hallo $vorname $name',
+        en => 'Hello $vorname $name',
+    },
+    
+    lastviewed_title => {
+        de => 'Ihre zuletzt betrachtete Artikel',
+        en => 'Ihre zuletzt betrachtete Artikel',
+    },
+    
+    lastviewed_empty => {
+        de => 'Sie haben noch keine Artikel betrachtet',
+        en => 'Sie haben noch keine Artikel betrachtet',
+    },
+# preis.ipl   
+   abpreis => {
+        de => 'ab',
+        en => 'from',
+    },       
+   preistext1 => {
+        de => 'inkl. MwSt.,',
+        en => 'incl. VAT,',
+    },    
+   preistext2 => {
+        de => 'zzgl. Versand',
+        en => 'plus shipping',
+    },    
+   preistext3 => {
+        de => 'zzgl. MwSt.',
+        en => 'plus VAT',
+    },
+    preistext_uvp => {
+        de => 'UVP',
+        en => 'UVP',
+    },
+     price_from => {
+        de => 'ab',
+        en => 'from',
+    },
+    
+);
+
+## Standardmässig werden die Bezeichnungen aus der im Workcenter hinterlegten Lieferzonenliste gelesen.
+## Hiermit können einzelne (oder alle) Bezeichnungen überschrieben werden.
+%m_shipping_zones_names_overrides = (
+    al => { de => qq|Albanien|, en => qq|Albania|, fr => qq|Albanie|, it => qq|Albania| },
+    ad => { de => qq|Andorra|, en => qq|Andorra|, fr => qq|Andorre|, it => qq|Principato d'Andorra| },
+    ai => { de => qq|Anguilla|, en => qq|Anguilla|, fr => qq|Territoire français des Afars et des Issas|, it => qq|Anguilla| },
+    xc => { de => qq|Ceuta|, en => qq|Ceuta|, fr => qq|Ceuta|, it => qq|Ceuta| },
+    af => { de => qq|Afghanistan|, en => qq|Afghanistan|, fr => qq|Afghanistan|, it => qq|Afghanistan| },
+    ax => { de => qq|Åland-Inseln|, en => qq|Åland Islands|, fr => qq|Åland|, it => qq|Isole Åland| },
+    dz => { de => qq|Algerien|, en => qq|Algeria|, fr => qq|Algérie|, it => qq|Algeria| },
+    aq => { de => qq|Antarktis|, en => qq|Antarctica|, fr => qq|Antarctique|, it => qq|Antartide| },
+    ag => { de => qq|Antigua und Barbuda|, en => qq|Antigua and Barbuda|, fr => qq|Antigua-et-Barbuda|, it => qq|Antigua e Barbuda| },
+    ar => { de => qq|Argentinien|, en => qq|Argentina|, fr => qq|Argentine|, it => qq|Argentina| },
+    am => { de => qq|Armenien|, en => qq|Armenia|, fr => qq|Arménie|, it => qq|Armenia| },
+    aw => { de => qq|Aruba|, en => qq|Aruba|, fr => qq|Aruba|, it => qq|Aruba| },
+    az => { de => qq|Aserbaidschan|, en => qq|Azerbaijan|, fr => qq|Azerbaïdjan|, it => qq|Repubblica dell'Azerbaigian| },
+    au => { de => qq|Australien|, en => qq|Australia|, fr => qq|Australie|, it => qq|Australia| },
+    at => { de => qq|Österreich|, en => qq|Austria|, fr => qq|Autriche|, it => qq|Austria| },
+    bs => { de => qq|Bahamas|, en => qq|Bahamas|, fr => qq|Bahamas|, it => qq|Bahamas| },
+    bh => { de => qq|Bahrain|, en => qq|Bahrain|, fr => qq|Bahreïn|, it => qq|Regno del Bahrein| },
+    bd => { de => qq|Bangladesh|, en => qq|Bangladesh|, fr => qq|Bengladesh|, it => qq|Bangladesh| },
+    bb => { de => qq|Barbados|, en => qq|Barbados|, fr => qq|Barbade|, it => qq|Barbados| },
+    be => { de => qq|Belgien|, en => qq|Belgium|, fr => qq|Belgique|, it => qq|Belgio| },
+    bz => { de => qq|Belize|, en => qq|Belize|, fr => qq|Belize|, it => qq|Belize| },
+    bj => { de => qq|Benin|, en => qq|Benin|, fr => qq|Bénin|, it => qq|Repubblica del Benin| },
+    bm => { de => qq|Bermuda|, en => qq|Bermuda|, fr => qq|Bermudes|, it => qq|Bermuda| },
+    bt => { de => qq|Bhutan|, en => qq|Bhutan|, fr => qq|Boutan|, it => qq|Regno del Bhutan| },
+    bo => { de => qq|Bolivien|, en => qq|Bolivia|, fr => qq|Bolivie|, it => qq|Bolivia| },
+    et => { de => qq|Äthiopien|, en => qq|Ethiopia|, fr => qq|Éthiopie|, it => qq|Etiopia| },
+    bq => { de => qq|Bonaire, Sint Eustatius und Saba|, en => qq|Bonaire, Sint Eustatius and Saba|, fr => qq|Bonaire, Saint-Eustache et Saba|, it => qq|Bonaire, Saint Eustatius e Saba| },
+    ba => { de => qq|Bosnien und Herzegowina|, en => qq|Bosnia Herzegovina|, fr => qq|Bosnie-Herzégovine|, it => qq|Bosnia-Erzegovina| },
+    bw => { de => qq|Botsuana|, en => qq|Botswana|, fr => qq|Botswana|, it => qq|Repubblica del Botswana| },
+    bv => { de => qq|Bouvet-Insel|, en => qq|Bouvet Island|, fr => qq|Île Bouvet|, it => qq|Isola di Bouvet| },
+    gq => { de => qq|Äquatorialguinea|, en => qq|Equatorial Guinea|, fr => qq|Guinée équatoriale|, it => qq|Repubblica della Guinea equatoriale| },
+    br => { de => qq|Brasilien|, en => qq|Brazil|, fr => qq|Brésil|, it => qq|Brasile| },
+    io => { de => qq|Britisches Territorium im Indischen Ozean|, en => qq|British Indian Ocean Territory|, fr => qq|Océan Indien, Territoire britannique de l'|, it => qq|Territorio britannico dell'Oceano Indiano| },
+    vg => { de => qq|Britische Jungferninseln|, en => qq|British Virgin Islands|, fr => qq|Îles Vierges britanniques|, it => qq|Isole Vergini britanniche| },
+    bn => { de => qq|Brunei|, en => qq|Brunei|, fr => qq|Brunei|, it => qq|Brunei| },
+    bf => { de => qq|Burkina Faso|, en => qq|Burkina Faso|, fr => qq|Burkina Faso|, it => qq|Burkina-Faso| },
+    bi => { de => qq|Burundi|, en => qq|Burundi|, fr => qq|Burundi|, it => qq|Repubblica di Burundi| },
+    cl => { de => qq|Chile|, en => qq|Chile|, fr => qq|Chili|, it => qq|Cile| },
+    ck => { de => qq|Cookinseln|, en => qq|Cook Islands|, fr => qq|Îles Cook|, it => qq|Isole Cook| },
+    cm => { de => qq|Kamerun|, en => qq|Cameroons|, fr => qq|Cameroun|, it => qq|Repubblica del Camerun| },
+    xk => { de => qq|Kosovo|, en => qq|Kosovo|, fr => qq|Kosovo|, it => qq|Kosovo| },
+    bg => { de => qq|Bulgarien|, en => qq|Bulgaria|, fr => qq|Bulgarie|, it => qq|Bulgaria| },
+    ky => { de => qq|Cayman-Inseln|, en => qq|Cayman Islands|, fr => qq|Caïman, Îles|, it => qq|Isole Cayman| },
+    eg => { de => qq|Ägypten|, en => qq|Egypt|, fr => qq|Égypte|, it => qq|Egitto| },
+    cr => { de => qq|Costa Rica|, en => qq|Costa Rica|, fr => qq|Costa Rica|, it => qq|Costa Rica| },
+    an => { de => qq|Niederländische Antillen|, en => qq|Niederländische Antillen|, fr => qq|Niederländische Antillen|, it => qq|Niederländische Antillen| },
+    cw => { de => qq|Curaçao|, en => qq|Curaçao|, fr => qq|Curaçao|, it => qq|Curaçao| },
+    tl => { de => qq|Dem. Republik Timor-Leste|, en => qq|Democratic Timor-Leste|, fr => qq|Timor oriental|, it => qq|Repubblica democratica del Timor orientale| },
+    dk => { de => qq|Dänemark|, en => qq|Denmark|, fr => qq|Danemark|, it => qq|Danimarca| },
+    dj => { de => qq|Dschibuti|, en => qq|Djibouti|, fr => qq|Djibouti|, it => qq|Repubblica di Gibuti| },
+    xl => { de => qq|Melila|, en => qq|Melila|, fr => qq|Melila|, it => qq|Melila| },
+    dm => { de => qq|Dominica|, en => qq|Dominica|, fr => qq|Dominique|, it => qq|Commonwealth di Dominica| },
+    ec => { de => qq|Ecuador|, en => qq|Ecuador|, fr => qq|Équateur|, it => qq|Ecuador| },
+    sv => { de => qq|El Salvador|, en => qq|El Salvador|, fr => qq|Salvador|, it => qq|El Salvador| },
+    cv => { de => qq|Kap Verde|, en => qq|Cape Verde|, fr => qq|Cap-Vert|, it => qq|Capo Verde| },
+    er => { de => qq|Eritrea|, en => qq|Eritrea|, fr => qq|Érythrée|, it => qq|Eritrea| },
+    ee => { de => qq|Estland|, en => qq|Estonia|, fr => qq|Estonie|, it => qq|Estonia| },
+    fo => { de => qq|Färöer|, en => qq|Faroe|, fr => qq|Îles Féroé|, it => qq|Isole Fær Øer| },
+    fj => { de => qq|Fidschi|, en => qq|Fiji|, fr => qq|Fidji|, it => qq|Isole Fiji| },
+    fi => { de => qq|Finnland|, en => qq|Finland|, fr => qq|Finlande|, it => qq|Finlandia| },
+    fr => { de => qq|Frankreich|, en => qq|France|, fr => qq|France|, it => qq|Francia| },
+    tf => { de => qq|Französische Süd- und Antarktisgebiete|, en => qq|French Southern Territories|, fr => qq|Terres australes et antarctiques françaises|, it => qq|Territori meridionali francesi| },
+    ci => { de => qq|Elfenbeinküste|, en => qq|Ivory Coast|, fr => qq|Côte-d'Ivoire|, it => qq|Repubblica della Costa d'Avorio| },
+    pf => { de => qq|Französisch-Polynesien|, en => qq|French Polynesia|, fr => qq|Polynésie française|, it => qq|Polinesia francese| },
+    gf => { de => qq|Französisch-Guyana|, en => qq|French Guiana|, fr => qq|Guyane française|, it => qq|Guyana francese| },
+    ga => { de => qq|Gabun|, en => qq|Gabonese Republic|, fr => qq|Gabon|, it => qq|Repubblica Gabonese| },
+    xs => { de => qq|Serbien|, en => qq|Serbien|, fr => qq|Serbien|, it => qq|Serbien| },
+    ao => { de => qq|Angola|, en => qq|Angola|, fr => qq|Angola|, it => qq|Angola| },
+    do => { de => qq|Dominikanische Republik|, en => qq|Dominican Republic|, fr => qq|République dominicaine|, it => qq|Repubblica Dominicana| },
+    fk => { de => qq|Falklandinseln|, en => qq|Falkland Islands|, fr => qq|Iles Malouines|, it => qq|Isole Falkland (Malvine)| },
+    gh => { de => qq|Ghana|, en => qq|Ghana|, fr => qq|Ghana|, it => qq|Repubblica del Ghana| },
+    gi => { de => qq|Gibraltar|, en => qq|Gibraltar|, fr => qq|Gibraltar|, it => qq|Gibilterra| },
+    gb => { de => qq|Großbritannien und Nordirland|, en => qq|Great Britain and Northern Ireland|, fr => qq|Royaume-Uni|, it => qq|Gran Bretagna e Irlanda del Nord| },
+    gd => { de => qq|Grenada|, en => qq|Grenada|, fr => qq|Grenade|, it => qq|Grenada| },
+    gl => { de => qq|Grönland|, en => qq|Greenland|, fr => qq|Groenland|, it => qq|Groenlandia| },
+    km => { de => qq|Komoren|, en => qq|Comoros|, fr => qq|Comores|, it => qq|Unione delle Comore| },
+    gp => { de => qq|Guadeloupe|, en => qq|Guadeloupe|, fr => qq|Guadeloupe|, it => qq|Guadalupa| },
+    hr => { de => qq|Kroatien|, en => qq|Croatia|, fr => qq|Croatie|, it => qq|Croazia| },
+    gm => { de => qq|Gambia|, en => qq|Gambia|, fr => qq|Gambie|, it => qq|Repubblica della Gambia| },
+    gu => { de => qq|Guam|, en => qq|Guam|, fr => qq|Guam|, it => qq|Guam| },
+    gt => { de => qq|Guatemala|, en => qq|Guatemala|, fr => qq|Guatemala|, it => qq|Repubblica del Guatemala| },
+    gn => { de => qq|Guinea|, en => qq|Guinea|, fr => qq|Guinée|, it => qq|Repubblica di Guinea| },
+    gw => { de => qq|Guinea-Bissau|, en => qq|Guinea-Bissau|, fr => qq|Guinée-Bissau|, it => qq|Repubblica di Guinea-Bissau| },
+    ht => { de => qq|Haiti|, en => qq|Haiti|, fr => qq|Haïti|, it => qq|Haiti| },
+    hm => { de => qq|Heard und McDonaldinseln|, en => qq|Heard Island and McDonald Islands|, fr => qq|Île Heard|, it => qq|Isole Heard e McDonald| },
+    hn => { de => qq|Honduras|, en => qq|Honduras|, fr => qq|Honduras|, it => qq|Honduras| },
+    st => { de => qq|São Tomé und Príncipe|, en => qq|Democratic Sao Tome and Principe|, fr => qq|Sao Tomé-et-Principe|, it => qq|São Tomé e Príncipe| },
+    ca => { de => qq|Kanada|, en => qq|Canada|, fr => qq|Canada|, it => qq|Canada| },
+    ge => { de => qq|Georgien|, en => qq|Georgia|, fr => qq|Géorgie|, it => qq|Georgia| },
+    cx => { de => qq|Weihnachtsinseln|, en => qq|Christmas Island|, fr => qq|Île Christmas|, it => qq|Isola Christmas| },
+    de => { de => qq|Deutschland|, en => qq|Germany|, fr => qq|Allemagne|, it => qq|Germania| },
+    gg => { de => qq|Guernsey|, en => qq|Guernsey|, fr => qq|Guernesey|, it => qq|Guernsey| },
+    gy => { de => qq|Guyana|, en => qq|Guyana|, fr => qq|Guyane|, it => qq|Repubblica cooperativistica della Guyana| },
+    hk => { de => qq|Hongkong|, en => qq|Hong Kong|, fr => qq|Hong Kong|, it => qq|Hong Kong| },
+    in => { de => qq|Indien|, en => qq|India|, fr => qq|Inde|, it => qq|India| },
+    id => { de => qq|Indonesien|, en => qq|Indonesia|, fr => qq|Indonésie|, it => qq|Repubblica d'Indonesia| },
+    iq => { de => qq|Irak|, en => qq|Iraq|, fr => qq|Iraq|, it => qq|Iraq| },
+    ie => { de => qq|Irland|, en => qq|Ireland|, fr => qq|Irlande|, it => qq|Irlanda| },
+    jm => { de => qq|Jamaika|, en => qq|Jamaica|, fr => qq|Jamaïque|, it => qq|Giamaica| },
+    pg => { de => qq|Papua-Neuguinea|, en => qq|Independent State of Papua New Guinea|, fr => qq|Papouasie Nouvelle Guinée|, it => qq|Papua Nuova Guinea| },
+    jp => { de => qq|Japan|, en => qq|Japan|, fr => qq|Japon|, it => qq|Giappone| },
+    kh => { de => qq|Kambodscha|, en => qq|Cambodia|, fr => qq|Cambodge|, it => qq|Cambogia| },
+    je => { de => qq|Jersey|, en => qq|Jersey|, fr => qq|Jersey|, it => qq|Jersey| },
+    co => { de => qq|Kolumbien|, en => qq|Colombia|, fr => qq|Colombie|, it => qq|Colombia| },
+    cd => { de => qq|Demokratische Republik Kongo|, en => qq|Congo, The Democratic the|, fr => qq|République démocratique du Congo|, it => qq|Repubblica democratica del Congo| },
+    gr => { de => qq|Griechenland|, en => qq|Greece|, fr => qq|Grèce|, it => qq|Repubblica Ellenica| },
+    ir => { de => qq|Iran|, en => qq|Iran|, fr => qq|Iran|, it => qq|Iran| },
+    it => { de => qq|Italien|, en => qq|Italia|, fr => qq|Italie|, it => qq|Italia| },
+    cc => { de => qq|Kokos-(Keeling-)Inseln|, en => qq|Cocos (Keeling) Islands|, fr => qq|Île Cocos|, it => qq|Isole Cocos (Keeling)| },
+    im => { de => qq|Isle of Man|, en => qq|Isle of Man|, fr => qq|Île de Man|, it => qq|Isola di Man| },
+    kz => { de => qq|Kasachstan|, en => qq|Kazakhstan|, fr => qq|Kazakhstan|, it => qq|Kazakistan| },
+    ke => { de => qq|Kenia|, en => qq|Kenya|, fr => qq|Kenya|, it => qq|Kenya| },
+    kg => { de => qq|Kirgisien|, en => qq|Kyrgyzstan|, fr => qq|Kirghizstan|, it => qq|Kirghizistan| },
+    ki => { de => qq|Kiribati|, en => qq|Kiribati|, fr => qq|Kiribati|, it => qq|Kiribati| },
+    cf => { de => qq|Zentralafrikanische Republik|, en => qq|Central African Republic|, fr => qq|République centrafricaine|, it => qq|Repubblica Centrafricana| },
+    cn => { de => qq|China|, en => qq|China|, fr => qq|Chine|, it => qq|Cina| },
+    la => { de => qq|Laos|, en => qq|Laos|, fr => qq|Laos|, it => qq|Laos| },
+    se => { de => qq|Schweden|, en => qq|Kingdom of Sweden|, fr => qq|Suède|, it => qq|Svezia| },
+    cu => { de => qq|Kuba|, en => qq|Cuba|, fr => qq|Cuba|, it => qq|Cuba| },
+    ly => { de => qq|Libyen|, en => qq|Libya|, fr => qq|Libye|, it => qq|Libia| },
+    mg => { de => qq|Madagaskar|, en => qq|Madagascar|, fr => qq|Madagascar|, it => qq|Madagascar| },
+    mw => { de => qq|Malawi|, en => qq|Malawi|, fr => qq|Malawi|, it => qq|Repubblica del Malawi| },
+    va => { de => qq|Vatikanstadt|, en => qq|Holy See (Vatican City State)|, fr => qq|Vatican|, it => qq|Città del Vaticano| },
+    by => { de => qq|Weißrussland (Belarus)|, en => qq|Belarus|, fr => qq|Biélorussie|, it => qq|Repubblica di Bielorussia| },
+    mp => { de => qq|Commonwealth Nördliche Mariana-Inseln|, en => qq|Commonwealth of the Northern Mariana Islands|, fr => qq|Îles Mariannes du Nord|, it => qq|Commonwealth delle Isole Marianne settentrionali| },
+    lb => { de => qq|Libanon|, en => qq|Lebanon|, fr => qq|Liban|, it => qq|Libano| },
+    lv => { de => qq|Lettland|, en => qq|Latvia|, fr => qq|Lettonie|, it => qq|Lettonia| },
+    no => { de => qq|Norwegen|, en => qq|Kingdom of Norway|, fr => qq|Norvège|, it => qq|Norvegia| },
+    ls => { de => qq|Lesotho|, en => qq|Lesotho|, fr => qq|Lesotho|, it => qq|Lesotho| },
+    lr => { de => qq|Liberia|, en => qq|Liberia|, fr => qq|Libéria|, it => qq|Liberia| },
+    li => { de => qq|Liechtenstein|, en => qq|Liechtenstein|, fr => qq|Liechtenstein|, it => qq|Liechtenstein| },
+    ng => { de => qq|Nigeria|, en => qq|Federal Nigeria|, fr => qq|Nigeria|, it => qq|Nigeria| },
+    mr => { de => qq|Mauretanien|, en => qq|Islamic Mauritania|, fr => qq|Mauritanie|, it => qq|Mauritania| },
+    lt => { de => qq|Litauen|, en => qq|Lithuania|, fr => qq|Lituanie|, it => qq|Lituania| },
+    mo => { de => qq|Macau|, en => qq|Macao|, fr => qq|Macao|, it => qq|Macao| },
+    mk => { de => qq|Mazedonien|, en => qq|Macedonia|, fr => qq|Macédoine|, it => qq|Macedonia| },
+    so => { de => qq|Somalia|, en => qq|Federal Somalia|, fr => qq|Somalie|, it => qq|Somalia| },
+    lu => { de => qq|Luxemburg|, en => qq|Luxembourg|, fr => qq|Luxembourg|, it => qq|Lussemburgo| },
+    my => { de => qq|Malaysia|, en => qq|Malaysia|, fr => qq|Malaisie|, it => qq|Malaysia| },
+    mt => { de => qq|Malta|, en => qq|Malta|, fr => qq|Malte|, it => qq|Malta| },
+    ma => { de => qq|Marokko|, en => qq|Morocco|, fr => qq|Maroc|, it => qq|Marocco| },
+    yt => { de => qq|Mayotte|, en => qq|Mayotte|, fr => qq|Mayotte|, it => qq|Mayotte| },
+    nl => { de => qq|Niederlande|, en => qq|Kingdom of the Netherlands|, fr => qq|Pays-Bas|, it => qq|Paesi Bassi| },
+    mh => { de => qq|Marshallinseln|, en => qq|Marshall Islands|, fr => qq|Iles Marshall|, it => qq|Isole Marshall| },
+    mq => { de => qq|Martinique|, en => qq|Martinique|, fr => qq|Martinique|, it => qq|Martinica| },
+    mu => { de => qq|Mauritius|, en => qq|Mauritius|, fr => qq|Île Maurice|, it => qq|Mauritius| },
+    fm => { de => qq|Mikronesien|, en => qq|Micronesia|, fr => qq|Micronésie|, it => qq|Stati federati di Micronesia| },
+    md => { de => qq|Moldau|, en => qq|Moldova|, fr => qq|Moldavie|, it => qq|Moldavia| },
+    mc => { de => qq|Monaco|, en => qq|Monaco|, fr => qq|Monaco|, it => qq|Principato di Monaco| },
+    mn => { de => qq|Mongolei|, en => qq|Mongolia|, fr => qq|Mongolie|, it => qq|Mongolia| },
+    mz => { de => qq|Mosambik|, en => qq|Mozambique|, fr => qq|Mozambique|, it => qq|Mozambico| },
+    td => { de => qq|Tschad|, en => qq|Chad|, fr => qq|Tchad|, it => qq|Ciad| },
+    me => { de => qq|Montenegro|, en => qq|Montenegro|, fr => qq|Monténégro|, it => qq|Montenegro| },
+    mm => { de => qq|Myanmar|, en => qq|Myanmar|, fr => qq|Birmanie|, it => qq|Repubblica cooperativistica di Myanmar| },
+    na => { de => qq|Namibia|, en => qq|Namibia|, fr => qq|Namibie|, it => qq|Repubblica di Namibia| },
+    nr => { de => qq|Nauru|, en => qq|Nauru|, fr => qq|Nauru|, it => qq|Repubblica di Nauru| },
+    kw => { de => qq|Kuwait|, en => qq|State of Kuwait|, fr => qq|Koweit|, it => qq|Kuwait| },
+    nc => { de => qq|Neukaledonien|, en => qq|New Caledonia|, fr => qq|Nouvelle-Calédonie|, it => qq|Nuova Caledonia| },
+    nz => { de => qq|Neuseeland|, en => qq|New Zealand|, fr => qq|Nouvelle-Zélande|, it => qq|Nuova Zelanda| },
+    nf => { de => qq|Norfolkinsel|, en => qq|Norfolk Island|, fr => qq|Îles Norfolk|, it => qq|Isola Norfolk| },
+    uy => { de => qq|Uruguay|, en => qq|Eastern Uruguay|, fr => qq|Uruguay|, it => qq|Uruguay| },
+    is => { de => qq|Island|, en => qq|Iceland|, fr => qq|Islande|, it => qq|Islanda| },
+    kp => { de => qq|Nordkorea|, en => qq|North Korea|, fr => qq|Corée du Nord|, it => qq|Corea del Nord| },
+    pw => { de => qq|Palau|, en => qq|Palau|, fr => qq|Palaos|, it => qq|Repubblica di Palau| },
+    pa => { de => qq|Panama|, en => qq|Panama|, fr => qq|Panama|, it => qq|Panama| },
+    py => { de => qq|Paraguay|, en => qq|Paraguay|, fr => qq|Paraguay|, it => qq|Paraguay| },
+    pe => { de => qq|Peru|, en => qq|Peru|, fr => qq|Pérou|, it => qq|Perù| },
+    pn => { de => qq|Pitcairn|, en => qq|Pitcairn|, fr => qq|Île Pitcairn|, it => qq|Pitcairn| },
+    pl => { de => qq|Polen|, en => qq|Poland|, fr => qq|Pologne|, it => qq|Polonia| },
+    pt => { de => qq|Portugal|, en => qq|Portuguese Republic|, fr => qq|Portugal|, it => qq|Portogallo| },
+    pr => { de => qq|Puerto Rico|, en => qq|Puerto Rico|, fr => qq|Porto Rico|, it => qq|Puerto Rico| },
+    re => { de => qq|Réunion|, en => qq|Réunion|, fr => qq|la Réunion|, it => qq|Riunione| },
+    ro => { de => qq|Rumänien|, en => qq|Romania|, fr => qq|Roumanie|, it => qq|Romania| },
+    rw => { de => qq|Ruanda|, en => qq|Rwandese Republic|, fr => qq|Rwanda|, it => qq|Ruanda| },
+    mf => { de => qq|Saint Martin (Französischer Teil)|, en => qq|Saint Martin (French part)|, fr => qq|Saint Martin|, it => qq|Saint-Martin (Francia)| },
+    bl => { de => qq|Saint-Barthélemy|, en => qq|Saint Barthélemy|, fr => qq|Saint Barthélemy|, it => qq|Saint-Barths| },
+    sn => { de => qq|Senegal|, en => qq|Senegal|, fr => qq|Sénégal|, it => qq|Senegal| },
+    sx => { de => qq|Saint-Martin (Niederländischer Teil)|, en => qq|Sint Maarten (Dutch part)|, fr => qq|Saint-Martin (Royaume des Pays-Bas)|, it => qq|Sint Maarten (parte olandese)| },
+    sh => { de => qq|St. Helena, Ascension und Tristan da Cunha|, en => qq|Saint Helena, Ascension and Tristan da Cunha|, fr => qq|Sainte-Hélène|, it => qq|Saint Helena, Ascension e Tristan da Cunha| },
+    si => { de => qq|Slowenien|, en => qq|Slovenia|, fr => qq|Slovénie|, it => qq|Slovenia| },
+    sk => { de => qq|Slowakei|, en => qq|Slovak Republic|, fr => qq|Slovaquie|, it => qq|Slovacchia| },
+    il => { de => qq|Israel|, en => qq|State of Israel|, fr => qq|Israël|, it => qq|Israele| },
+    mv => { de => qq|Malediven|, en => qq|Maldives|, fr => qq|Maldives|, it => qq|Maldive| },
+    es => { de => qq|Spanien|, en => qq|Spain|, fr => qq|Espagne|, it => qq|Spagna| },
+    sz => { de => qq|Swasiland|, en => qq|Kingdom of Swaziland|, fr => qq|Swaziland|, it => qq|Swaziland| },
+    cz => { de => qq|Tschechische Republik|, en => qq|Czech Republic|, fr => qq|République tchèque|, it => qq|Repubblica Ceca| },
+    pk => { de => qq|Pakistan|, en => qq|Islamic Pakistan|, fr => qq|Pakistan|, it => qq|Pakistan| },
+    ni => { de => qq|Nicaragua|, en => qq|Nicaragua|, fr => qq|Nicaragua|, it => qq|Nicaragua| },
+    nu => { de => qq|Niue|, en => qq|Niue|, fr => qq|Niue|, it => qq|Niue| },
+    ru => { de => qq|Russland|, en => qq|Russian Federation|, fr => qq|Russie|, it => qq|Russia| },
+    vc => { de => qq|St. Vincent und die Grenadinen|, en => qq|Saint Vincent and the Grenadines|, fr => qq|Saint Vincent|, it => qq|Saint Vincent e Grenadine| },
+    sa => { de => qq|Saudi-Arabien|, en => qq|Kingdom of Saudi Arabia|, fr => qq|Arabie saoudite|, it => qq|Arabia Saudita| },
+    sm => { de => qq|San Marino|, en => qq|San Marino|, fr => qq|Saint-Marin|, it => qq|San Marino| },
+    sb => { de => qq|Salomoninseln|, en => qq|Solomon Islands|, fr => qq|Salomon|, it => qq|Isole Salomone| },
+    as => { de => qq|Samoa|, en => qq|Samoa|, fr => qq|Samoa|, it => qq|Samoa americane| },
+    sl => { de => qq|Sierra Leone|, en => qq|Sierra Leone|, fr => qq|Sierra Leone|, it => qq|Sierra Leone| },
+    sg => { de => qq|Singapur|, en => qq|Singapore|, fr => qq|Singapour|, it => qq|Singapore| },
+    za => { de => qq|Südafrika|, en => qq|South Africa|, fr => qq|Afrique du Sud|, it => qq|Sudafrica| },
+    lc => { de => qq|St. Lucia|, en => qq|Saint Lucia|, fr => qq|Sainte-Lucie|, it => qq|Saint Lucia| },
+    gs => { de => qq|South Georgia und die Südlichen Sandwichinseln|, en => qq|South Georgia and the South Sandwich Islands|, fr => qq|Géorgie du Sud-et-les Îles Sandwich du Sud|, it => qq|Georgia del Sud e Sandwich australi| },
+    pm => { de => qq|St. Pierre und Miquelon|, en => qq|Saint Pierre and Miquelon|, fr => qq|Saint Pierre et Miquelon|, it => qq|Saint-Pierre e Miquelon| },
+    sr => { de => qq|Suriname|, en => qq|Suriname|, fr => qq|Suriname|, it => qq|Suriname| },
+    th => { de => qq|Thailand|, en => qq|Kingdom of Thailand|, fr => qq|Thaïlande|, it => qq|Thailandia| },
+    ps => { de => qq|Palästina|, en => qq|the State of Palestine|, fr => qq|Palestine|, it => qq|Palestina| },
+    kn => { de => qq|St. Kitts und Nevis|, en => qq|Saint Kitts and Nevis|, fr => qq|Saint-Christophe-et-Niévès|, it => qq|Saint Kitts e Nevis| },
+    sy => { de => qq|Syrien|, en => qq|Syrian Arab Republic|, fr => qq|Syrie|, it => qq|Siria| },
+    mx => { de => qq|Mexico|, en => qq|United Mexican States|, fr => qq|Mexique|, it => qq|Messico| },
+    om => { de => qq|Oman|, en => qq|Sultanate of Oman|, fr => qq|Oman|, it => qq|Oman| },
+    ss => { de => qq|Südsudan|, en => qq|South Sudan|, fr => qq|Soudan du Sud|, it => qq|Repubblica del Sudan meridionale| },
+    ph => { de => qq|Philippinen|, en => qq|the Philippines|, fr => qq|Philippines|, it => qq|Filippine| },
+    sd => { de => qq|Sudan|, en => qq|the Sudan|, fr => qq|Soudan|, it => qq|Sudan| },
+    tj => { de => qq|Tadschikistan|, en => qq|Tajikistan|, fr => qq|Tadjikistan|, it => qq|Tagikistan| },
+    ne => { de => qq|Niger|, en => qq|the Niger|, fr => qq|Niger|, it => qq|Niger| },
+    sj => { de => qq|Svalbard und Jan Mayen|, en => qq|Svalbard and Jan Mayen|, fr => qq|Svalbard et Jan Mayen|, it => qq|Svalbard e Jan Mayen| },
+    cg => { de => qq|Republik Kongo|, en => qq|the Congo|, fr => qq|République du Congo|, it => qq|Repubblica del Congo| },
+    kr => { de => qq|Südkorea|, en => qq|South Korea|, fr => qq|Corée du Sud|, it => qq|Corea del Sud| },
+    tw => { de => qq|Taiwan|, en => qq|Taiwan|, fr => qq|Taïwan|, it => qq|Taiwan| },
+    tz => { de => qq|Tansania|, en => qq|Tanzania|, fr => qq|Tanzanie|, it => qq|Tanzania| },
+    tk => { de => qq|Tokelau|, en => qq|Tokelau|, fr => qq|Tokelau|, it => qq|Tokelau| },
+    tt => { de => qq|Trinidad und Tobago|, en => qq|Trinidad and Tobago|, fr => qq|Trinité-et-Tobago|, it => qq|Trinidad e Tobago| },
+    vi => { de => qq|Amerikanische Jungferninseln|, en => qq|Virgin Islands of the United States|, fr => qq|Îles Vierges des États-Unis|, it => qq|Isole Vergini statunitensi| },
+    to => { de => qq|Tonga|, en => qq|Kingdom of Tonga|, fr => qq|Tonga|, it => qq|Tonga| },
+    ml => { de => qq|Mali|, en => qq|Mali|, fr => qq|Mali|, it => qq|Mali| },
+    np => { de => qq|Nepal|, en => qq|Federal Democratic Nepal|, fr => qq|Népal|, it => qq|Nepal| },
+    qa => { de => qq|Katar|, en => qq|State of Qatar|, fr => qq|Qatar|, it => qq|Qatar| },
+    ms => { de => qq|Montserrat|, en => qq|Montserrat|, fr => qq|Montserrat|, it => qq|Montserrat| },
+    tn => { de => qq|Tuniesien|, en => qq|Tunisia|, fr => qq|Tunisie|, it => qq|Tunisia| },
+    tm => { de => qq|Turkmenistan|, en => qq|Turkmenistan|, fr => qq|Turkménistan|, it => qq|Turkmenistan| },
+    ws => { de => qq|Westsamoa|, en => qq|Independent State of Samoa|, fr => qq|Samoa|, it => qq|Samoa| },
+    ch => { de => qq|Schweiz|, en => qq|Switzerland|, fr => qq|Suisse|, it => qq|Svizzera| },
+    sc => { de => qq|Seychellen|, en => qq|Seychelles|, fr => qq|Seychelles|, it => qq|Seychelles| },
+    tr => { de => qq|Türkei|, en => qq|Turkey|, fr => qq|Turquie|, it => qq|Turchia| },
+    tc => { de => qq|Turks- und Caicosinseln|, en => qq|Turks and Caicos Islands|, fr => qq|Îles Turques-et-Caïques|, it => qq|Isole Turks e Caicos| },
+    tv => { de => qq|Tuvalu|, en => qq|Tuvalu|, fr => qq|Tuvalu|, it => qq|Tuvalu| },
+    ug => { de => qq|Uganda|, en => qq|Uganda|, fr => qq|Ouganda|, it => qq|Uganda| },
+    um => { de => qq|United States Minor Outlying Islands|, en => qq|United States Minor Outlying Islands|, fr => qq|Îles mineures éloignées des États-Unis|, it => qq|Isole minori statunitensi| },
+    ae => { de => qq|Vereinigte Arabische Emirate|, en => qq|United Arab Emirates|, fr => qq|Émirats Arabes Unis|, it => qq|Emirati Arabi Uniti| },
+    uz => { de => qq|Usbekistan|, en => qq|Uzbekistan|, fr => qq|Ouzbékistan|, it => qq|Uzbekistan| },
+    ve => { de => qq|Venezuela|, en => qq|Venezuela|, fr => qq|Vénézuela|, it => qq|Venezuela| },
+    vn => { de => qq|Vietnam|, en => qq|Socialist Viet Nam|, fr => qq|Vietnam|, it => qq|Vietnam| },
+    ye => { de => qq|Jemen|, en => qq|Yemen|, fr => qq|Yémen|, it => qq|Yemen| },
+    jo => { de => qq|Jordanien|, en => qq|Jordan|, fr => qq|Jordanie|, it => qq|Giordania| },
+    us => { de => qq|Vereinigte Staaten von Amerika|, en => qq|United States of America|, fr => qq|États-Unis d'Amérique|, it => qq|Stati Uniti d'America| },
+    zm => { de => qq|Sambia|, en => qq|Zambia|, fr => qq|Zambie|, it => qq|Zambia| },
+    tg => { de => qq|Togo|, en => qq|Togolese Republic|, fr => qq|Togo|, it => qq|Togo| },
+    zw => { de => qq|Simbabwe|, en => qq|Zaire|, fr => qq|Zaïre|, it => qq|Zaire| },
+    lk => { de => qq|Sri Lanka|, en => qq|Sri Lanka|, fr => qq|Sri Lanka|, it => qq|Sri Lanka| },
+    hu => { de => qq|Ungarn|, en => qq|Hungary|, fr => qq|Hongrie|, it => qq|Ungheria| },
+    vu => { de => qq|Vanuatu|, en => qq|Vanuatu|, fr => qq|Vanuatu|, it => qq|Repubblica di Vanuatu| },
+    cy => { de => qq|Zypern|, en => qq|Cyprus|, fr => qq|Chypre|, it => qq|Cipro| },
+    ua => { de => qq|Ukraine|, en => qq|Ukraine|, fr => qq|Ukraine|, it => qq|Ucraina| },
+    wf => { de => qq|Wallis und Futuna|, en => qq|Wallis and Futuna|, fr => qq|Wallis et Futuna|, it => qq|Wallis e Futuna| },
+    eh => { de => qq|Westsahara|, en => qq|Western Sahara|, fr => qq|Sahara espagnol|, it => qq|Sahara occidentale| },
+);
+

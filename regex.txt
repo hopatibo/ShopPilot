@@ -1,0 +1,6 @@
+
+$a = " hadhasd item.itemid \n item sdfdsf";
+$a =~ s/it/abc/g; 
+
+
+print $a;

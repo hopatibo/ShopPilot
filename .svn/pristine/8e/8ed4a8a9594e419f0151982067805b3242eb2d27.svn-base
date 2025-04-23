@@ -1,0 +1,10 @@
+
+$tag = "fahr1:1";
+
+if ($tag =~/^fahr/) {
+
+	print "ja: $tag\n";
+}
+
+
+print $tag;

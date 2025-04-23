@@ -1,0 +1,3888 @@
+Diese Datei beschriebt fortlaufend zusammenfasend alle Änderung.
+
+Änderungen von älteren Versionen stehen in den readme Dateien.
+
+V 2.20.02rc1 (nicht veröffentlicht ausser Fitshop)
+
+- Colakastenprinzip für Varianten
+Man kann jetzt für Varianten Staffelpreise beim Hauptartikel definieren.
+Diese wirken sich auf alle Varainten des Hauptartikels aus (Voraussetzung
+ist naürlich der gleiche Preis aller Varainten, zumindest ab der ersten Staffel)
+Somit lassen verschiedene Variantenartikel kombinieren und der Kunde erhält
+trotzdem den günstigen Staffelpreis (wie bei Auswahl von Sprite, Fanta und
+Cola etc. für eine kompletten Kasten).
+
+- Warengruppenabhängiger Rabatt für Kunden
+Beim Kunden XWGRBLISTE z.Bsp. "100:40;120:40;;;;150:30"
+Beim Arikel XRBWG z.Bsp. "100" Warengruppe 100
+
+- Neuer Sa
+ferpay Parameter AUTOCLOSE
+In project.ini SPAUTOCLOSE.
+Bestimmt die Zeit nachdem das VT automatisch geschlossen wird,
+in Sekunden. Der Wert "0" bedeutet sofort nach erfolgreicher Eingabe
+der KK Daten schließen und per Successlink zum Shop zurück.
+Der Wert "-1" bedeutet Funktion deaktiviert.
+
+- Alle Adminfunktionen haben jetzt eine maximale Loginzeit
+von 2 Stunden. Danach wird mit dem nächsten Link-Aufruf die
+Session automatisch mit Logout beendet und
+man landet auf der Startseite des Shops. Diese Funktion
+verhindert Probleme bei "vergessenem" Logout.
+
+
+V 2.50.01.beta1
+
+- Laden von Shops mit vielen Varianten beschleunigt (in InitDataLinks
+wird jetzt ein Hash (CMultiMap) zum Auffinden der Vraianten verwendet.
+
+- CFormObj enthält jetzt zusätlich AktionsType und AktionsTemplate
+in der Ergebnisseite, Tabelle UDFORM angepasst. Hiermit werden beim
+Abschicken eines Formulars zusätzliche Aktionen ausgeführt. Eine Aktion
+kann z.B. eine Bestellung sein.
+Die ausgeführte Aktion wird als Bestellung gespeichert und liefert 
+auch das ausgefüllte xml-Template mit.
+
+- bei Bestellung über Formular kann jetzt ein modifizierter Preis und
+zusätzliche Textfelder mitgegeben werden. 
+Der modifizierte Preis dient zur Abbildung von Auktionen, bei denen
+nicht der Shop-Preis für den Artikel erzielt wird. Die zusätlichen Felder
+dienen z.B. für Kundenanmerkungen, Beschriftungen oder zusätzliche Eigenschaften.
+
+Namen der Inputs:
+#       a__$xarticle   Anzahl
+#       p__$xarticle   Artikelpreis (optonal, nur bei externen Verkäufen z.B. Ebay)
+#       NAME__$xarticle zusätzliche Artikelangaben, NAME = Benutzdef. Feld in Auftrag-Positionen (optonal)
+#		l1__$xarticle  Eigenschaft 1 als Index (0-n) (optonal)
+#		l2__$xarticle  dito Eigenschaft 2 (optonal)
+#       v__$xarticle   Variantenartikelnummer (nur für Listbox oder Radiobutton)
+
+Die zusätzlichen Felder bei den Artikelpositionen werden im Workcenter
+als benutzerdefinierte Felder für Auftrag->Positionen definiert.
+
+Neue Identifier im WK: 
+__NAME__ (Benutzerdef. Feld in Auftragsposition) 
+
+
+- Tabelle ORDER um ATYPE (Aktionstype) und ATEMPLATE erweitert.
+
+- Aufträge (COrderItem) werden über CVFlatView dargestellt
+Dabei werden auch die neuen Auftragstypen enstsprechend 
+ausgewiesen.
+
+- HTTPS jetzt auch für Formulare. Die Formulare müssen mit __xxspath__ augerufen werden.
+Die zugehörige SSP Variable heißt ssp::xxspath.
+Static Builder erzeugt keine statischen Seiten für https - Links. 
+
+- Rechtekonzept
+Spadmin wurde in das Projekt eingebunden. Mit spadmin.exe lässt sich die Datei sp-privileges.is2
+erzeugen. In dieser Datei sind Benutzerdatensätze enthaten. Jeder Benutzer hat einen Namen (Windows
+Username) und kann einer oder mehreren von vier Gruppen zugehören.
+
+Diese Gruppen sind:
+
+- administrator
+- catalog_manager
+- order_manager
+- general_manager
+
+Mit der Zugehörigkeit zu einer Gruppe sind 
+bestimmte Rechte verbunden.
+
+Der Administrator darf alle Einstellungen sehen,verändern und
+speichern (ist-Datei).
+
+Der catalog_manager kann den Catalog verändern und speichern, inkl. Import. (istc-Datei)
+
+Der order_manager kann die Bestellungen und Kunden verändern und
+speichern, inkl. Import.
+
+Der GeneralManager kann alles sehen, aber keine veränderten Werte speichern.
+
+Zur Aktivierung der Funktion ist in der project.ini
+
+[muliuser]
+share=multiuser
+
+einzutragen.
+
+technisch:
+CIstooldoc::Serialize wird nicht mehr zum Speichern benutzt,
+satttdessen CIstooldoc::onSavedocument. Grund die einzelnen Bereiche 
+müssen abhängig von den Rechten gespeichert werden.
+
+- Suche ibodata.pm
+im Searchpatten kann jetzt statt der 1 auch eine 2 eingegeben werden.
+Dies bedeutet "exakte Suche" für das gekennzeichnete Feld (der
+Suchstring muss genau mit dem Feldinhalt übereinstimmen). 
+z.B. "21000000" bedeutet exakte Suche in der Artikelnummer und
+Teilstringsuche in der Beschreibung.
+
+- Eigenschaften Subkatalog 
+Man kann jetzt einstellen, ob neue Seiten in einem Subkatalog 
+sofort sichtbar sein sollen.
+ 
+TODO: Online Modul Produktbewertungen
+
+- Versandkosten:
+über XSHIPPING können jetzt auch Einzel-Versandkostenwerte angebgeben werden.
+XSHIPPING enthält dann eine Kennzahl (Klasse) für die Versandkosten des Artikels.
+Für diese Kennzahl können mehrere Lieferzonentabelle hinterlegt werden.
+Diese Kennzahl wird über die Lieferzonentabelle in die Versandkosten für
+eine bestimmte Lieferzone umgerechnet. Bei Mehrfachbestellung
+eines Artikels vervielfachen sich entsprechend die Versandkosten.
+Diese Direktberechnung wird mit dem Kennzeichen "D" hinter dem Klassenwert
+bei XSHIPPING gekennzeichnet. 
+
+800D =  Direktberechnung (Summe der Werte aus Lieferzonentabelle)
+800  =  Indirektberechnung (Summe der XSHIPPING-Werte und damit Wert aus Lieferzonentabelle)
+  
+- Neues benutzerdefiniertes Formular
+udc_cond_feedback : ermöglicht Verzweigung, hierzu muss es im Formular eine Variable mit
+dem Namen UDCCOND geben. Es wird unterscheiden Wert=0 und Wert ungleich 0.
+
+Beta 2 mit neuem Schema:
+- zusätzlichen Variablen:
+  atype und atemplate bei CFormobj
+  NotifyType bei OrderItem
+  
+Aus *.ist wegen Rechtekonzept herausgenommen und in *.istc eingefügt.
+myextfiles.Serialize(arc); //e2.50
+m_VisualFormsSeiten.Serialize(arc); //e2.50
+m_VisualFormsLinien.Serialize(arc); //e2.50
+m_VisualFormsTexte.Serialize(arc); //e2.50
+myufiles.Serialize(arc); //e2.50
+
+Benutzerdefinierte Felder für COrderList serialisiert.
+
+Session timeout ist jetzt relativ zum letzten Seitenaufruf 
+und nicht mehr zum start der Session. Ausserden wird
+jetzt die Seite 2 (Login Fehler) beim Ablauf der Session angezeigt.
+
+
+invoice_addpos_final("main::cp_sumto","main::cp_sumto_netto","main::cp_taxto",!UST!,$net,
+										"main::versandbetrag","main::minderbetrag","main::zahlkosten");
+erweitert um versandbetrag, minderbetrag, zahlkosten
+
+Suche und Sortierung jetzt auch mit Benutzerdef. Feldern möglich.
+Der Selectstring erweitert sich einfach um zusätzlich Stellen.
+Die Position eines Feldes ist die Position in der Feldliste für Artikel.
+Bei der Sortierung ist es die Position + 8
+
+Fehlerkorrekturen 24.3.2006:
+
+Es sind drei Fehler korrigiert.
+
+1. Die Modulliste wurde in der beta2 vom 15.3.2006  nicht abgespeichert.
+Deshalb ist die Modulliste anch dem ersten Speichern leer.
+Die Daten der Module sind jedoch noch vorhanden.
+Um z.Bsp. ein Update eines Moduls auszuführen, sind die Seiten des
+Moduls zu löschen, dann kann man das Modul wieder hinzufügen.
+
+2. Die Sortierung der Aufträge funktionierte nicht richtig.
+
+3. Unter bestimmten Bedingungen konnte es bei der Selektion
+von Kunden oder Aufträgen zu einen Programmabsturz kommen.
+(alter Fehler)
+
+
+12.4.2006 Beta2
+Gutscheine überarbeitet:
+Bei Gutscheinen werden die Angaben für Staffelpreise genutzt um
+zusätzliche Paramter mitzugeben.
+
+Zuordnung:
+Stafp1 m_min_order_value (in cent)
+Stafm1 m_is_percent (0,1)
+Stafp2  Anzahl verfügbar
+Stafm2  m_is_limited   Anzahl begrenzt
+Stafp3  m_is_interval  (0,1) zeitlich begrenzt 
+Stafm3  m_startguelt   (sekunden nach 1970)
+Stafp4  m_endguelt     (sekunden nach 1970)
+Stafm4  m_is_autocart  (0,1) automatisch in den WK
+
+Enthält mehrere Flags
+Stafm2: m_is_limited   Anzahl begrenzt
+		m_productvisiable
+		m_combinable
+
+18.4.2006 Beta2
+
+Fehler bei Drag&Drop korrigiert.
+Artikel neu kommt jetzt nicht mehr bei Drag&Drop
+Anzahl Gutscheine verfügbar, wird jetzt auch lokal
+gezählt.
+Artikel bei Aufruf in den WK: SQL nur ausführen falls es
+einen solchen Artikel gibt.
+Das Zeitintervall für die Sichbarkeit eines Gutscheins funktioniert
+nicht mit MS-Access (also Funktion nicht in LiveView verfügbar).
+Abfrage in is_item_valid wird bei nicht MySQL-Datenbank ignoriert. 
+
+Fehler: Löschen von benutzderdef. Feldern für die Bestellposition
+ist korrigiert.
+
+Fehler: bei LBSAUTO war es möglich, dass der lokale LBSAUOT Wert negativ wurde.
+
+Erweiterung: Löschen eines Kunden über SSP db_delete_usr
+
+__xdetail__ jetzt auch im WK möglich
+
+Dialog Artikelpreise verändern.
+ 
+13.6.2006 Release Candidate 1
+
+Neues Schema 157
+
+__image__ im WK thumbmail mit 60 px
+
+SB: Einstellung keine statischen Seiten für Detailseiten erzeugen
+
+Staffelpreise:
+Angabe jetzt auch prozentual möglich.
+Für Varianten: Colakatenprinzip oder Einzelartikel.
+In beiden Fällen zählen die Angaben aus dem Hauptartikel
+
+Kommentar für Zahlungsart (damit Zuordnung zu Händlern erleichtert
+wird)
+
+Paypal Multi-Account. Es lassen sich verschiedene Paypal Accounts
+als Zahlungsart hinterlegen. Diese lassen sich unterschiedlichen
+Händlern zuordnen.
+
+
+
+8.9.2006 2.50.01b
+
+Neu:
+- Importdialoge für Import aus Datenbank
+Standardfelder und Benutzerdefinierte Felder können
+jetzt in einem neuen Dialog zugeordnet werden. Es entfällt
+die Beschränkung auf maximal 25 Benutzerdefinierte Felder.
+
+- Dialog für zusätzliche Dateien behält jetzt seine Sortierung
+und Größe bei. Die Größe kann verändert werden.
+
+- Textfelder (in Eigenschaften Artikel) können jetzt auch 
+in einem PopUp Editor bearbeitet werden. Hier hat man mehr Platz
+um auch lange Texte komfortable zu berabeiten.
+Dazu auf das Symbol neben dem Feld klicken.
+
+- Einige Demoshops überarbeitet.
+Design auf CSS umgestellt (Basiclayout, Weingenuss).
+Demonstration von neuen Funktionen.
+Tabshop: Änderung von Positionsvariablen im WK.
+Basiclayout: Gutschein beim Shopeintritt in den Warenkorb.
+
+Korrekturen:
+Gutscheine: Änderung der Anzahl führt zum Löschen
+eines Gutscheins. Jetzt bleibt die Anzahl bei eins oder
+der Gutschein kann mit "0" gelöscht werden.
+Staffelpreise werden bei Gutscheinen nicht mehr angezeigt.
+
+Import von nicht zugeordneten Artikeln:
+Die Artikel werden wieder im Ordner "nicht zugeordnet" abgelegt.
+(wurden zeitweise auf der Startseite abgelegt).
+
+
+
+5.10.2006 2.51.00
+
+- Dialog für Feldzuordnung bei Import überarbeitet.
+Jetzt ein gemeinsamer Dialog für benutzerdef. und Standardfeldern.
+Die Anzahl der Felder ist nicht mehr begrenzt.
+
+- __weitereseiten__ angepasst
+Es wird die erste und letzte Seite ausgegeben sowie die aktuelle
+Seite, 7 Seiten davor und 7 Seiten danach (standardmässig).
+
+Die Ausgabe ist per CSS formatierbar, dazu stehen folgende Klassen zur Verfügung:
+	- ws_dots		Auslassungspunkte (...)
+	- ws_brackets	Eckige Klammern vor und nach der Navigation
+	- ws_active		Angezeigte Seite innerhalb der Navigation
+	- ws_inactive	Alle anderen Seiten der Navigation
+	
+Der Identifier kann auch mit Parameter aufgerufen werden um die
+Anzahl der Seiten festzulegen, die vor und nach der aktuellen Seite
+ausgegeben werden sollen.
+Tragen Sie den Identifier dazu folgendermassen in Ihre Vorlage ein:
+	__weitereseiten.3__
+Der Parameter ".3" bestimmt, dass 3 Seiten vorher und nachher angezeigt werden.
+
+Die Schaltflächen "vor" und "zurück" werden in der Sprachdatei festgelegt.
+Die entsprechenden Einträge lauten
+	TEXT203	("zurück")
+	TEXT204	("weiter")
+Sie können hier auch HTML verwenden, müssen jedoch Anführungsstrichen (") einen
+Backslash voranstellen (\"). 
+	
+
+- Positionsvariablen für Bestellpositionen
+Damit können nun auch mehrere Artikel mit gleicher Artikelnummer aber
+unterschiedlichen Werten in den benutzerdefinierten Feldern
+für Bestellpositionen korrekt verarbeitet werden.
+--> DB anlegen nötig! (OITEMS)
+Auch Schemaänderung auf 158 wg. Position in  COrderList
+
+- Sessionid in CStatSearch Schema 158
+für Zuordnung von Verlauf (Anzeige rechte Spalte)
+
+- Französische Sprachdatei hinzugefügt
+Die Datei "francais.ipl" ermöglicht den Betrieb französischsprachiger Shops.
+
+- Die Modulinstallation kennt jetzt Dateien, die der Benutzer verändert haben
+könnte. Diese werden deshalb nur mit Nachfrage überschrieben.
+
+- SSP. Neuer Callback ShopControl::printateob
+Dieser Callback wird für die Einbettung von zusätzlichem Code
+vor dem End of Body-Tag genutzt. Er dient dazu Anbindungen 
+für Analyse und Webcontrol Systeme zu schaffen.
+Um die Funktion zu nutzen muss ein Modul ShopControl
+mit der Funktion printateob() existieren. 
+Üblicherweise wird dieses Modul in stdall.ipl abgelegt,
+damit automatisch alle Seiten erfasst werden.
+
+
+
+5.10.2006 2.51.02
+
+Händler bearbeiten jetzt im rechten Fenster
+
+Kundennr nach Neuanmeldung wieder verfügbar (wird nicht mehr durch myshowcart 
+mit leerem Wert überschrieben)
+
+XISLINK für Optimierung für Verknüpfungen
+
+Umlaute in hname bei Mail aus Ibouser
+
+Löschen von Bestllungen ohne Fehlermeldung per Logfile einlesbar.
+
+Bei Verbindungsabbruch während der DB Replikation wird jetzt versucht
+die Verbindung wieder automaisch herzustellen. 
+
+
+20.11.2006 2.51.03
+
+Parameter für Kommandozeile:
+/AutoImportProfile <pfad>
+Lädt ein eigenes Profil für den Import
+Beim Beenden wird das ursprüngliche Profil wieder 
+hergestellt.
+
+Fehler bei myplacecart und Positionsvariablen im WK
+behoben.
+
+Beim Kopieren von einzelnen Varianten im Dialog wurden die benutzerdef.
+Felder nicht kopiert.
+
+Fehlende Artikel werden mit Preis 0 ausgewiesen.
+LBSAUTO <= 0 gibt auch immer Preis 0
+
+Für Gateway-Connect den User-Agent auf
+User-Agent: ShopPilot/1.0 (+http://www.shoppilot.de)
+gesetzt. (Problem milado.de)
+
+Händlereigenschaften: m_VorlagenVerz war leer.
+Deswegen wurde bei Auswahl eine Vorlage immer der absolute Pfad eingetragen.
+
+Artikelsuche nun auch in benutzerdefiniertem Feld.
+
+Problem behoben:
+COrderItem::extra_attrib_name nach Neuanlage eines Shops leer.
+Wurde dann auch so mit-serialisiert --> Keine Spalten bei Aufträgen
+
+Initialisierung der Pointer für OrderItems in InitDataLinks() eingebaut
+
+Korrigiert:
+Wenn der letzt Artikel einer Produktseite gelöscht (NICHT AUSGESCHNITTEN) wird,
+wird der Seitentyp nicht zurückgesetzt. Das war erst nach einem Neustart von SP so.
+Folglich konnte auch keine neue Unterkategorie für die nun leere Seite angelegt werden.
+
+Neue Funktion: <alterwert> ssp::set_var_form(<feldname>, <neuerwert>)
+
+
+28.11.2006 2.52.01
+
+Überarbeitung von IsSessionValid in iboshop.cgi
+Jetzt wird auch die IP ausgewertet.
+
+30.11.2006
+Falls AutoImport mit Neuanlage durchgeführt wird erscheint nun keine Sicherheitsabfrage mehr
+
+04.12.2006
+- Rekursives Löschen von Seiten != Startseite möglich
+- W3C-Check der angezeigten Seite im LiveView-Fenster
+- Neue Funktion CUtil::URLEncodeNoWhitespaces: Ersetzt alle whitespaces durch + (nicht nur Leerzeichen)
+
+06.12.2006
+neuer Suchparameter "suchort" bei __xsuchen__ kann eine Liste von Seiten enthalten,
+die dann (inkl. Unterseiten) als Suchkriterium verwendet werden.
+
+07.12.2006
+Shopstart bei vielen Artikeln auf eine Seite beschleunigt.
+Neue Klasse CMultiMap_ItemToPage merkt sich Index der zuletzt eingetragenen Artikel pro Seite.
+Dadurch müssen nicht erst alle zuvor eingetragenen Artikel per lookup abgearbeitet werden.
+
+08.12.2006
+- In InitDataLinks wird jetzt ein leeres CStatObj in mystats eingetragen, fall noch nicht vorhanden.
+  Dadurch wird auch der Auftragsimport in neu angelegten Shops möglich.
+- Autom. Vorbelegung der Importspalten möglich
+
+11.12.2006
+Bei per Copy&Paste und Drag&Drop eingüfgten Artikelkopien werden die benutzerdef. Felder (BILDER)
+korrekt initialisiert -> CFileObj wird angelegt und eingekettet und CCatAttribData::fp wird gesetzt!
+
+14.12.2006 Preisfindung erweitert:
+Varianten können Staffelpreise haben (dazu müssen die benutzerderfinierten Felder 
+VSTAFP1 .. P4 und VSTFM1 .. M4 angelegt werden.
+SPP Callback: modify_price_quantity_scale
+
+(P,M1,M2,M3,M4,P1,P2,P3,P4)= Callback::modify_price_quantity_scale(P,M1,M2,M3,M4,P1,P2,P3,P4)
+
+Abhängig von anderen Bedingungen (Z.B. angemeldeter Benutzer) können alle Preise und Staffelmengen
+verändert werden. Sie werden der Funktion übergeben und die Rückgabe liefert die neuen Werte. 
+
+19.12.2006
+Absturz bei Anzeige von Download-Einträgen, für die kein StatItem angelegt ist (NULL) behoben
+
+27.12.2006
+Ibodata.pm: Auch bei leerem Suchbegriff suchen, wenn Suchort > 0
+
+2.1.2007
+Ibodata.pm: Such nach benutzerdefinierten Feldern bei Varianten
+
+2.1.2007
+iboshop.cgi: __weitereseiten__ auch für Verzeichnisseiten
+
+2.1.2007
+Löschen von Seiten im WC: Artikelview wird deaktiviert
+
+2.1.2007
+UPDATE auf Tabelle OITEM implementiert (SQLToDataObj)
+
+5.1.2007 
+Geändert: Wenn beim Händler das subcatids-Array leer ist und im Eigenschaftenview der Hauptkatalog ausgewählt ist gibt IsModified() nicht mehr TRUE zurück.
+
+9.1.2007
+"Artikel suchen"-Dlg: Es kann auch nach Varianten-Artikelnummer gesucht werden
+
+9.1.2007
+Meldung "Falscher Parameter" behoben (SuchenDlg)
+
+9.1.2007
+Memo1 ((Haupt)Artikelbeschreibung) und Memo2 (Variantenbeschreibung) für Oitems eingebaut
+
+9.1. 
+Auftrag wird nicht mehr aus Übersicht gelöscht, wenn im rechten View auf "übernehmen" geklickt wird.
+
+10.1.
+Neu: Template für gruppierte Suchergebnisse (PAGE.ICON)
+
+10.1.
+Autom. Zuordnung beim Import:
+1) Btn deaktivieren, falls kein Feld autom. zugeordnet werden kann
+2) Existierende Zuordnungen nicht mehr löschen
+
+12.1.
+csearch: neue Parameter ":$sortcol:$sortorder"
+
+12.1.
+Styles für gruppierte Suchergebnisse:
+catsearch_resultline                (umschliessendes div)
+    catsearch_link                  (Link innerhalb des divs)
+        span.catsearch_path         (span im Link; Kategorien im Verzeichnispfad)
+        span.catsearch_delim        (span im Link; Trenner zwischen Kategorien)
+        span.catsearch_score        (span im Link; Treffer in Kategorie)
+        
+Als Trenner im Kategoriepfad wird der TEXT210 der jew. Sprachdatei verwendet.
+Std: TEXT210=&nbsp;&gt;&nbsp;
+
+18.1.
+getCurrentPageInfo: neuer Rückgabewert "rawpgid"
+
+19.1. 
+XISLINK ist jetzt Standardfeld vom Type INT.
+Wert 1 es handelt sich um einen verknüpften
+Artikel. Wert 0 normaler Artikel.
+
+19.1.
+@COL_ITEM um XISLINK erweitert
+
+22.1.
+- Gateway-SQL: Bei Fehlern wird komplette Rückgabe ausgegeben
+- Lizenzschlüsselprüfung mit $rawkey
+
+23.1.
+- Falls logoff gesetzt ist, darf Cookie nicht ausgelesen werden!
+- searchdb: Zwangslogin nur bei normaler Suche und nicht für embedded search
+- Combos für LKZ und Anrede: value-Tags werden bevorzugt überprüft (falls vorhanden)
+
+25.1.
+- Gruppierte Suchergebnisse werden nun nach Pfadname sortiert
+- Die Links für __seite__ und __image__ werden in den gruppierten Suchergebnissen nun korrekt gesetzt (auf Suche mit  Suchort)
+- dbsearch: Verknüpfungen (XISLINK) bei Artikelsuche nicht berücksichtigen
+
+26.1.
+- Wenn kein XSHIPPING angelegt ist, können in der Tabelle Versandkostenzuschläge
+jetzt zusätzliche Versandkosten in Abhängigkeit vom Warenwert angegeben werden.
+Die Arbeitsweise ist genau wie bei XSHIPPING.
+
+29.1.
+- Ibodata Optimierung SQL
+- Datenbankerstellen Index auf ITEM.SID
+
+29.1.
+- bei ActionType Kontakt (no_emails) Bearbeitung in do_order modifiziert.
+( es wurden bei Angabe einer XML-Vorlage keine Mails gesendet).
+
+30.1.
+- neuer Identifier: __wkposloesch__ zum löschen einer Bestellposition im WK
+- Options der Comboboxen werden ersetzt und nicht wie bisher die ganze "Zeile" überschrieben
+- Direktes Bearbeiten der DSN möglich (Datenbank | Anlegen | Konfigurieren).
+  Umwandlung in Driver Connect String wird unterstützt. 
+  
+14.2.
+Obergrenze für gespeicherte Delete Statements bei 500.000
+Wir diese Grenze erreicht 
+m_shop.datenbankschema_veraendert_remote/local  = TRUE;
+Und die Liste der gespeicherten Delete Statements wird gelöscht
+(lokal und Remote).
+
+14.2
+Begrenzung Logfile auf  5MB, danach wird umkopiert nach pilotlog.txt.old
+und ein neues pilolog.txt angefangen.
+
+14.2.
+Bildverarbeitung zur Skalierung und zum Branding von Bilddateien
+
+16.2.
+InlineMessages
+Fehlermeldungen können jetzt auch innerhlab des Formulars angezeigt werden.
+Dazu gibt es im WC ein Flag unter Optionen | Darstellung
+In den Vorlagen müssen neben den _required Hidden Inputs auch
+Identifier der Form __error<Feldname>__ eingetragen werden,
+um die jeweilige Fehlermeldung anzuzeigen.
+
+20.2.
+__weitereseiten__ Ausgabe mit span class="weitereseiten" ,
+class ws_navi für Naviagtionselmente vor und zurück
+
+20.2.
+Kundensuche im WC
+Neue Suche als Filter anlegen.
+
+22.2.
+catsearch nach asn umbenannt.
+Styles für gruppierte Suchergebnisse:
+.asn_resultline                (umschliessendes div)
+    .asn_link                  (Link innerhalb des divs)
+    .asn_path         (span im Link; Kategorien im Verzeichnispfad)
+    .asn_delim        (span im Link; Trenner zwischen Kategorien)
+    .asn_score        (span im Link; Treffer in Kategorie)
+
+
+24.2.
+<input für Zahlart $FORM{'zahlart'} heisst jetzt 'zahlartwert'
+wg. Identifier __zahlart__ , da dieser Sonst durch den Wert von
+$FORM{'zahlart'} ersetzt würde. (Notwendig durch InlineMessages).  
+
+28.2
+get_catalog_markup veränderung des Catalog Identifiers
+(zunächst nur Intern nutzbar)
+
+28.2.
+- Import von Subkatalog-Seiten + Anpassung Import-Profile
+- Import Kunden: mehrere Subkataloge möglich (Trenner ':')
+- Browserliste zur Auswahl unterschiedlicher Browser für Liveview
+
+2.3.
+- Angabe von Aktionstyp und Vorlage nur noch bei Forms-Lizenz erlaubt.
+- hinzugefügt: CTime CCatObj::Created; im Workcenter; zur Speicherung des Erstellungszeitpunktes von Objekten
+- hinzugefügt: Felder XCREATED und XMODIFIED in ITEM, SITM und PAGE
+
+5.3.
+- Bei Setzen der Flags datenbankschema_veraendert_local / remote wird nun auch der Grund für die Datenbankstrukturänderungen gespeichert.
+- neues Schema 160
+- Korrektur: Fortschrittsbalken für DB-Replikation
+- Fenstertitel für DB-Replikation je nach Flag zum Erzeugen der Bilder
+- Splash Screen auf 2.8
+
+9.3.
+- CItemSheet Fehler bei Anzeige Gutschein korrigiert.
+- Anpassung: Herunterladen der shoplog.txt
+-- Vergleich der Dateigrösse Server <-> Heruntergeladen
+-- 2 Versuche die Datei herunterzuladen
+-- Dialog überarbeitet
+- lokale shoplog.txt heisst jetzt liveview.txt
+- Ziwschendatei (lokale temp-shoplog.txt) heisst jetzt onlinedaten.txt
+- Lokale Datenbanken in liveview.mdb umbenannt
+
+12.3.
+- Gutscheine: Korrektur der Gültigkeitszeiten: Beginn immer ab 00:00:00 und Ende um 23:59:59
+- SSP: neue Funktionen
+-- get_cart_zahlartbetrag, get_cart_versand
+-- Callback: get_catalog_markup 
+- Funktion zum Escapen des Mail-Subjects in eigene Funktion ausgelagert
+
+14.3.
+- Dialog "Varianten bearbeiten": Funktionalität die Seite "benutzerdef. Felder" angeglichen (zb Datei öffnen-Button)
+- Listen für benutzerdef. Felder und Variantenbearbeitung können mit TAB durchlaufen werden
+
+16.3.
+- Error-Codes bei Meldungen bzgl. ungültiger Lizenz
+
+19.3.
+- Fehler in ibocart::myplacecart behoben (hoffentlich) bei folgenden Voraussetzungen:
+-- !KEINWARENKORB! == 1
+-- Artikelnummer numerisch
+-- loopitem mit Parametern
+    (führte dazu, dass auf der Produktseite keine Artikel angezeigt werden)
+- /AutoNewDB
+-- Timer wird nach erstem OnTimer() gekillt (ansonsten kann es passieren, dass onscript() mehrmals aufgerufen wird)
+-- AfxMessageBox'en auf myMsgBox'en umgestellt
+
+20.3.
+- Fehler bei Wiederherstellung der Fenstergrössen behoben.
+- Dialog "Varianten bearbeiten" jetzt resizable
+
+21.3.
+- Fehler in Dateigrössenprüfung bei FTP-Download von einem Windowsserver behoben
+
+21.3.
+Import von Kundendaten im Modus aktualisieren beschleunigt (CMultiMap)
+Neuer Identifier in den Scripten __kdbestnr__ (Daten waren schon vorhanden,
+aber Identifier fehlte)
+
+22.3.
+- Drag & Drop und Copy & Past: Beim Einfügen von Artikeln werden die benutzerdefinierten Felder vom Quell- und Zielshop verglichen.
+- spilot.ini: francais.isl als 3te Defaultsprache eintragen
+- Unterstützung von Windows Vista 
+
+23.3.
+- Geänderte Steuersätze werden nicht erst angezeigt, nachdem man ShopPilot neu startet.
+- CxImage in Namespace nsCxImage verschoben und alte Header-Dateien für GDLib entfernt
+- Fehler behoben: Neue Aufträge konnten nicht mehr eingelesen werden, nachdem im WC alle Aufträge gelöscht wurden.
+
+28.3.
+- Fehler behoben Überprüfung bei Drag&Drop: Verknüpfungen konnten nicht mehr erstellt werden.
+
+30.3.
+- Parameter styling in project.ini für Saferpay
+- URL für Schenllansicht erhält Timestamp (wg Browseraktualisierung)
+
+2.4.
+- Unterscheidung zw. Klein/Grossbuchstaben bei Direkteingabe der Artikelnummer
+- Erstellung einer Verknüpfung von einer bestehenden Verknüpfung nicht mehr möglich. Hierbei wird jetzt der Orginalartikel verwendet.
+- Leerzeilen in einer ipl werden in read_templ_work jetzt nicht mehr ausgegeben. 
+    Problemfall: Versand einer Textmail mit vorhandener stdcart.ipl.
+    Es wurden dann zwischen Subject und Mailbody alle auftretenden Leerzeilen ausgegeben.
+    
+3.4.
+- Möglicher Absturz beim Übertragen der Dateien behoben ("nur geänderte Dateien übertragen" nicht aktiviert; ein Artikel wurde zwischen 2 Übertragungen gelöscht)
+
+5.4.
+- After Search Navigation per Work Center konfigurierbar
+-- neu: Einstellung, ab wie vielen Suchergebnissen die ASN aktiviert wird
+-- neu: Zusammenfassung der durch die ASN ausgegebenen Kategorien möglich
+-- neu: Sortierung der durch die ASN ausgegebenen Kategorien nach Anzahl Treffer oder Kategoriebezeichnung
+
+10.4.
+- Feld für Artikel XZAHLARTEX. Schließt Zahlungsarten für bestimmte Artikel aus.
+    Die auszuschließenden Zahlungsarten werden mit Ihrer ID als kommagetrennte Liste angegeben.
+    Falls ein Artikel, welcher eine Zahlungsart so aussschließt im Warenkorb ist, ist die Zahlungsart nicht
+    mehr verfügbar. Wurde diese Zahlungsart schon ausgewählt, muss eine neue Zahlungsart ausgewählt 
+    werden.
+- Bildverarbeitung: Verhalten bei Angabe von Höhe und Breite geändert: 
+    Bilder werden nun in ein Rechteck mit den entsprechenden Dimensionen eingepasst
+- Einstellungsdialog für Tabs: Es ist wieder möglich die Tabs zu entfernen / nicht mehr zu verwenden.
+- Verschieben der Subkataloge bei Mehrfachauswahl möglich. So dass der Standardsubkatalog
+  (der oberste Katalog) gewählt werden kann.
+
+11.4.
+- Fehler korrigiert: Wechsel der Zahlungsart per __zahlartradio__ funktionierte nicht mehr.
+- Bei Zugriff per Proxy wird $ENV{'HTTP_X_FORWARDED_FOR'} zur Ermittlung der Remote-IP verwendet. Nur falls dies nicht gesetzt ist, wird $ENV{'REMOTE_ADDR'} verwendet.
+
+16.4.
+Static-Builder nutzt jetzt absolute URL's für die Verlinkung der generierten Seiten.
+Die wurde notwendig weil Vorlagen in unterschiedlichen Verzeichnisebenen liegen können.
+
+18.4.
+- Neue Einstellung in project.ini - [cgi] - httpsproxy
+- Parameter suchort und asnlevel aus weitereseiten-Links für normale Seite (nicht Suchergebnisseiten!) entfernt,
+    damit der SB wieder statische Versionen der Folgeseiten anlegt.
+- weitereseiten-Links in den Suchergebnissen beginnen wieder mit search
+
+24.4.
+- Korrigiert: Wenn bei aktivierter Option "Kein Warenkorb anzeigen" aus den Suchergebnissen heraus per __xformcart__
+    etwas in den Warenkorb gelegt wurde, wurden die vorigen Suchergebnisse nicht mehr angezeigt.
+- Mit <input type="hidden" name="_CHECK" value="1"> kann eine Überprüfung der Zahlungsdatenplausibilität
+    in UDC-Formularen aktiviert werden. Es werden dann dieselben Prüfungen wie im Bestellformular verwendet.
+    
+25.4.
+- Bildverarbeitung bleibt für Felder aktiv, auch wenn beim ersten Mal keine Bilder für diesen Artikel gefunden wurde.
+    Falls Einstellung aktiviert, wird beim nächsten Replizieren das Bild erneut gesucht. Solange, bis ein passendes Bild gefunden und verarbeitet wurde.
+- Bei Neuanlage eines Artikels werden die Bildverarbeitungsinformationen korrekt eingetragen.
+    Sollte Nutzer ein Bild ändern, wird der Automatismus für das betreffende Bild wieder abgeschaltet.
+    
+30.4.
+- Korrigiert: Löschen von Seiten führte zu einem Anzeigefehler (Lager, Bestellung / Händler nicht mehr sichtbar).
+- Korrigiert: Import von Seiten im Subkatalog
+
+2.5.
+- Überprüfung aller Mailadressen die per Formular kommen. 
+- mailto Funktion ermöglicht keine SPAM Versendung
+- Fehler behoben: Checkbox zur (De)Aktivieren der Bildverwaltung in den Artikeleinstellungen wurde angezeigt, obwohl für das entsprechende Feld keine Bildverwaltung aktiviert war.
+- Artikelimport: Aktivieren der Bildverarbeitung für ein Feld eines Artikel bei den folgenden Voraussetzungen:
+    1. Bildverarbeitung für das Feld aktiviert und
+    2. Es wurde kein neues Bild importiert und
+    3. Es war kein gültiges Bild eingestellt, oder das Bild wurde schon autom. erzeugt.
+    
+4.5.
+- Bildverarbeitung VOR der DB-Replikation ausführen (sofern Option aktiviert), damit evtl. geänderte Bilder auch in die DB geschrieben werden
+
+10.5.
+- Bildverarbeitung sollte nun auch funktionieren wenn ein Artikel per Copy & Paste vervielfältigt wird.
+Bisher wurde danach beim Lesen aus Verzeichnis die alte Artikelnummer weiterbenutzt.
+
+14.5.
+Standard ist jetzt wie vor der 2.8 keine Überprüfung der IP
+Die Überprüfung kann aber eingeschaltet werden. Dazu gibt es 2 Optionen im
+Abschnitt cgi-bin 
+check-ip=on|off  (standard off)
+check-ip-except-dnames=alo.com (standard aol.com, nur von Bedeutung bei  check-ip=on und Dnslookup im Webserver)
+
+14.5.
+Sonderzeichen werden jetzt aus dem Logfile ausgefiltert, dazu wurde plog angepasst.
+
+14.5. 
+XSS Problem: Ausgabe von Formularwerten nur mit qform,
+beim Einlesen isn split_pot_data wird da quote wieder mit deqform entfernt.
+
+15.5.
+QUERYSTRING gesäubert, RAWF gequoted 
+
+15.5.
+merch-is-allways-envelop-sender in project.ini mit den Werten yes und no (default)
+ 
+16.5.
+Überprüfung, ob PW für DB und FTP identsich sind.
+
+23.5.
+Bildverarbeitung: Fortschrittsdialog funktioniert nun korrekt und der Vorgang kann nun auch abgebrochen werden
+
+25.5.
+neue Funktionen in SSP: ssp::qform und ssp::qdb
+
+29.5.
+Neue Funktion: Verifikation per Captcha für Formulare
+Korrigiert: Aufruf einer udc_* Seite per GET verschickte Mails trotz fehlender Daten
+
+04.06.
+Captcha Einstellung für Zwischenversion unsichtbar geschaltet
+
+05.06.2007 2.80.01e
+
+Gutscheine bei Import von Subkatalogen nicht ausblenden,
+bei Option Subkatalogseiten autom. ein/ausblenden
+
+Einfaches Hochkomma wird jetzt im Suchbegriff berücksichtigt
+
+Rundungsfehler in 3. Nachkommastelle korrigiert.
+
+IDESCRIPTION und XDDESCRIPTION werden jetzt wieder automatisch
+durchsucht falls nach Produkt und Detailbeschreibung gesucht wird.
+Man braucht also kein besonderes Suchmuster anzugeben. 
+
+Fehler aus der 2.80.01d beim Anlegen von neuen Favoriten
+durch den Kunden korrigiert.
+
+Enfernt: <!--spmacro!_print .... -->
+Wegen potentieller Anfälligkeit für Cross-Site Scripting.
+Falls diese nicht dokumentierte Funktion irgendwo im
+Einsatz sein sollte, bitte stattdessen normale 
+SSP Indentifier benutzen.
+
+06.06.2007
+Einbau der Binärdatei captcha.bin, welche der Installation ab jetzt beiliegt und immer mit hochgeladen wird.
+
+11.06.2007
+Crossartikel: Bei gepinntem Artikel wird jetzt bei Klick auf eine Infoseite die normale Artikelübersicht für diese Seite angezeigt.
+
+12.06.2007
+_BuildOnlineShop als Kommandozeilenparameter eingebaut: Shopprojekt wird auf "online" geschaltet, die Datenbank wird repliziert und die Dateien per FTP auf den Server übertragen.
+
+13.06.2007
+Aktionstypen "Kundendaten Änderung" und "Neuer Kunde" implementiert
+
+19.06.2007
+- Ausgabe bei Bildverarbeitung wird verkürzt ausgegeben wenn zuviele Zeilen ausgegeben wurden.
+- Dialog "Informationen zur Bildverarbeitung" : zusätzliche Ausgabe "Ausgabedatei"
+- embedded Search berücksichtigt nun den Parameter Suchort
+
+21.06.2007
+- Problem behoben beim Import des Kataloges mit anschliessendem Import aller Subkataloge
+- Neue Einstellung für Infoseiten um Artikel durch Import löschbar zu machen
+
+25.06.2007
+- Actions je nach UDC-Typ auswählbar
+- Login und Passwort können nun bis zu 255 Zeichen lang sein
+
+27.06.2007
+- Neue SSP Funktion "getTaxes()" zur Ermittlung der Umsatzsteuersätze
+
+02.07.2007
+- Behoben: Absturz wenn einem Kunden per Mehrfachauswahl ein inzwischen gelöschter Subkatalog zugewiesen war und der Zuordnungsdialog dann aufgerufen wird.
+- Ibopay.pm: Bestellung (logOrder) nach Anlage eines neuen Benutzers speichern
+
+04.07.2007
+- HTMLEditor für Artikeleigenschaften deaktivierbar
+
+05.07.2007
+- Bankdatenprüfung über Easykonto implementiert
+
+06.07.2007
+- Problem bei DB-Replizierung behoben wenn das Mail-Subject ein Hochkomma enthielt
+
+09.07.2007
+- Neue Einstellung spilot.ini: maxbackups; Gibt an, wieviele Backups vorgehalten werden (Std: 3)
+
+11.07.2007
+- Benutzerdefinierte Felder für Händler
+- Problem beim Löschen eines Händlers per DEL gelöst.
+
+18.07.2007
+- Händlerimport
+
+24.7.2007
+- 2.80.01a freigegeben 
+
+26.07.2007
+- ssp::get_var_article('xdimage',...) liefert in embedded-Vorlagen nun das korrekte Detailbild
+
+27.07.2007
+- Fehler bei Suche mit Suchortbeschränkung korrigiert.
+
+30.7.2007
+Ibopay.pm: Reihenfolge von Datenbankeintrag, Vorlagenausfüllen und initpayment geändert.
+Jetzt: Initpayment, Datenbankeintrag, Vorlagenausfüllen
+
+31.7.2007
+- Konfiguration OL2-Debug hninzugefügt; define OL2 zur Unterscheidung der OL Version
+- Gruppierung der Kategorien hat nicht funktioniert für den Fall, dass zwar mehrere versch. Kategorien vorhanden waren, diese aber zu einer einzigen zusammengefasst wurden, weil sie nicht in der aktuellen Ebene lagen.
+
+03.8.2007
+- HTTP Status Code wird beim Onlinedaten Einlesen überprüft und ausgegeben, falls Fehlercode (> 299) zurückgegeben wird
+
+15.8.2007
+Erweiterung von 6 auf 11 Sprachen MAXLANG
+
+20.8.2007
+- Saferpay Hosting Interface eingebaut
+- #define ZS_SAFERPAY_HI		943462
+- Kein Aufruf der CPilotIni-Funktionen mehr in ThreadMakeBackup, sondern Übergabe aller relevanten Daten per Parameter (threadsafe!)
+
+21.8.2007
+- Lieferzonenverwaltung überarbeitet
+    - CSV-Import korrigiert
+    - Vorhandene Lieferzonen können beim CSV-Import auf Wunsch aktualisiert werden -> so bleiben die Zahlungsarten zugeordnet
+    - Lieferzonenübersicht sortierbar
+    - Mehrfachlöschung implementiert
+    
+24.8.2007
+Die Javascriptfunktion "inwk" ist in ein eigene Datei "jsfunct.js" ausgelagert.
+Diese wird automatisch in jede Shopseite eingebunden.
+
+27.8.2007
+- ASN-Problemfall: Seite mit Suchergebnissen enthält Unterseite mit Suchergebnissen.
+  Die Suchergebnisse dieser Seite werden nun korrekt ausgegeben.
+- Standardseiten ( > 0 && < 10) sind bei Subkatimport jetzt nicht mehr löschbar
+- Geänderte Händlereinstellungen werden auf Nachfrage übernommen wenn Nutzer einen anderen Händler selektiert.
+- Dialog "Einstellungen / Bestellformular": Grösse änderbar
+
+27.8.2007
+OL_Software kann nur Projekte mit enstprechendem Lizenzschlüssel öffnen und
+Normale Enterprise kann keine OL-Projekte öffnen
+
+29.08.2007
+Problem bei Ersetzung des suchkategorie-Identifiers behoben (trat auf wenn im option weitere Tags angegeben waren).
+
+3.9.2007
+Korrigiert: ssp::getCurrentPageInfo gab an, dass der Warenkorb-Seite aktiv ist wenn etwas in den 
+Warenkorb gelegt wurde mit aktivierter Option "Warenkorb nicht anzeigen...".
+
+6.9.2007
+Datentyp für benutzerdefinierte Felder für Aufträge und Auftragspositionen einstellbar.
+
+7.9.2007
+- Nach erfolgreichem Öffnen eines Projektes wird das Arbeitsverzeichnis auf das Projektverzeichnis gesetzt.
+- Relative Pfade in den Exporteinstellungen werden korrekt verarbeitet.
+
+10.9.2007
+Ünterstützung weiterer Dateitypen für den Dateiexplorer.
+
+13.9.2007
+Version OL liegt vor, wenn: 
+    - Anzahl Subkataloge >= 250 und
+    - Anzahl Händler >= 250
+    
+14.9.2007
+Folgendes Probelm behoben: 
+Wenn ein Kunden oder Händler neu angelegt wird und NICHT auf "übernehmen" geklickt wird, 
+sondern einfach nur auf veröffentlichen, wird das Objekt nicht mitrepliziert, 
+da noch nicht in den entsprechenden Objektlisten eingetragen. Soweit ok.
+Wenn danach allerdings "übernehmen" geklickt wird, ist die letzte Änderungszeit falsch gesetzt,
+sodass das Objekt ohne weitere Änderungen NIE repliziert wird.
+
+17.9.2007
+- stdcart.ipl vor CalculateInvoice ausführen, damit Callback wirksam wird.
+- Über Lizenzschlüssel verfügbare Versionen / Einstellungen:
+    - SPEP MD (MultiDomain)
+    - Static Builder MD (Static Builder pro Händler)
+
+18.9.2007
+- Fehlerhaftes SQL-Statement korrigiert - Benutzerdef. Felder Auftragsköpfe wurden bei Insert als ORDERS.<FELDNAME> geschrieben und nicht als <FELDNAME>.
+- Static Builder MD
+- Erweiterung HTMLView
+    Stack eingebaut, der eine Liste von URL enthält, die nacheinander aufgerufen werden.
+    Dazwischen wird jeweils 60 sek gewartet. Optionale Fortschrittsanzeige im neuen SB MD Status-Dialog.
+    
+19.9.2007
+- "Sicherheitswarnung" im Debug-Modus deaktiviert
+- Änderungen beim Static Builder MD / neue Serialisierung (CStaticBuilder) vorgemerkt
+
+=============================================================================================
+Freigegeben als 2.80.03a
+=============================================================================================
+
+20.9.2007
+- Static Builder MD: Automatisches kopieren der index.html wird ausschliesslich für den Standard-Händler durchgeführt.
+- Speicherleck (new ohne delete) behoben
+- Aufruf-URLs des Static Builders (MD und normal) werden ausgegeben und können in die Zwischenablage kopiert werden.
+
+21.9.2007
+- Im Statusfenster der Bildverarbeitung wird nun nicht mehr "Artikel <ARTIKELNUMMER>" ausgegeben,
+  sondern "Artikelnummer: <ARTIKELNUMMER>".
+- Fehler bei Bildverarbeitung im Zusammenspiel mit Datenimport behoben.
+  Bilder für benutzerdefinierte Artikelfelder vom Typ Bild wurden immer per Bildverarbeitung erzeugt, 
+  obwohl das Bild beim Import mitgegeben wurde. Eigenlich sollte die Bildverarbeitung nur greifen,
+  wenn das Feld nicht zugeordnet ist, oder ein Leerstring übergeben wird.
+  
+
+ 24.9.2007
+ SessionId umgestellt. Jetzt 15 Stellen. Die ersten 10 sind eine Zufallszahl (vorher war es ein Timestmap).
+ Die letzen 5 Stellen kommen aus der IP des Aufrufers. FAT Dateisysteme werden nicht mehr unterstützt, da
+ das Datum nicht mehr aus der Session selbst genommen wird, sondern aus dem Datum der WK-Datei.
+ 
+=============================================================================================
+Freigegeben als 2.80.03b / 27.9.2007 (nur für Gallay)
+=============================================================================================
+
+27.09.2007
+- Tabelle SITMOL um MERCHID erweitert
+- Neue Funktion: ssp:db_query_item_ol (ibosspol)
+
+2.10.2007
+- getCurrentPageInfo - Detailseite auf Seite 0 erkennen
+
+8.10.2007
+- session-timeout kann jetzt auch in Minuten angegeben werden 27m = 27 Minuten
+- user-cookie-expires= statt Zeitpunkt zusätzlich auch relative Zeiten möglich +3d = in 3 Tagen +8h in 8 Stunden
+- Das Cookie SHOPPILOT_USERID enthält jetzt neben dem Loginnamen (userid) einen MD5 Hash des Passwords
+  dessen Gültigkeit überprüft wird.
+- Dateinamen der zusätzlichen Dateien können im Verwaltungsdialog nach "_extfiles.txt" exportiert werden.
+- Static Builder: Wenn die statischen Dateien ins HTML-Root gelegt werden sollen, wird das unnötige "/." nach dem Domainnamen entfernt.
+  
+10.10.2007
+- Neues Ausgabeverzeichnis für OL: shoppilot-ol/bin/
+- Neues Icon für OL-Version
+
+11.10.2007
+- Änderungen an der HändlerID des LiveView Händlers werden nun auch korrekt in die LiveView Einstellungen übernommen.
+- CHaendlerData::extra_attrib_names werden vor dem Öffnen eines weiteren Projektes nun zunächst korrekt gelöscht.
+  Bisher blieben die alten Einträge Erhalten und die neuen wurden zusätzlich hinzugefügt, was zu einer
+  Verdoppelung der Einträge geführt hat.
+  
+16.10.2007
+- Kreditkartenprüfung über den POSH-Service
+- Static Builder: Neue Option "Ersetze Links zur Startseite durch Links auf Domain"
+- Problem behoben: Eingabefelder für Bild und Detailbild wurde für Verknüpfungen fälschlicherweise aktiviert wenn man die Reiter in den Artikeleigenschaften wechselte.
+
+19.10.2007
+- MD: Wenn Besucher mit abgelaufener Session in einen Shop geht greift nicht die Rewrite-Behandlung der .htaccess.
+  In diesem Fall würde dann der Standardhändler zugeordnet, wodurch dann in den falschen Shop gewechselt wird.
+  Jetzt: Beim Setzen des Händlers wird versucht einen passenden Händler (XDOMAIN) zur Umgebungsvariable SERVER_NAME zu finden.
+  Nur wenn dies nicht möglich ist wird auf den Standardhändler zurückgegriffen.
+  
+22.10.2007
+- Fehler behoben: Wenn Actiontemplates ausgeführt wurde (zb bei Neuanmeldungen) wurde immer zum Standardhändler gewechselt.
+  Jetzt wird der aktuelle Händler beibehalten sofern dies ein gültiger Händler ist.
+  Andernfalls wird der Standardhändler verwendet.
+  
+=============================================================================================
+Freigegeben als 2.80.04 / 22.10.2007
+=============================================================================================
+
+23.10.2007
+- ssp::exec_sql nimmt optionalen Parameter (Referenz auf int) entgegen, in dem gespeichert wird, wieviele Datensätze von einem Statement
+  betroffen waren ($sth->rows), zb von einem DELETE-Statement.
+  
+30.10.2007
+- Integration der Zahlart "Comfort Card" über den ePayment-Anbieter aposto.
+
+31.10.2007
+-Fehler behoben: Dateien wurden nicht kopiert wenn ein "Neuer Shop" angelegt wurde und nur ein Ordnername und kein gesamter Pfad als Projekt-Pfad eingetragen wurde.
+
+02.11.2007 hop
+- paypal: __PaypalItemNumber__ als erweiterete Tarnsaktionsnummer, besteht aus Session-ID  + 5 Ziffen Timestamp.
+  Hiermit sind mehrere Bestellungen in der gleichen Session unterscheidbar. 
+
+05.11.2007
+- Fehler behoben in neuer Option für Static Builder "Ersetze Links zur Startseite durch Links auf Domain".
+  Wenn mehrere Links in einer Zeile ausgegeben werden, wurden sie durch den SB nicht korrekt ersetzt.
+  
+06.11.2007
+- Easykonto: Neue Einstellung "url".
+- Korrigiert: Standardhändler konnte nicht mehr geändert werden
+
+=============================================================================================
+Freigegeben als 2.80.04a / 6.11.2007
+=============================================================================================
+
+13.11.2007
+- Export von XML-Dateien: 2 Ziffern (Sekunden) an Sessionid anhängen.
+  Dadurch werden mehrere Aufträge / Datenänderungen pro Minute und Sessionid korrekt verarbeitet.
+  
+15.11.2007
+- Die Scrollbars des HTML-Editors bleiben auch benutzbar wenn der Editor nicht zum Bearbeiten benutzt wird.
+
+16.11.2007
+- Benutzerdef. Feld werden mit ad->GetValueDB in die DB geschrieben. So werden auch Integer (DATE) korrekt geschrieben.
+- ShopNeu "Wizzard" um Funktionen erweitert:
+	1) Wählt man ein Frameloses Design kann ein Grunddesaign des Shops ausgewählt werden.
+	2) Man muss nun im Wizzard die Daten für den ersten StandardHändler angeben, dieser wird dannach automatisch angeleget
+	3) Alle Einstellungen werden abschließend zusammengafasst angezeigt.
+	4) Eine schon angelegte liveview.mdb wird mitkopiert und der connect-String zu Db wird für den lokalen Betrieb automatisch eingetragen
+
+19.11.2007
+- Benutzerdefinierte Felder vom Typ Datum: 
+    1) Zeitwert wird korrekt als INT / Timespamp in die DB geschrieben
+    2) Masken zum Bearbeiten des Feldes korrigiert
+    
+23.11.2007
+- Fehler behoben: Absturz möglich wenn ein Formular im Visual-Forms-View gelöscht wurde.
+- CDel*Obj mit übergebenen Parametern vom Typ String werden nur angelegt wenn die Strings nicht leer sind.
+  Andernfalls wurden beispielsweise DelObjs für Seiten mit Seitennummer = '' angelegt.
+- Behoben: Datenbank anlegen -> Fertig (ohne DB wirklich anzulegen) -> veröffentlichen: 
+  Alle Daten werden neu geschrieben...
+  Jetzt werden die Daten nur geschrieben wenn die DB auch wirklich neu angelegt wurde.
+- udc_recommend: Mail an Händler nun möglich
+
+03.12.2007
+- Fehler beim Verarbeiten der Parameter bei einer solchen Kommandozeile behoben: 
+    spilot.exe /AutoImportProfile profil.iprof shop.ist
+  Die Profildatei wurde hierbei als Projektdatei verwendet.
+  
+03.12.2007
+Bug beim Import von Varianten im Mode "Abgleich".
+Verpointerung in InitDataLink wurde nicht korrekt gesetzt.
+Führte zum Fehler beim Speichern des Projekts.
+
+11.01.2007
+- Fehler behoben:
+    Wenn ein UDC-Formular mit Aktionsvorlage ausgeführt wurde, dann konnte das dazu führen, dass der Benutzer auf die Seite 
+    des Zahlungsanbieters (zb Saferpay) weitergeleitet wurde.
+- Eine Artikelverknüpfung kann nur eingefügt werden wenn in der Zielkategorie noch kein Artikel mit derselben Artikelnummer vorhanden ist.
+
+16.01.2007
+- Neue (besser lesbare) Captcha-Bilder
+
+17.01.2008
+- Bei der Registrierung eines neuen Kunden kann nun die Formularvariable "mysubkat" übergeben werden, welche den gewünschten Subkatalog enthält.
+  Der Subkatalog muss dabei für den aktuellen Händler freigeschaltet sein.
+ 
+21.01.2008
+- Neue SSP Funktionen
+ssp::qform() Quotet einen vom Benutzer erhaltenen Parameter so, dass er bei einer Ausgabe
+im HTML kein XSS mehr erlaubt. Dies sit z.B. Notwendig, wenn Sie Den Inhalt von übergebenen Formular-
+variablen an einer anderen Stelle wieder ausgeben.
+ssp::qdb() Quotet einen vom Benutzer erhaltenen Parameter so, dass er bei Verwendung in einer Datenbank-
+abfrage kein SQL Injektion erlaubt. Dies ist z.B. notwendig, wenn Sie mit einem vom Benutzer erhaltenen 
+Parameter eine Datenbankabfrage durchführen.
+# URL ader aktuellen Seite
+# $without_sessionid =  1 entfernt die Session
+ssp::pageurl($without_sessionid)
+Gibt eine gegen XSS gequotete URL der aktuellen Seite als String zurück. Es besteht die
+Möglichkeit den String mit oder ohne SessionID zu erhalten.
+- $ssp::pgid ist nun in jedem Fall eine Ganzzahl (und auch bei einer Suche kein Text)
+- getCurrentPageInfo: schreibenden Zugriff auf $ssp::pgid unterbunden und noetige Anpassungen wegen int($ssp::pgid) eingebaut.
+- neue Funktion ssp::getChildCategoriesRecursive($catid, $pHashOut) zum Auslesen aller Unterkategorien zur angegebenen Kategorie
+   - Parameter $catid: Seitennr der Seite, deren Unterkategorien ausgelesen werden sollen
+   - Parameter $pHashOut: Referenz auf Hash, das die ausgelesenen Seiten sowie $catid enthält. Aufbau $pHashOut->{<seitennr>} = <seitennr>;
+- Folgende SSP-Scripte müssen aufgrund der oben aufgeführten Änderungen aktualisiert werden, sofern im Shop verwendet:
+   - scripts/details.ipl ("Vor und zurück auf Detailseite"; zu finden in allen Demoshops)
+   - scripts/location.ipl ("Ausgabe des Kategoriepfades"; zu finden in allen Demoshops)
+   - scripts/stylemanager/style_manager.ipl ("Stylemanager"; zu finden im Demoshop Styleshop)
+   - scripts/vari.ipl ("Hilfsfunktion zur Ausgabe von Varianten"; zu finden im Demoshop Carshop)
+   
+23.01.2008
+Korrigiert: Beim Drag&Drop von Artikeln mit Varianten wurden die beim Artikel eingetragenen Varianten verdoppelt.
+
+28.01.2008
+Für MD darf keine feste URL in jsfunct.js stehen, die URL wird jetzt als Variable in der HTML
+Seite definiert.
+
+=============================================================================================
+Freigegeben als 2.80.05 / 28.1.2008
+=============================================================================================
+31.01.2008
+Neue Option (spilot.ini / project.ini): sslproxyoption
+Damit kann im Shop die sichere Verbindung aktiviert werden wenn ein SSL-Proxy nicht den Header "HTTPS" 
+sondern den Header "HTTP_X_FORWARDED_SERVER" setzt.
+
+06.02.2008
+- Bei der Suche wird der Preisbereich jetzt auch für die Varianten überprüft.
+- Falls DB==MySQL werden die Preisangaben nun korrekt in Dezimalzahlen umgewandelt 
+  => Suche mit Preisbereich liefert nun genaue Ergebnisse.
+- ASN-Links beinhalten jetzt auch den Preisbereich für die Suche
+
+07.02.2008
+- Dritte Seitenvorlage kann im Subkatalog überschrieben werden (zur Zeit nur die Vorlage für ASN-Suchergebnisse)
+
+08.02.2008
+- Eigenschaftendialoge für Subkatalogseiten mit 2 Vorlagen: Beschriftungen an die Beschriftungen der Hauptkatalog-Dialog angepasst
+- Ausgabe von Performanceinfos beim FTP-Transfer von Dateien in der pilotlog.txt
+- Neue Option für die FTP-Übertragung: Keine exakte Prüfung auf Dateiänderungen.
+  Bei Verwendung der Option wird beim Veröffentlichen lediglich das Änderungsdatum der Dateien überprüft und nicht mehr die MD5-Hash-Summe.
+  Der Vorgang des Veröffentlichens kann somit je nach Einzelfall erheblich beschleunigt werden.
+  
+21.02.2008
+- Korrigiert: Der Weitereseiten-Link beinhaltete immer iboshop.cgi (auch wenn Shop mit Endung .pl erzeugt wurde).
+
+10.03.2008
+- Mail Senden Methode "webmail" hinzugefügt. Die Mail wird hierbei durch Aufruf einer URL mit
+entsprechenden GET-Parametern ausgelöst. Der Inhalt wird als Datei hinterlegt.
+In der Project.ini ist dann der Eintrag für "sendmail" entsprechend anzupassen.
+sendmail=webmail|http://192.168.47.122/cgi-bin/mail/mail.php
+Dem Kennzeichen webmail folgt mit  einem | abgetrennt die Angabe der URL. 
+
+10.3.2008
+- Begrenzung Anzahl Händler in IsNewMerchAvailable für OL2 aufgehoben.  
+- Fehler in ssp::pageurl behoben (Fragezeichen nach iboshop.cgi hat gefehlt)
+
+12.03.2008
+- Fehler in Bildbearbeitung behoben:
+  Wenn ein Artikel als Verknüpfung kopiert wurde und dann der Shop veröffentlich wurde, 
+  kam es zum Programmabsturz durch den Zugriff auf nicht vorhandene Objekte.
+
+12.03.2008
+- Beim Import gibt es jetzt dei Option im Modus aktualisieren, dass neue Artikel an die Position einsortiert werden,
+wo Sie auch bei den Importdaten stehen.
+
+18.03.2008
+- Neuer Identifier __PayPalInfos__ zur Ausgabe aller von PayPal übergebenen Parameter.
+- pilotlog.txt wird nicht mehr pro Logeintrag extra geöffnet sondern einmal beim Öffnen des Shopprojektes.
+
+19.03.2008
+- Tolerante Suche hinzugefügt. Neue Property-Page fürch Suchen Dialog. 
+- Synonymsuche hinzugefügt. Neue Dialoge. 1. Anzeigen der Synonymliste 2. Hinzufügen von Synonymen.
+- Neuer View in der Statistik. Alle Suchworte mit 0 Ergebnissen -> Ermöglicht einfacheres hinzufügen von Synonymen.
+- Neues Identifier für die Suche __suchvorschlag__ 
+- Sprachdateien erweitert (Text für Suchvorschlag)
+- Änderungen an Shopscripten für neue Suchfunktionen befinden sich in ibodata.pm (searchdb())
+- Erstellungszeitpunkt (xcreated) und Änderungszeitpunkt (xmodified) von Artikeln und Varianten per get_var_article und get_var_varticle auslesbar.
+
+20.03.2008
+- Problem behoben: Beim Ändern der Zahlungsarten eines Händlers per Import wurden entfernte Zahlungsarten beim Replizieren nicht korrekt aus der Datenbank gelöscht.
+- Problem behoben: Beim Import von Händlern mit Option "löschen und neu anlegen" wurden die beim Händler eingetragenen Zahlungsarten nicht korrekt aus der Datenbank gelöscht.
+- Anzahl der pro Seite auszugebenden Artikel im Shop durch den Benutzer einstellbar (Beschreibung und Beispielimplementierung siehe SSP-Handbuch Kapitel: Anwendungsbeispiele > Anzahl der auszugebenden Artikeln pro Seite)
+
+27.03.2008
+- Ausgabe der stafp-Identifier werden bei Staffelrabatten in % nicht mehr als Währung formtiert sondern als Prozentzahl.
+
+31.3.20008
+Neuer Mailversandart:
+sendmail=webmail|<url>
+Beispiel: sendmail=webmail|http://195.138.47.122/cgi-bin/mail/mail.php
+An das Script werden folgende Parameter übergeben:
+?to=$to&from=$reply&subject=$subj&file=$mymail&rpath=$rpath
+
+31.3.20008
+Berücksichtigung von Rabatten bei der Versandkostengrenze für "Versand frei".
+[shipping]
+discount_calc=0   1=Rabatte verminden nicht den Preis für "Versandkosten frei"
+                  0=Warenwert mit abegz. Rabatten zählt (Standard)
+                  
+1.4.2008
+In der project.ini kann man einstellenl, ob statt der standardmässig
+verwendeten Session in der URL die Session in einem Session-Cookie
+gespeichert werden soll. 
+
+[cgi]
+cookie_based_session=0    1 = Vorrang für Session in Cookie
+						  0 = Vorrang für Session in URL
+ 
+
+9.4.2008
+In DatenbankErstellen1.cpp für alle CREATE-Statements Abfrage eingebaut. Wenn m_db_vend == MySQL, 
+dann als default-charset für Tabelle "latin1" festlegen.
+
+10.4.2008
+Unter MS SQLSRV wurden diverse Tabellen nicht angelegt. Unter anderem Page und List. 
+Lag an Fehler in Bedingung. Wurden immer im Acess97 Format angelegt. Datentyp Longtext war unbekannt.
+
+11.04.2008
+- Bildverarbeitung für Varianten. Benutzerdef. Bild-Felder, die auch für Varianten angelegt sind, 
+  werden von der Bildverarbeitung jetzt auch berücksichtigt.
+
+22.04.2008
+- Drag & Drop und Copy & Paste von Artikeln mit Varianten: Varianten wurden nicht korrekt in
+  die Datenbank geschrieben solange die Datenbank nicht neu angelegt wurde.
+  
+25.04.2008
+- Suchen und ersetzen in Artikeln kann nun auch Varianten verarbeiten
+- Auf Produktseiten können jetzt auch neue Unterseiten eingetragen werden.
+  Hierbei wird aus der Produktseite eine Verzeichnisseite und optional wird dabei
+  die Standardvorlage für Verzeichnisseiten eingetragen.
+  
+06.05.2008 hop
+Es gibt jetzt ein Icon "Händler" um die anagelegten Händler in der Mitte anzuzeigen.
+Das Icon "Bestellung/Händler" heißt jetzt nur noch "Bestellung".
+
+22.05.2008 hop
+Zwei Fehler in den Scripten bei Detailseite mit Varianten und Nutzung eines show als
+embedded Macro. 
+1. die Varaible y_sql in ibodata wurde nicht initialisiert.
+2. das Array idescription wurde gelöscht, wenn es für den Subcat eine benutzedef.
+Feld idescription (Mehrsprachigkiet gibt (korrektur in ibossp).  
+
+23.5.2008 hop
+Es wurde festgestellt, dass die Generierung einer neuen SessionID auf der Plattform
+Windows manchmal alles andere als zufällig ist.
+Jetzt wird überprüft, ob es schon einen WK mit der erzeugten SessionID gibt, wenn ja
+wird es mit einer neuen SessionID erneut versucht.
+
+23.5.2008 hop
+NEU: Alternativer Bestellablauf
+Der normale Bestellablauf sieht so aus:
+1. Waren in den WK
+2. Liefzone und Zahlungart wählen --> Endsumme wird angezeigt
+3. Bestellformular aufrufen / ausfüllen und absenden.
+4. Danke Seite.
+
+Der alternative Bestellablauf:
+1. Waren in den WK
+2. Auswahl der Bestellart (Gast, anmelden, neu registrieren) 
+3. Bestellformular, bei neu registrieren muss auch Passwort angegebn werden.
+Hier auch auswahl der Lieferzone (über Landeskennzeichen) 
+4. Auswahl der Zahlart und Eingabe der Zahlungsdaten
+(Die möglichen Zahlartne sind abhägug von der Lieferzone)
+5. Anzeige der Zusammenfassung
+6. Danke Seite.
+
+26.05.2008 hop
+Der SB kann jetzt auch alte Dateien löschen.
+Das Alter ist im SB Dialog einstellbar.
+
+27.5.2008 hop
+Manchmal wurden Delete Statements auf Formulare ausgeführt.
+Ursache: Beim öffnen eines wieteren Projekts, wurden die 
+Delete Statements nicht glöscht.
+
+29.05.2008 ahe
+- MD-Version: Wenn bei mehreren Händlern die gleiche XDOMAIN eingetragen ist, 
+  wird erstmaligen Besuchern des Shops der Standardhändler zugeordnet und 
+  nur falls bei diese nicht die passende XDOMAIN eingetragen ist, wird der erste
+  Händler mit passender XDOMAIN zugeordnet.
+
+30.05.2008 cru
+-Bei Alternativen BEstellvorgang wurden Pfade zu Templates nicht richtig gebildet, 
+was zu einem Fehler beim Dateitzugriff führte.
+
+06.06.2008 cru
+- StaticBuilder Dialog um Option erweitert. Linkliste in mehrere Linklisten teilbar. 
+Einstellen der Links pro Linkliste.
+In Ibosb.pm Funktionalität zum splitten der linkliste eingebaut.
+- Ibosb.pm: Die Dateinamen der Seiten werden auf Basis der festgelegten Länge gebildet, 
+wobei das nächste bzw. das vorhergehende Leerzeichen gesucht wird, um zu garantieren das keine 
+abgeschnittenen Worte verwendet werden. 
+Es wird immer zu der Seite hin abgeschnitten, wo der Abstand zum Leerzeichen am kleinsten ist.
+
+
+10.06.2008 ahe
+- Beim Einloggen per Cookie wird nun der beim Kunden eingetragene Händler verwendet
+- $secure-Flag wird nun korrekt gesetzt (alternativer Bestellablauf)
+- __zahlart__ und __zahlartradio__ per https falls $secure-Flag gesetzt
+
+11.06.2008 hop
+Die Variable "suchort" kann jetzt auch invers benutzt werden. Also alle Artikel
+ausschließen, die in der Seite und Unterseiten liegen. Dazu gibt man die Seitennummer
+als negativen Wert an. 
+
+13.06.2008 ahe
+- Neues Oberflächendesign (Icons überarbeitet und Unterstützung Windows Themes realisiert)
+
+16.06.2008 hop
+- SSP-Identifier mit Parameter möglich
+Syntax: __modul::funktion(parameter)__ 
+		__article::showstock(32)__
+Im Paramterstring sind zulässig Zahlen und Buchstaben.
+Der Parameter wird der aufgerufenen Funktion als erster
+Parameter übergeben, d.h. die Standardparameter für
+SSP-Fuktionen verschieben sich um eine Position nach hinten. 
+
+17.06.2008
+Änderung der Subkatalog ID jetzt möglich, DB muss neu 
+angelegt werden.
+
+18.06.2008
+Änderung der Seitennummer für Formulare und Infoseiten 
+jetzt möglich. DB muss neu angelegt werden.
+
+18.06.2008 ahe
+DB-Passwörter aus den folgenden Dialogen entfernt:
+- Datei > Eigenschaften
+- Datenbank > DB anlegen
+
+18.06.2008 cru
+-$items_per_page wird nicht mehr am Anfang von read_templ_work auf 0 gesetzt 
+sondern erst wenn Zeile mit loopitem gefunden wird.
+Ansonsten konnte Fehler auftreten, wenn ein include nach einem loopitem erfolgte, 
+da $items_per_page auf 0 gesetzt wurde und dadurch weitereseiten nicht mehr funktionierte.
+
+19.06.2008 ahe
+- Nach dem Veröffentlichen des Shops werden alle nicht gefundenen Dateien in einem eigenen Dialog 
+  inklusive Objektinformationen der Objekte aufgelistet, welche die Dateien verwenden.
+- Neue Tastenkombinationen:
+    F7              Onlinedaten einlesen
+    F8              Website für Internet erstellen / LiveView
+    F9              Externen Browser starten
+    F10             Schnellansicht
+    F11             Datenbank anlegen
+    Strg+F1         Import > Katalog
+    Strg+F2         Import > Kunden
+    Strg+F3         Import > Auftrag
+    Strg+F4         Import > Händler
+    Strg+F5         Import > akt. Subkat
+    Strg+F6         Import > alle Subkats
+    Shift+F1        Onlinedaten > Export > Auftrag
+    Shift+F2        Onlinedaten > Export > Statistik
+    Shift+F3        Onlinedaten > Export > Suchdaten
+    Strg+Shift+F1   Onlinedaten > Löschen > Statistik
+    Strg+Shift+F2   Onlinedaten > Löschen > Auftrag
+    Strg+Shift+F3   Onlinedaten > Löschen > Alte Aufträge löschen...
+    Strg+Shift+F4   Onlinedaten > Löschen > Suchdaten
+    
+20.06.2008 ahe
+- __suchort:SEITENNUMMER__ wird korrekt durch SEITENNUMMER ersetzt und vorbelegt
+- Neues Callback: Callback::modify_search_templates zum Setzen der Suchseitentemplates.
+_ Neues Icon für log-Dateien und project.ini
+
+20.06.2008 hop
+-Identifier __user__ und __pass__ können jetzt in Bestelldatenvorlage und allen Mails
+verwendet werden.
+
+24.06.2008 cru
+- Wenn google keinen Vorschlag bei der fehlertoleranten Suche zurückgegeben,
+  wurde eine neue Suche mit "" als Suchwort gestartet. Führte zu Fehler bei Suche mit
+  Suchort. 
+- shop.cpp: Variablen für tolerante Suche und Synonymsuche waren nicht initialisiert.
+
+25.06.2008 ahe
+- Korrigiert: ASN-Suche mit Parameter suchort gab keine Ergebnisse aus.
+- Variantenbeschreibungen in Subkatalogen überschreibbar, zb für Mehrsprachigkeit.
+- Beschreibungen für Subkatalogvarianten können über das Feld 'idescription' importiert werden
+
+
+26.06.2008 hop
+Die Reihenfolge der Aufträge war in seltenen Fällen vertauscht, weil der Timestamp nicht stimmte.
+Jetzt wird der Timestamp eingetragen, wenn die Logdatei gelockt ist.
+
+03.07.2008 ahe
+- Kommentare entfernt
+- Synonym-Suche: Suchwort wird in einem <span> ausgegeben (wie auch bei der fehlertoleranten Suche)
+- Synomyn-Suche + Fehlertolerante Suche: Umlaute in den Wortvorschlägen werden korrekt verarbeitet
+
+07.07.2008 ahe
+- Geänderte Händlereigenschaften der 1. Seite bleiben bei Wechsel auf eine andere Seite erhalten und werden nicht wie bisher wieder zurückgesetzt.
+
+07.07.08 hop
+- Bei abgeschalteter Datenreplikation für Kunden oder Aufräge (Datenbank | Optionen),
+werden auch die enstprechenden DELETE-Satement nicht mehr ausgeführ,
+wenn im WC eines dieser Objekt gelöscht wird.
+
+11.07.2008 ahe
+- Deaktivierung von Kundenaccounts per benutzerdef. Feld XINACTIVE möglich
+
+14.07.2008 ahe
+- Neu angelegte Artikel (per Copy&Paste): XCREATED wird NICHT übernommen, sondern neu gesetzt.
+
+15.07.2008 ahe
+- Bei Suche nach Dateien werden jetzt auch die benutzerdef. Felder der Varianten berücksichtigt.
+
+15.07.2008 hop
+- Automatisches Anlegen der Seite 0 kann beim Import als Option eingestellt werden. 
+
+16.07.2008 ahe
+Behoben: Im alternativen Bestellprozess wurde nicht die Login-Error-Seite angezeigt, wenn das Einloggen fehl schlug.
+
+16.07.2008 cru
+Suche --> nicht gefunden. Suchworte die in die Synonymliste eingetragen wurden werden nicht mehr angeziegt.
+Außerdem können Suchworte ausgeblendet werden und die vollständige Liste kann wiederhersgestellt werden.
+
+17.07.2008 ahe
+- Möglichkeit zum (Ent)Sperren des dynamischen und statischen Shops 
+  Auch per Kommandozeilenaufruf möglich: 
+    /AutoLock <SHOP>
+    /AutoUnlock <SHOP>
+  Wobei <SHOP> angibt, welcher Shop ent-/gesperrt werden soll.
+  Möglich sind: dynamic, static oder both
+- Fehler beim FTP-Zugriff per WinInet werden nun in lesbare Meldungen umgewandelt und ausgegeben.
+
+21.07.2008 ahe
+- Default Charset für Tabellen kann über spilot.ini / project.ini gesteuert werden. Default: "DEFAULT CHARSET=latin1"
+
+22.07.2008 cru
+- Doppelklick in der Statistik auf "nicht gefunden" hat den View auf ShowStat gewechselt und alle Logeinträge angezeigt.
+
+25.07.2008 ahe
+- Schnittstelle zu SQLite-DBs. (Alpha ;))
+- Speichern der Statistikdaten in einer SQLite DB.
+  Aktuell nur CStatItems. Alte Datenstrukturen bleiben erhalten.
+
+04.08.2008 ahe
+- Der Static Builder ruft Seiten im Fehlerfall nun weitere 2x auf, bevor er mit Fehlermeldung abbricht.
+  So sollten temporäre Server-Problem besser behandelt werden.
+- Korrigiert: Die Domain für den MD Static Builder wurde nicht immer korrekt gesetzt
+
+05.08.2008 ahe
+- Berichte beinhalten 2 Übersichtsgraphiken (Umsatz, Besucher)
+- Neu eingelesene Onlinedaten werden in die SQLite-DB geschrieben
+- Begrenzung des Zeitraumes für die Berichtserstellung auf den Zeitraum, für den auch Statistikdaten gespeichert sind
+
+08.08.2008 hop
+- Der benutzerdef. Identifier XMODIFYTAX für Händler erlaubt es die gloablen Steuersätze für einen Händler zu überschreiben.
+  Dazu gibt man die Steuersätze als kommagetrennet Liste an. Beispiel XMODIFYTAX 21.5,13.0,7
+
+15.08.2008 hop
+- Neuer Switch für den SB. Bislang wurde für jede Detailseite vom SB eine statische Seite erzeugt, auch wenn
+es sich um den gleichen Artikel handelte (Verknüpfung). Jetzt ist auch möglich eine einzige die Detailseite
+zu erzeugen, die von allen relevanten Stellen verlinkt wird.
+
+25.08.2008 hop
+DB für Tabelle ORDERS wird jetzt inklusive Felder für die Standard-Kundendaten angelegt und enthält jetzt
+auch den Warenkorb zum Bestellzeitpunkt. Beim Auslösen einer Bestellung werden die Adressdaten, die im Bestellformular
+angegeben wurden und der komplette WK gespeichert. Zusätliche Felder können geseichert werden, wenn sie entweder
+beim Kunden oder in der Bestellung als benutzerdefinierte Felder aneglegt werden.
+
+25.8.2008 hop
+Neue Option für SB. Es können jetzt auch statische Links für Seiten die als Crossartikel auf 
+Detailseiten angelegt werden. Es wird hierzu dei schon vorhandene Variable MAXDETAILLEVEL benutzt,
+die für diese Option den Wert 2 erhält.
+
+27.08.2008 ahe
+- Korrigiert: Benutzerdef. Händlerfelder vom Typ LONGTEXT wurden nicht immer korrekt eingelesen
+- Beim Aufruf des Dialoges zum Anlegen/Bearbeiten/Löschen der benutzerdef. Händlerfelder wird 
+  der Händlerbearbeitungsdialog zunächt deaktiviert. Andernfalls konnten teilweise Daten durcheinander kommen.
+- Beim Löschen eines benutzerdef. Artikelfeldes wurden die alten Feldwerte nicht korrekt aus den Artikeln entfernt
+
+28.08.2008 ahe
+- Dialog zum Umwandeln alter Statistik-Daten wird nur noch geöffnet wenn die DB nicht vorhanden ist, oder mindestens eine Tabelle noch nicht angelegt wurde.
+- Umwandeln der Daten ist nun schneller
+- Beim Erzeugen der Graphen für die Reports wird das "reports"-Verzeichnis angelegt, sofern es noch nicht angelegt wurde
+- Beim Einlesen der Online-Daten werden die neuen Statistikdaten für die Suche nun auch in die SQLite DB geschrieben
+- Beim Speichern des Projektes werden maximal 100000 bzw. "Maximalanzahl Datensätze im Direktzugriff" Datensätze in den Projektdateien gesichert.
+  Der Vollständige Datenbestand zur Erzeugung von Berichten ist in der SQLite-DB hinterlegt.
+
+03.09.2008 ahe
+- Im Dateiexplorer werden beim Klick auf eine Datei nur noch folgende Dateitypen im HTMLView angezeigt:
+  html, htm, txt, ipl, jpg, jpeg, gif, css, ini, cgi, xml, png
+- Dateiexplorer: Daten können per (+) zu zusätzlichen Dateien hinzugefügt werden und per (-) entfernt 
+  
+05.09.2008 ahe
+- Berichtserzeugung: Bestimmung des verfügbaren Zeitraums erfolgt in eigenem Dialog, sodass dem Nutzer etwas angezeigt wird, wenn die Operation länger dauert.
+- Berichte können per Rechtsklick erzeugt werden.
+- Berichtserstellung: Die auswählbaren Tage werden nun fett dargestellt. Die beiden Datumsfelder werden korrekt miteinander abgeglichen, ausserdem werden die Ober- und Untergrenzen nun korrekt berücksichtigt.
+
+=============================================================================================
+Freigegeben als 3.00.00
+=============================================================================================
+
+09.09.2008 ahe
+- Static-Builder MD geht jetzt auch bei asym. Verzeichnisstruktur.
+  Normaler Static-Builder verhält sich wie bisher auch.
+  
+12.09.2008 hop
+- WritePageEx doppeltes Quoten korrigiert
+
+22.09.2008 ahe
+- Langzeitstatistik: Performance erheblich optimiert
+- Langzeitstatistik: Datensätze können begrenzt werden
+
+25.09.2008 ahe
+- Fehler im SB behoben. Alle per __weitereseiten__ erzeugten Links verlinkten 
+  auf die erste Produktseite wenn die SB-Option "Nur eine einzige Detailseite erzeugen" NICHT aktiviert war.
+  
+29.09.2008 ahe
+- Max 100 nicht gefunde Dateien werden ausgegeben
+
+30.09.2008 ahe
+- Die Sprachdateien der Benutzer müssen nun im Projektverzeichnis abgelegt werden.
+  Falls im Projektverzeichnis beim Öffnen keine Sprachdatei liegt, wird einmalig die Sprachdatei aus dem Programmverzeichnis kopiert.
+  Zukünftige Änderungen an den Sprachdateien im Programmverzeichnis werden einzeln in die Sprachdateien im Projekt nachgezogen und der Benutzer wird darauf hingewiesen.
+  
+08.10.2008 ahe
+- Eigene Behandlung von Script-Fehlern, die bisher nur im error.log des Servers einsehbar waren.
+  Der letzte solche Fehler wird inklusive weiterer Zusatzinformationen in der neuen Log-Datei "shoperror.txt" im cgi-Verzeichnis gespeichert.
+
+08.10.2008 hop
+Filterung von host und browser wird jetzt vor der Seitendarstellung gemacht.
+Dabei wird die Session auf 0 gesetzt.  
+
+10.10.2008 hop
+CIstoolDoc::OnDateiSubkatAllImport
+Initialisierung von m_izu fehlte, dadurch konnte ein ungewollte
+Konvertierung passieren. 
+
+16.10.2008 ahe
+- Fehler behoben, der bei Verwendung der fehlertoleranten Suche zu einem Script-Fehler führen konnte.
+
+17.10.2008 ahe
+- Im Dateiexplorer werden Mailvorlagen und Aktionsvorlagen jetzt einem Seitenobjekt zugeordnet, sodass angezeigt wird, wo die jeweilige Datei verwendet wird.
+
+22.10.2008 hop
+Neue SSP Callback-Funktion Callback::invoice_control
+Mit dieser Funktion können Bereiche der Rechnungserstellung modifiziert werden.
+Der erste Parameter des Aufrufwerts gibt an, um welchen Bereich es geht.
+1 Rabattberechnug (allgemeiner Rabatt) überspringen
+2 Kundenspezifischer Rabatt überspringen
+
+Ist die Rückgabe > 0 wird die Funktion ausgeführt. 
+ 
+sub invoice_control {
+	my $mode = $_[0];
+	if ($mode == 2) return 1; # Kundenrabatt überspringen
+	return 0;
+}
+
+22.10.2008 hop
+Neue SSP Funktionen
+ssp::get_cart_rabatt_satz() gibt den normalen Summenrabattsatz zurück   
+ssp::get_cart_myrabatt_satz() gibt den individuellen Kundenrabattsatz zurück
+Callback::exclude_zahlart 
+
+
+10.11.2008 hop
+Versandkostenfrei für bestimmte Artikel und Zonen
+Bei XSHIPPING  wird Versandkostenfreiheit mit "F"
+gekennzeichnet z.B. 0F oder 100F (eine Zahl vor dem F
+ist notwendig)
+Zusätzlich muss die Zone gekennzeichnet sein, dies
+geschieht durch Eingabe von 4711 als Zahlungskosten.
+TODO CLieferzonen erweitern
+
+11.11.2008 hop
+Saferpay Einstellungen können jetzt auch über benutzerdefinierte
+Varaiablen des Händlers erfolgen. Hierdurch kann man 
+mehrere Accounts verwalten (Wunsch bom/onlineshop-ag.ch)
+
+12.11.2008 cru
+MAx_ATTRIB wird nun beim Speichern und Laden von Importprofilen NICHT mehr beachtet.
+Es wurden bisher nur max. 25 Felder beachtet.
+
+
+12.11.2008 hop
+Bei Variantenlist (__listvar__) und bei __xformcart__ und pagetype(2)
+konnten Artikel nur mit der Anzahl 0 in den WK gelegt werden.
+
+18.11.2008 ahe
+- Korrigiert: Zeitbereich für Gutscheine wurde ignoriert
+
+26.11.2008 ahe
+- Verknüpfungen werden nicht mehr eingefügt, wenn im Shop kein Originalartikel mit gleicher Artikelnummer gefunden wird.
+  Diese Fall konnte auftreten, wenn der Originalartikel nach dem Kopieren gelöscht wurde, oder wenn mit zwei geöffneten Projekten gearbeitet wird.
+
+28.11.2008 hop
+Alternativer Bestellabauf überarbeitet 
+Eine Beispielimplemtierung ist jetzt im Styleshop
+TODO: Dateien für Bestelldatenvorlage und Mail als CFileObj speichern. 
+
+2.12.2008 hop
+Bei LBSAUTO <=0 konnten Artikel mit der Anzahl 0 in den WK gelegt werden. 
+
+8.12.2008 hop
+Neue Tabelle GLOBALS. Hier werden in Zukunft alle globalen und
+nicht veränderlichen Werte abgespeichert. 
+
+10.12.2008 hop
+Benutzerdefiniertet Felder ESDFILE1 bis ESDFILE9 definiert, um mehrere Downloads
+für einen Arikel zu ermöglichen
+
+10.12.2008 ahe
+Erfolgsmeldung wenn Bild VOM SERVER geladen wurde: Nur loggen, aber keine MsgBox anzeigen.
+
+11.12.2008 hop
+Benutzdef. Felder im Eigenschaftsdialog (rechts): Neuer Inhalt ging beim Umschalten der Tabs
+verloren. Korrigiert für Artikel, Gutscheine und Kunden.
+
+12.12.2008 hop
+Das Feld SESSIONID  wurde nicht repliziert, was zu doppelten Einträgen in der ORDERS Tabelle führen konnte.
+Ausserdem wurde SAVECART beim Replizieren gelöscht.
+
+
+=============================================================================================
+Freigegeben als 3.00.02
+=============================================================================================
+22.12.2008 hop
+Exakte Suche jetzt möglich unter Bearbeiten | Suchen im WC . Hier wird genaue Übereinstimmung verlangt,
+so dass man nach "0" Suchen und nicht auch "100" findet. Die Suche bezieht sich i.d.R. auf ein
+einziges Feld. Man kann auch nach leeren Feldern suchen.
+
+22.12.2008 hop
+Tabelle Globals erweitert. Es gibt jetzt einen TEXTVAL und einen INTVAL pro Zeile.
+Alle Bereiche mit benutzdef. Feldern aufgenommen. verfügbare Subkatalog aufgenommen.
+
+23.12.2008 ahe
+- Die Konstanten VERSION und V_DATUM werden jetzt global in der stdafx.h deklariert und über die Resource "VS_VERSION_INFO" gesetzt.
+- Ausgebene Fehlermeldungen bei der Bildverarbeitung auf 100 Meldungen begrenzt.
+
+29.12.2008 hop
+Leichen löschen in CHaendlerAufschlag, die zu keiner Zahlart mehr gehören.
+Wie die rein kommen ist bisher noch nicht geklärt, möglicherweise ist es auch ein mittlerweile korrigierte Fehler 
+
+29.12.2008 hop
+Die Listbox von __zahlart__ wird nicht mehr angezeigt, wenn es nur eine einzige Zahlart gibt. 
+
+30.12.2008 hop
+Zusätzliche benutzerdef. Felder zum Abspeichern von Rechnungdaten.
+in der Tabelle ORDERS
+XTOTALSUM - Endbetrag
+XTOTSUMNET - Endbetrag Netto
+XMYRABATT - Kundenspezifischer Rabatt
+XRABATT - allgemeiner Rabattt
+XMINDERMENGE - Mindermenge
+XVERSAND - Versandkosten
+XZAHLUNG - Zahlungskosten
+XEXTRAPOS - Reserve
+XTAX0 - Betrag Steuersatz1 (Hauptsteuersatz)
+XTAX1 - Betrag Steuersatz2
+XTAXP0 - Prozentwert Steuersatz1 (Hauptsteuersatz)
+XTAXP1 - Prozentwert Steuersatz2
+
+Für die Tabelle OLIST das Feld XTAXITEM.
+XTAXITEM enthält den Steuersatz in Prozent. 
+
+8.1.2009 hop
+Ibodata.pm: Der initiale Status für eine neu eingegangene Bestellung ist jetzt 0 (vorher 1)
+
+8.1.2009 hop
+Ibocart.pm: Fehlervariable __errorLBSAUTO__ bei Änderung im WK bei nicht 
+ausreichendem Lagerbestand.
+
+12.1.2009 hop
+Ibodata.pm: Neue Callbackfunktion AddSQLCondition.
+Die Rückgabe von Callback::AddSQLCondition wird
+an die SQL Statements angehängt, die Artikel einlesen.
+Hiermit können die Verfügbaren Artikel im Shop eingeschränkt
+werden. Zu beachten ist, dass die Namen der Spalten qualifiziert 
+sein müssen d.h. aus TABELLE.SPALTE bestehen sollen.
+
+Beispiel in stdall.ipl:
+
+<!--spmacro:module(Callback)
+sub AddSQLCondition {
+	return " AND (ITEM.HERSTELLER = 'Bosch')"
+}
+-->
+
+ 
+13.1.2009 ahe
+- __zahlartradio__ funktioniert jetzt im alternativen Bestellvorgang
+
+26.01.2009 ahe
+- Benutzerdef. Felder für Kunden: Vorlagenverzeichnis gesetzt, sodass Bildpfade relativ gespeichert werden.
+- Importzuordnungen von ben.def. Feldern für Subkatalogartikeln werden nun korrekt verwaltet und gespeichert.
+
+27.01.2009 hop
+AddSQLCondition kann jetzt auch zum Sortieren bei Artikelabfrage für Produktseiten (4) genutzt werden.
+AddSQLCondition wird mit einem Parameter aufgerufen
+
+1 =  Artikel suchen
+2 =  Varianten suchen 
+3 =  Detailseite und Warenkorb
+4 =  Artikel eine Seite einlesen 
+
+<!--spmacro:module(Callback)
+sub AddSQLCondition {
+    my $nr = $_[0];
+    if ($nr == 4) {
+		return " ORDER BY ITEM.ITEMID ASC ":
+	}
+}
+-->
+
+28.01.2009 ahe
+- is_ssl prüft jetzt auch auf $ENV{'SERVER_PORT'} eq '443'
+
+30.1.2009 hop
+Die Möglichkeit Lieferzonen versandkostenfrei für bestimmte Artikel
+zu schalten ist jetzt fest eingebaut.
+
+2.2.2009 hop
+Die Vorlagen für den Alternativen Bestellablauf werden jetzt
+beim Aufrufen des Dialogs für den Alternativen Bestellablauf
+als Externe Dateien gespeichert. 
+
+2.2.2009 ahe
+- Suchmaschinenoptimierte Links per Mod-Rewrite: Serialisierung der nötigen Einstellungen aktiviert
+=============================================================================================
+Freigegeben als 3.01.00
+=============================================================================================
+
+06.02.2009 ahe
+- Static Builder per ModRewrite per Developer-Dlg verfügbar.
+- SQLite-DB wird jetzt ebenfalls kopiert bei "Speichern unter..."
+
+10.02.2009 hop
+Anzahl lizensierter Artikel wird angezeigt (Datei | Eigenschaften)
+Tatsächliche Anzahl wird jetzt überprüft und führt bei Überschreitung zu Fehler LE2002
+
+11.02.2009 cru
+Datenbank_Config_dlg.cpp
+Nur ODBC Treiber 3.51 funktioniert. Vorraussichtlich wird es mit 5.1.6 wieder funktionieren. 
+Da im normalen Connect-String keine Version ausgelesen werden kann, nur einen Hinweis ausgeben, dass 
+Treiberversion 3.51 verwendet werden sollte.
+Relasedatum steht noch nicht fest.
+
+12.02.2009 ahe
+- Ausführung von ShopPilot auch ohne installiertes DhtmlEdit-Control möglich.
+ 
+13.02.2009 ahe
+- Prüfung auf myodbc-Version vom 11.2. korrigiert.
+
+16.02.2009 ahe
+- Suche mit Sortierung nach Preis: "PRICE + 0.0" nur für MySQL-DB. 
+  Andernfalls würden keine Suchergebnisse ausgegeben, da ein SQL-Fehler generiert würde.
+- MyODBC5-Datenquellen können jetzt verwendet werden. Die nötigen Parameter, 
+  die ab Version 5 nicht mehr zurückgegeben werden, werden jetzt aus der Registry gelesen.
+  
+19.02.2009 hop
+In Ibouser.pm konnte in udc_chguserdata ein leeres Passwort gesetzt werden.
+
+25.02.2009 ahe
+- Backups beim Speichern werden in eigene Dateien (Endung .current) gespeichert. 
+  Damit sollte es nicht mehr passieren, dass bei mehrmaligem Speichern alle Backups korrupt 
+  überschrieben werden, weil SP zwar korrupte Dateien speichert, dabei aber nicht abstürzt.
+- Korrektur beim Einsortieren von importierten Artikeln mit LOESCHKZ.
+
+26.02.2009  hop
+DEFAULT CHARSET --> DEFAULT CHARACTER SET (pilotini.cpp)
+
+5.3.2009 hop
+Es kann jetzt gewählt werden, ob der von iboshop.cgi ausgegebene HTML-Code
+HTML4 oder XHTML1 sein soll. Die Funktion ist derzeit noch unvollständig.
+
+10.3.2009 hop
+Bei der Funktion Mail-Senden für Kunden aus dem WC:
+Jetzt können mehrere Vorlagen/Subjects und Absender hinterlegt werden.
+
+10.3.2009 hop
+Warnhinweis beim Import von Kunden wenn der Loginname bereits von
+einem (schon vorhandenen) Kunden benutzt wird. Die Warnung wird auch
+in Pilotlog.txt ausgegeben.
+
+16.03.2009 ahe
+- Umlaute im Dateinamen der SQLite Datei werden nun korrekt behandelt.
+
+17.03.2009 ahe
+- Fehler behoben, der auftreten konnte wenn man einen direkt zuvor eingefügten Artikel wieder löscht.
+
+26.03.2009 hop
+neue ssp-Funktion get_var_list(<name>). Liest den Text einer Liste aus.
+
+=============================================================================================
+Freigegeben als 3.01.01
+=============================================================================================
+
+14.4.2008 hop
+Import von Subkatalogen: (Neue) Benutzerdef Felder wurden nicht importiert. 
+ 
+21.04.2009 ahe
+- Identifier für "Artikel pro Seite": __itemsperpage(select|links)__
+  Per select wird eine Auswahlbox ausgegeben, per links werden einfache Textlinks ausgegeben.
+  
+22.04.2009 ahe  
+- Änderungen an Listen werden nun einzeln per Update durchgeführt
+- Gelöschte Listen werden jetzt auch in der Datenbank gelöscht
+
+27.04.2009 ahe
+- Artikel suchen: Suche nach Listennamen möglich
+- Listen löschen: Hierbei wird zunächst geprüft, ob die Liste noch in Verwendung ist.
+  Das Löschen ist in diesem Fall nicht möglich.
+  
+04.05.2009 ahe
+- Pflichtfeldprüfung per _required auch für multipart-Formulare integriert
+
+09.05.2009 hop
+Zusammmenführung von OL2 und Standardversion auf eine indentische Codebasis
+- gleiches Format der ist-Dateien
+- Unterscheidung nur durch Lizenzschlüssel
+- Ibodata wird über Platzhalter bei OL2 verändert, so dass die zusätzlichen OL Tabellen
+  berücksichtigt werden.
+- Die OL legt die OLTabellen an, wenn Sie nicht vorhanden sind.
+
+09.05.2009 hop
+Mit einem Dialog unter Projekt Benuterdef. Datenfelder wird
+für die OL2 das Anlegen der zusätzliche Datenfelder automatisiert.
+
+11.05.2009 hop
+Icon der Seite 0 wurde bei Subkatalog nicht eingelesen
+
+15.05.2009 ahe
+- neues Callback: check_order($form_template, $do_order_silent, $atype, $actiontemplate, $no_mails)  
+
+18.05.2009 ahe
+- Captcha für Forms aktivieren über Modul-Installation / SQLtoDataObj
+- Korrigiert: Subkatalog für User setzen über Modul-Installation / SQLtoDataObj
+  
+26.05.2009 ahe
+- CD-Enabler: Öffnen der DB muss mit Parameter ReadOnly=1 erfolgen.
+  Andernfalls gibt es einen Fehler beim Zurgiff auf eine schreibgeschützte UND gleichzeitig passwortgeschützte Datei.
+  Heisst: der Shop ist von CD nicht lauffähig.
+
+02.06.2009 ahe
+- PayPal: Mail an Händler, wenn bei PayPal bezahlter Preis != dem zu zahlenden Preis ist.
+- CDEnabler: Bei Logoff die einzige verwendete Cart-Datei wirklich löschen, damit Händler und Subkat korrekt zurückgesetzt werden
+
+05.06.2009 ahe
+- __itemsperpage()__ um optionalen Parameter (rows oder items) erweitert.
+  Dadurch kann gesteuert werden, ob die Anzahl der Artikel pro Seite oder die Anzahl der Zeilen pro Seite definiert werden.
+  
+08.06.2009 ahe
+- Statistiken zu den abgeschickten Formulare werden in den Berichten aufgeführt 
+
+08.06.2009 hop
+- Umsatzsteuereinstellung jetzt auch für Gutscheine möglich
+
+10.06.2009
+- Link auf die Detailseite aus dem WK jetzt korrekt.
+Die Seitennummer der Detailseite kann jetzt mit get_var_cart('pgid',<index>) ausgelesen werden.
+
+=============================================================================================
+Freigegeben als 3.02.00
+=============================================================================================
+
+17.06.2009 ahe
+- Problem behoben, bei dem die Variantenanzeige durcheinanderkommen konnte, wenn neben den normalen Artikeln auch noch Artikel per ssp::embedded ausgegeben werden.
+
+18.06.2009 hop
+Kundenkonto Styleshop, hier wurde immer eine Bestellung angezeigt, auch wenn es keine gab.
+Ursache: $g_itemsperpage_default wurde benutzt auch wenn $count aus begin_read_template 0 war.
+
+26.06.2009 hop
+Im Dialog "Datenbank anlegen" kann man jetzt zusätzlich eine SQL Datei angeben, die nach dem 
+Anlegen der Standard-Tabellen ausgeführt wird. Ein SQL Befehl kann sich über mehere Zeilen erstrecken, am Ende
+muss er mit einem Semikolon abgeschlossen sein. Hinter dem Semikolon dürfen keine weiteren Zeichen
+in der Zeile folgen. Leerzeilen sind erlaubt. Zeilen die mit # beginnen werden als Kommentar
+gewertet.
+
+29.06.2009 ahe
+- In ssp::set_key wird nun neben main::key auch ssp::xxsession gesetzt.
+  Vorher war diese Variable beim Mailversand (IBONews) falsch gesetzt, da noch der alte Wert enthalten war.
+  
+29.06.2009 hop
+Ibopay: Statt ssp::cart_read/write_var cart_read/write_var benutzen. Das Modul ssp ist evtl. nicht geladen.
+PayPalTransactionStatus wird abgefragt, um doppelte Bestellung bei doppelter Rückmeldung durch PayPal 
+zu verhindern. 
+
+02.07.2009 ahe
+- Ausgabe der erweiterten Fehlermeldung (sofern verfügbar) bei Übertragungsfehler während des Veröffentlichens.
+
+03.07.2009 ahe
+- Beim Veröffentlichen wird nach 200 Sek. die FTP-Verbindung neu aufgebaut um evtl. Timeouts bei sehr grossen Shops zu verhinden.
+
+06.07.2009 hop
+Benutzerimport jetzt auch mit vollständigem Abgleich
+
+20.07.2009 hop
+Basiclizenz: wie BC1000 aber keine Subkataloge kein Import
+
+21.07.2009 ahe
+- Erweiterte Fehlermeldung wenn Fehler beim Speichern auftreten
+- Verwaltung beliebig vieler Sprachdateien
+
+29.07.2009 ahe
+- Anlegen der Shop-Backups erfolgt nur bei manuellem Öffnen des Projektes in einem eigenen Thread.
+  Bei Programmaufruf mit Automatisierung werden die Backups im normalen Programmablauf erzeugt.
+  Grund: Es kann u.U. vorkommen, dass eine grosse Projektdatei noch per CopyFile kopiert wird, während das Projekt schon gespeichert und geschlossen wird. 
+  Dabei würde dann eine Zugriffsverletzung auftreten, da CopyFile die Datei exklusiv öffnet.
+  Fehler beim Anlegen der Backups werden jetzt in der pilotlog.txt protokolliert.
+- Neue Hilfsfunktionen in CUtil: 
+    StartProgramAndGetSTDOUT: Externes Programm aufrufen und dessen STDOUT-Ausgaben als String zurückgeben
+    GetLastError_AsString: Auslesen der Fehler-Texte und -Codes bei Fehlern, die per GetLastError() behandelt werden müssen (zb CopyFile()).
+    
+30.07.2009 ahe
+- Korrektur: Bei Copy & Paste von Artikeln mit Varianten werden die neuen Varianten jetzt auch in den Subkatalogen angelegt. Vorher musste dazu die DB neu aufgebaut werden.
+
+31.07.2009 ahe
+- Wenn Option "keine Bilder übertragen" aktiviert ist, wird nun auch kein MD5-Hash der Bilder geprüft.
+- Behoben: Verbindungsproblem beim Ent-/Sperren des Shops falls FTP-Server mit führendem ftp:// angegeben ist.
+- Die Seitenbeschreibung kann nun auch für Formulare unabhängig vom Seitentitel angegeben werden.
+
+04.08.2009 ahe
+- Bei der Auswahl von Start- und Endzeit für die Berichtserzeugung wird per default die Startzeit eine Woche vor dem aktuellen Datum gesetzt.
+
+10.8.2009 hop
+- Das Setzen von Vorlagen für Sunbkataloge ist jetzt
+  auch für die Vorlage der Detailseite (in xdtemplate) möglich.
+- Fenstergrösse des Bestellpopups hat keine Bedeutung, wenn kein Popup aktiviert ist. Wegen Fehlermeldung. 
+
+13.08.2009 ahe
+- Bildverarbeitung für externe (projekt-fremde) Bilder
+
+17.08.2009 ahe
+- Absturz behoben:
+    1. Projekt öffnen
+    2. LiveView starten
+    3. bei einem beliebigen Artikel den Inhalt eines BEN.DEF.Feldes ändern
+    4. irgendeinen anderen Artikel löschen
+    5. LiveView starten -> Absturz
+- Neu (Multidomain-Version) - Anlegen von Berichten für:
+    - alle Händler zusammen (so wie bisher)
+    - jeden Händler einzeln (im Stapel)
+    - einen einzelnen Händler
+    
+24.08.2009 hop
+IS_ITEM_VALID Code für OL Version eingefügt
+Fehler bei Neuanlage von Subcatalogen beseitigt.
+(Die Benutzerdef. Felder wurden beim Import nicht angezeigt)
+
+31.08.2009 ahe
+- Meldung zur "erweiterten Fehlermeldung" bei FTP-Transfer wird nicht mehr ausgegeben, sondern nur noch geloggt.
+- Bildverarbeitung:  
+    - Default Ausgabeverzeichnis ist jetzt leer
+    - Zielverzeichnis kann jetzt korrekt gesetzt werden
+- Problem behoben beim Drag & Drop von Variantenhauptartikeln.
+  Die Varianten des verschobenen Artikels wurden zwar gelöscht, aber nicht wieder eingefügt.
+  
+02.09.2009 ahe
+- Die Favoriten werden nun generell nicht mehr gelöscht beim Anlegen der Datenbank.
+- Es werden beim Veröffentlichen nur noch maximal 20 fehlende Dateien angezeigt. 
+  Eine vollständige Liste wird in die Log-Datei geschrieben.
+  
+08.09.2009 ahe
+- Sortierung von Listen (Kunden, Aufträge, Statistiken) wird beim Wechseln der Ansicht beibehalten
+- Fehler korrigiert: Beim ändern der Subktalag-ID konnte es unter Umständen passieren, dass der geänderte Subkatalog mehrmals eingefügt wurde.
+
+09.09.2009 ahe
+Fehler in Callback::modify_search_templates behoben (die Vorlagen wurden nicht korrekt gespeichert).
+
+11.909.2009 hop
+__xtab_count__ Identifier für xtab. Wird durch die Nummer des Tabs ersetzt von 0 .. n.
+
+14.09.2009 hop
+Es konnte vorkommen, dass ssp::xxsession und main::key unterschiedlich waren,
+wenn ein Key - weil schon existent - verworfen wurde.
+
+14.09.2009 hop
+Die Menüpunkte die mit dem Catalogidentifier ausgegebene werden erhalten jetzt eine 
+individuelle ID. Und zwar id="pgnsel<Seitennummer>" für den nicht selektierten Zustand.
+und  id="pgesel<Seitennummer>" für den slektierten Zustand.
+Damit ist jetzt möglich jeden Eintrag anders aussehen zu lassen z.B. eine andere 
+Hintergrundfarbe erhält man so:  #pgnsel440 {background:#3399FF;} 
+
+16.09.2009 ahe
+- $ssp::xxsession beim Logoff im Shop auf die neue Sessionid setzen, falls Ibossp schon geladen wurde.
+
+18.09.2009 hop
+Zahlungsmodul für Sofortüberweisung eingebaut
+
+21.09.2009 ahe
+- Option zur Ersetzung von HTML Entities durch Latin1 Zeichen beim Import von Artikeln
+- Option (disable_order_verification / project.ini) 
+  Steuert, ob beim Einlesen die Zeitpunkte der Aufträge berücksichtigt werden sollen.
+  Im Normalfall werden nur neue Aufträge eingelesen.
+  Falls dieses Flag gesetzt wird, werden alle Aufträge eingelesen und gespeichert.
+  Auch, wenn 2 Aufträge "verkehrt herum" reinkommen (kann bei Abfragen eines externen Dienstes auftreten).
+- In den Automatisierungsoptionen kann nun eine 1 bei "Ab Anzahl Zeilen Umspeichern" eingetragen werden.
+  Dadurch wird dann bei jedem Einlesevorgang eine neue shoplog.txt angelegt.
+
+01.10.09 hop
+Beim Import eines neuen Kunden wurde fehlerhaft die Meldung ausgegegeben, dass der Loginname schon existiert.
+
+05.10.09 fle
+Fehlertolerante Suche hat nicht funktioniert, da Google das Format geändert hat. ISL-Dateien entsprechend
+angepasst.
+
+05.10.09 hop
+Anzeige wkpordsum auf Bestellhistorie funktionierte nicht. @$ph_price war durch Zugriff bei Ausgabe der Bestellung 
+schon gefüllt.
+
+
+05.10.09 hop
+Sofortüberweisung: Bei Hashverfahren Auswahl sha1 oder md5 möglich.
+
+=============================================================================================
+Freigegeben als 3.02.01
+=============================================================================================
+
+14.10.09 hop
+itid (Artikelnummer) als zusätzlicher Parameter (letztzer) für modify_price_quantity_scale
+
+27.10.2009 ahe
+Import von Artikeln auf Infoseiten:
+- Flag bei den Seiten kann jetzt auch wieder rausgenommen werden.
+- Flag wird auch bei Importoption 3 (aktualisieren, hinzufügen löschen) berücksichtigt.
+
+6.11.2009 hop
+Alternativer Bestellvorgang. Bei Registrierung war Kunden- und Bestellmail vertauscht.
+
+18.11.2009 ahe
+- Callback searchdb_modify_sql_items zur Änderung der SQL-Stmts bei der Suche nach Artikeln in searchdb.
+
+24.11.2009 hop
+Au dem Dateiexplorer kann man jetzt direkt eine Datei per FTP auf den Server übertragen
+ 
+25.11.2009 hop
+- ssp::get_all_zones() gibt eine Array mit den Zonenbezeichnungen für alle Länder zurück.
+Die Namen der Lieferzonen sollten als value im select für das Land in den Adressdaten
+benutzt werden. Nur dann kann die Lieferzone automatisch eingestellt werden (alternativer 
+Bestellvorgang)
+
+26.11.2009 hop
+Parameter für SSP Identifier kann jetzt auch , und - enthalten.
+
+27.11.2009 hop
+Entchlüsselung abgesichert. Zeichen kann nur noch 1 Byte sein.
+
+01.12.2009 ahe
+GetNewKey() setzt ssp::xxsession nur neu, wenn das Modul schon geladen wurde. Falls nicht wird das beim nächsten Einbinden sowieso schon korrekt gesetzt.
+
+21.12.2009 ahe
+- Die Bildverarbeitung kann Bilder jetzt auch auf fixe Ausgabe-Dimensionen skalieren. 
+  Hierbei werden die Bilder zunächst in das Zielrechteck eingepasst, 
+  dabei entstehende Ränder aber dann mit einer frei definierbaren Hintergrundfarbe aufgefüllt.
+!!!! ACHTUNG: Damit die entsprechenden Einstellungen gespeichert werden können 
+!!!! muss auf das neue SCHEMA 169 gewechselt werden!
+
+21.12.2009 hop
+Zahlungssystem Paymorrow integriert.
+
+22.12.2009 hop
+Ausgabe der Bestellung im rechten Fenster: Freie Formularfelder sind jetzt sortiert 
+
+04.01.2010 ahe
+- Optionaler Parameter $silentcommerce in ibocart::mychgcart.
+  Falls 1 wird am Ende der Funktion nicht der WK ausgegeben.
+  Damit lässt sich dann zb mychgcart in Ajax per Direktaufruf durchführen.
+
+06.01.2010 fle
+Importfunktion für Synonyme aus zweispaltiger CSV-Datei.
+
+13.01.2010 hop
+Statistik Report: Anzahl Suchvorgänge wird zusätzlich ausgegeben. Die relativen Werte 
+beziehen sich jetzt auf 1000 Besucher/Seitenaufrufe. 
+
+14.01.2010 hop
+Sofortüberweisung kann jetzt mehrere Accounts haben (Multiaccount). Dies unterstützt Händler
+mit jeweils eigenem Bankkonto. Die Einstellungen erfolgen im Dialog Zahlungsarten.
+Falls Werte in der project.ini definiert sind, werden diese übernommen.
+Änderungen in der ini-Datei haben dann anschließend keine Auswirkungen mehr. 
+
+18.01.2010 ahe
+Behoben:
+Bei der Suche nach Variantenartikelnummern in mehrsprachigen Shops 
+wurde bei den Hauptartikeln der Suchergebnisse nicht nach SCID gefiltert.
+Somit tauchten dort die Hauptartikel in allen Sprachen auf.
+Es war also Zufall, in welcher Sprache der Artikel dann angezeigt wurde.
+
+19.01.2010 hop
+Paymorrow: Es wird jetzt angezeigt, ob Werte´(Adresse etc.) im Iframe durch
+den Kunden verändert wurden. Die veränderten Werte stehen als Variablen zur Verfügung.
+
+2.2.2010 hop
+Fuzzy Suche ersetzt die bisgerige Fehlertoleante Suche. Die Fuzzy Suche ermöglicht
+es sogar mehrere Alternativvorschläge für das Suchwort zu erhalten.
+Per SSP Kann man das ARRAY @ssp::FUZZYSEARCH benutzen. Jedes Element enthält ein
+alternatives Suchwort. 
+
+=============================================================================================
+Freigegeben als 3.02.02
+=============================================================================================
+
+9.2.2010 hop
+Synonyme auch in Grossschreibung erlauben
+
+22.2.2010 hop
+Die Händlervariable Impressum kann jetzt Zeichen bis 4096 Zeichen 
+enthalten.
+
+26.2.2010 hop
+Ein nicht angemeldeter Benutzer erhält, wenn es nur eine Lieferzone gibt,
+diese Lieferzone automatisch zugeteilt (in den WK eingetragen).
+
+26.02.2010 ahe
+- Bildverarbeitung - Option "autom. bei Veröffentlichung durchführen":
+  Bildverarbeitung wird jetzt auch durchgeführt, wenn die Option 
+  "manuell eingetragene Bilder überschreiben" aktiviert ist, 
+  aber zuvor kein gültiges Bild eingetragen wurde.
+  
+01.03.2010 ahe
+- Bildverarbeitung: Geschwindigkeitsoptimierung.
+  MD5s zum Dateivergleich werden nicht mehr benutzt.
+  Jetzt wird nur das Änderungsdatum verglichen.
+- Neue Hilfsfunktion: CUtil::IsNewerFile(CString filenameToTest, CString filenameCompareWith)
+
+05.03.2010 hop
+Bei Auto-Optionen wird jetzt immer in den Online Zustand geschaltet. Beim Speichern
+der Projekts wird wieder der ursprüngliche Zustand hergestellt.
+
+05.03.2010 ahe
+- Neue SSP-Funktion get_suchkategorie.
+  Erzeugt aus einer Liste von Feldnamen die Suchkategorie für die Suche.
+  Bsp: my $str = ssp::get_suchkategorie(qw/ITEMID DESCR ERG1 ZTEXT DETAIL ERG4 VTITEL UESSEITE FILME SUCHEN FREMDART EAN/);
+  
+08.03.2010 ahe
+- Auftragsimport: Nur übergebene Felder werden überschrieben
+
+11.03.2010 ahe
+- ssp::get_suchkategorie: Verhalten bei Variantensuche korrigiert
+
+12.03.2010 ahe
+- Dateiexplorer: Bei Bildern die bei Kunden eingetragen sind, 
+  werden beim anklicken jetzt die passenden Kunden angezeigt.
+
+22.03.2010 hop
+Die Sprachdateien enthalten in TEXT000 ein Kennzeichen, welche Sprache enthalten ist.
+Dieses Kennzeichen entpricht dem 2-Zeichen ISO Code.
+de = deutsch
+en = englisch
+fr = französich
+usw.
+Dies wir in language.ipl genutzt, um die aktuelle Sprache zu bestimmen.
+
+24.03.2010  hop
+Das Feld CTYPE (Benutzertyp) bei den Kundendaten kann jetzt auch importiert werden.
+Folgende Werte sind möglich (0 Stammkunde 1 Onlinekunde 2 Administrator 3 Vertreter)
+Dazu gibt es ein neues Schema 170. Und bei den Importprofilen 160.
+
+25.03.2010 hop
+Tabelle LISTOL bekommt kombinierten Primärschlüssel aus LISTID und MERCHID 
+
+26.3.2010 hop
+Versandkostenentfall beim Händler kann jetzt bei den Einstellungen
+für die Lieferzone dekativiert werden. Dies ist z.B. nützlich,
+wenn man Versandkostenfreiheit nur für Deutschland anbieten möchte.
+
+06.04.2020 hop
+Das Array für zusätzliche Zahlungsparameter wird jetzt bei Einrichtung
+der Zahlungsart angelegt, betrifft PayPal Multiaccount
+und Sofortüberweisung.
+
+=============================================================================================
+Freigegeben als 3.02.03
+=============================================================================================
+
+13.04.2010 hop
+ Alternativer Bestellablauf:  CheckZahlungsdaten wude mehrfach aufgerufen.
+ Dadurch doppelte Ausgabe der Zahlungsart bei Identifier __zahlungsdaten__
+ 
+16.04.2010 hop
+Zwei Neue Konvertierungen für den Import können gewählt werden:
+1. UTF8 -> Ansi
+2. "NULL" -> nach Leerstring
+
+21.04.2010 hop
+Beim Import von Varianten mit Preis in Subktalogen, wird der Hauptartikel im Subkatalog
+auf modified gesetzet. Ebenso wird bekommt der Hauptartikel im Shbkatalog den Preis "0"
+damit der Preisstring nicht leer ist und eine Bestellung möglich bleibt. 
+
+27.04.2010 hop
+Werden Sumas ausgeschlossen, so werden jetzt hierür auch kein Warenkörbe mehr angelegt.
+Die SessionID ist immer Null.
+
+28.04.2010 ahe
+Anzahl der maximal auszugebenden Suchergebnisse auf 500 per default beschränken.
+Verhindert u.U. extrem lange DB-Abfragen wenn zb nach "5 mm" gesucht wird.
+Kann mit der neuen Funktion Callback::searchdb_limit_results angepasst werden falls nötig.
+    <int>maxresults Callback::searchdb_limit_results(<int>maxresultsDefault, <arrayref>searchterms)
+    
+3.05.2010 hop
+Die Zahlungsparameter wurden nicht richtig initialisiert.
+Dadurch Fehler bei Neuanlage einer Zahlungsart.
+
+=============================================================================================
+Freigegeben als 3.02.03a
+=============================================================================================
+
+4.5.2010
+Externe Dateien können jetzt auch Rekursiv hinzugefügt oder entfernt werden.
+Die Funktion hierzu kann im Kontextmenü für einen Ordner ausgeführt werden.
+
+14.05.2010 ahe
+- __zahlartradio__ verhält sich von der Logik her jetzt wie __zahlart__,
+  D.h. es stehen dieselben Zahlarten je nach Lieferzone zur Verfügung.
+- Die Warenkorbvariable zahl wird bei Wechsel der Zone auf 999999 (ungültig).
+  Andernfalls wird zwar die Combo resettet, aber der Wert im WK bleibt erhalten, 
+  weshalb dann die Bestellung trotzdem durchgeführt werden kann.  
+
+18.05.2010 ahe
+Bei logdown angelegte Sicherungskopien der shoplog.txt werden jetzt im Format 
+shoplog_%04d-%02d-%02d-%02d-%02d-%02d.txt
+angelegt, damit diese besser sortiert werden können
+
+21.05.2010 ahe
+Neues Callback: check_udc_action um eigene Fehlerprüfungen beim Abschicken vom Formularen durchführen zu können.
+
+26.05.2010 hop
+Schnittstelle Sofortüberweisung berücksichtigt jetzt das Benachrichtigungspasswort, als 2. Passwort.
+
+26.05.2010 hop
+Schnittstelle Paymorrow fehlertolerante gemacht (fehlende Felder führen nicht mehr zum Scriptabbruch)
+
+=============================================================================================
+Freigegeben als 3.02.03b
+=============================================================================================
+04.06.2010 ahe
+Problem behoben: Nach Hinzufügen einer zus. Datei mittels Dialog wurde die komplette 
+Bildverarbeitung erneut durchgeführt, obwohl alle Dateien unverändert waren.
+
+08.06.2010 ahe
+Im Entwicklerdialog kann die Dateigrösse für schnelle Dateiprüfung nun manuell festgelegt werden.
+
+08.06.2010 hop
+Zwei neue Callbackfunktionen (Wunsch Koops).
+modify_mailtext: Diese Funktion wird bei jedem Senden einer Email aufgerufen. Es wird neben dem Empfänger und dem Betreff
+zusätzlich der Text der Mail als Referenz übergeben. Der Text kann also verändert werden. Dies ist z.B. dann
+sinnvoll, wenn man einen Anhang anfügen möchte.
+change_mydelwk: Beim Löschen des Warenkorbes werden alle Zeilen entfernt, die Produkte enthalten. Man kann diese Operation
+jetzt abändern. Indem man einen 1 zurück gibt, wird die betreffend Zeile nicht gelöscht. Diese Funktion wird
+aufgerufen, wenn der Befehl "delwk" ausgeführt wird. Sie wird für jede Zeile des Warekorbs aufgerufen. Anhand
+des Arrayelements kann man den Typ der Zeile erkennen. "ord0" ist z.B. ein Artikel im Warenkorb.
+Das erste Element ist der Typ, das zweite die Artikelnummer (bei "ord0") das 3. die Anzahl (bei "ord0").
+
+11.06.2010 hop
+der StaticBuilder löscht keine Dateien die das Wort "google" enthalten,
+dies ist eine Kennzeichnung für die Goggle Webmastertools.
+
+17.06.2010 hop
+Umlautsuche am Wortanfang funktioniert jetzt auch bei falscher Klein/Grossschreibung
+
+17.06.2010 hop
+Export Suchdaten jetzt auch bei leerer Statistik möglich
+
+24.06.2010 hop
+XCBUDGET aktuell aus der Datenbank lesen und nicht aus der Session, weil sonst nur die letzte Bestellung berücksichtigt wird.
+
+25.06.2010 hop
+Beim alternativen Bestellvorgang entfällt das "--Bitte Auswählen--" bei der Auswahl der Zahlungsarten __zahlart__
+
+29.06.2010 hop
+Die Prüfung, ob XSHIPPING vohrhanden ist, erfolgt jetzt beim letzten Artikel des Warenkorbes.
+Erster Artikel könnte ungültiger Gutschein aus B2C Shop sein. 
+
+07.07.2010
+Fehler bei der Berechnung der MWst bei prozentualem Gutschien korrigiert.
+
+09.07.2010
+Unterscheidung zw. cgi-bin Dateien und Katalogdateien bei manuellem FTP.
+
+12.07.2010
+Tabelle MERCH: IMPRESSUM als LONGTEXT weil VARCHAR älterem MYSQL nicht unterstützt wird.
+
+13.07.2010 ahe
+*INTERN* 
+DevTools: Möglichkeit die Flags zu resetten, die beim Anlegen von benutzerdef. Feldern zur DB-Neuanlage zwingen.
+Wenn zb Felder für Kunden, Bestellungen o. Bestellposition modifiziert werden und zus. die DB-Replizierung dafür abgeschaltet wurde, müssen die Änderungen sowieso manuell nachgezogen werden.
+Das Anlegen der DB macht dann also gar keinen Sinn.
+
+15.07.2010 ahe
+*INTERN* 
+Falls Bildübertragung deaktiviert ist, schon ganz am Anfang der Übertragungsroutine weiterspringen und 
+nicht erst nachdem unten CFileStatus::GetStatus() aufgerufen wird. 
+Hintergrund:
+    Bei jedem Zugriff auf die Datei muss das Betriebssystem diese scheinbar erst mal suchen.
+    Ausser diese Datei wurde vor kurzem schonmal gesucht, dann wird die "Position" scheinbar gecached.
+    Der erste (nicht-gecachte) Zugriff dauert allerdings wesentlich länger.
+    Was dann letztlich bei grossen Projekten (mehrere 10k Bilder) zu Wartezeiten 
+    im Bereich von mehreren Minuten führen kann (esska); selbst hier im LAN!
+    Ausserdem ist nicht klar, wie lange die Cache-Info im Speicher gehalten wird.
+    Bei grossen Projekten scheint das zeitlich tw nur eine Stunde zu sein,
+    wenn überhaupt (abhängig vom RAM???).
+    
+20.07.2010 hop
+Alternativer Bestellvorgang: In Step 3 wurden die Zahlungskosten nicht angezeigt, weil der zu undef gesetzt wurde.   
+
+21.07.2010 hop
+Login um Zielseite erweitert. Man kann jetzt hinter dem login Kommando eine Zielseite angeben. Z.B. login500 würde nach erfolgreichem
+login auf die Seite 500 führen. Wird nichts angegeben ist das Verhalten unverändert.
+
+31.07.2010 hop
+Die benutzdef. Felder für Fremdsprache im Subkatalog können jetzt über ein heruntergeladnes SQL Statement verändert werden. 
+
+9.8.2010 hop
+Anpassungen für Online Editor in Ibossp.pm . Bei Insert alle Spaten mit Leerstring füllen.
+
+
+9.8.2010 hop
+Anpassungen für Online Editor in Ibossp.pm . Bei Insert alle Spaten mit Leerstring füllen.
+Dies betrifft die ssp-Funktionen db_insert_item.
+Weiterhin berücksichtigen db_insert_item und db_update_item nur noch einen einzigen Subkatalog.
+
+13.8.2010 hop
+Mann kann jetzt nach dem login Kommado eine Zielseite für ein erfolgreiches Login angeben.
+<form method="post" action="http://__xxpath__?login4711,__xxsession__"> springt auf
+die Seite 4711.
+
+13.8.2010 hop
+Eigenes ssp::qform. Dieses sollte innerhalb von Modulen ausschließlich benutzt werden,
+weil ansonsten BBCode nicht richtig funktioniert.
+
+18.8.2010 hop
+Ibouser.pm : Fehlermeldungen aus der Benutzeranmeldung können jetzt auch Inline dargestellt werden.
+Dazu ist ein Identifier der Form __errorTEXTnnn__ in die Vorlage einzutragen. nnn steht für die 
+Fehlernummer z.B. __errorTEXT403__ bedeutet "Passwörter nicht identisch".
+
+23.8.2010 hop
+Unter Datenbank | Optonen | Replizierung kann man jetzt eine Schalter setzen, der dafür
+sorgt, dass die Online-Daten automatisch vor jedem Neuanlegen der Datenbank eingelesen werden.
+
+=============================================================================================
+Freigegeben als 3.02.04
+=============================================================================================
+
+13.9.2010 hop 
+Ist nur eine Zahlart möglich, so diese Vorausgewählt und "--Bitte Wählen ---" entfällt.
+
+13.9.2010 hop 
+Mit EMPTYNOERR ist die Unterdrückung von Fehlermeldungen bei leeren Seiten möglich.
+In der project.ini im Abschnitt cgi mit emptynoerr=1 einschaltbar. 
+
+
+15.09.2010 ahe
+Fehler in Bildverarbeitung korrigiert, der dazu führte, dass die Bildverarbeitung nicht aktiviert wurde wenn ein Quellbild auf ein anderes (altes) Bild geändert wurde.
+(NUR INTERN!)
+// Verglichen werden jetzt immer Dateigrösse und Änderungsdatum der Quelldatei.
+// Statusinformationen werden zunächst in autogenimg_srcmd5 gespeichert!
+// Format: modifytime;filesize (oder leer falls keine gespeicherten Infos vorliegen)
+// Umstellung auf ein "sauberes Format" so leicht auch nicht möglich, da neben CFileObj auch in CCatAttrib die Statusinfos nachgehalten werden müssen.
+// Andernfalls würde die Serialisierung nicht mehr sauber laufen.
+
+23.09.2010 ahe
+- dbs-Dateien werden nicht mehr erzeugt
+- Datenreplizierung kann jetzt auch für Seiten, Listen und Artikel deaktiviert werden. Dazu darf die Lizenz allerdings nicht in der Artikelanzahl begrenzt sein.
+
+7.10.2010 hop
+Bei Sofortüberweisung wird jetzt TEXT000 als Sparchkennzeichen übergeben.
+
+7.10.2010 hop
+Für nicht ausgewählte Zahlart oder Zone(Land) kann jetzt mit __errorTEXT033__
+ein Inline-Fehlermeldung angezeigt werden. Der Text kommt aus der Sprachdatei TEXT033.
+
+29.10.2010 ahe
+- neues Callback: Callback::on_syserr($errmsg);
+  Wird autom. bei einem main::syserr aufgerufen, sofern definiert.
+- Fehler in SQL-Statements werden unter Liveview wieder direkt im Browser angezeigt.
+ 
+04.11.2010 ahe
+- (NUR INTERN?) Cache für ungültige Sessionids. Damit kann IsSessionValid auch zb in stdall benutzt werden, 
+  ohne dass dann alle Prüfungen in der Funktion mehrmals komplett durchlaufen werden.
+- (NUR INTERN) sub IsSessionValid() geändert zu sub IsSessionValid
+
+10.11.2010 hop
+Sofortüberweisung. Man hat jetzt zwei Formatierungen für Verwendungszweck:
+reasontype=0 -> SessionId Timestamp
+reasontype=1 -> Kudennr. Datum
+reasontype wird Project.ini angegegeben.
+
+11.11.2010 ahe
+- CheckEmail: + als gültiges Zeichen im Namensbereich von Emails zugelassen.
+- (INTERN) Ausserdem -.+ im Regex gequoted. Warum lief das vorher überhaupt?
+
+12.10.2010 hop
+Paypal: Lieferadresse wird jetzt mitübergeben, um "Verkäuferschutz" zu erhalten.
+Sofortüberweisung: In der project.ini gibt es jetzt ein Einsetllung reasontype.
+Bei reasontype=1 enhält die erste Zeile des Verwendungszecks Kundennummer und Datum.
+Sonst (defaultwert) SessionId und Datum.  
+
+02.12.2010 ahe
+- (INTERN?) Fehler in standardids korrigiert.
+  Wenn im Bestellformular in einem benutzerdef. Kundenfeld (zb VAT) der Wert "*****" eingegeben wurde, 
+  führte die zu einem Regexfehler, da die Benutzereingabe unquoted in den Regex übernommen wurde
+  
+03.12.2010 hop  
+ssp::getCurrency gibt die Nummer (ID) für die eingestellte Währung zurück.
+
+09.12.2010 hop
+Pro Lieferzone kann man jetzt die Steuereigenschaft festlegen (Inland, steuerfrei, UstID). 
+Zu Finden Dialog Bestellung | Lieferzonen | bearbeiten
+
+09.12.2010 hop
+Die Lieferadresse wird jetzt an PayPal übergeben, um damit Verkäuferschutz zu erreichen.
+
+09.12.2010 hop
+Neue SSP Funktion ssp::js_taxproplist()
+Gibt ein Javascript Hash aus  mit den Steuer-Eeigenschaften der Länder
+ 1=inland  2=steuerfrei 3=ustid benötigt
+
+21.12.2010
+Intern: Einheitlich Funktion CFtpUtils::isCgiTarget prüft ob Datei ins cgi oder in Catalog.
+Neuer Dateityp für CGI *.skey zur Aufnahme von Lizenzschlüsselpaketen für ESD
+
+23.12.2010 ahe
+- (INTERN?) Fehler in standardids korrigiert. (Siehe auch Änderung vom 02.12.)
+  Regex-Quoting vom Backslash, sowie korrekte Klammerung eingebaut.
+- Dateiexplorer: 
+	- Selchange und Click öffnen die Datei jetzt nicht mehr im HTML-View
+	- Dblclick öffnet die Datei im HTML-View und nicht mehr zur Bearbeitung
+	- Bearbeitung ist möglich über Kontextmenü > Bearbeiten
+
+16.01.2011 hop
+Bei dem Befehl "placecart" kann  jetzt durch Mitgabe von Formularvariablen, als
+Ergebnisseite eine andere Seite als der Warenkorb aufgerufen werden.
+Dies ist z.B. dann nützlich, wenn die Gutscheineingabe nicht im Warenkorb,
+sondern in einem späteren Bestellschritt erfolgen soll.
+Die formularvar, sind:
+redirect_arg1 und redirect_arg3
+
+Beispiel1
+Im Standardcheckout mit Bestellhinweisen kann z.B. mit   
+redirect_arg1 = showidfr 
+und. redirect_arg3="weiter"
+nach Eingabe Eines Gutscheins (placecart) wieder das Bestellformular
+angezeigt werden.
+
+<form action="http://__xxpath__?placecart,__xxsession__" method="post">
+  <input name="directItem" value="">
+  <input type="hidden" name="directCount" value="1">
+  <input type="hidden" name="redirect_arg1" value="showidfr">
+  <input type="hidden" name="redirect_arg3" value="weiter">
+</form>
+
+
+Beispiel2
+Im Alternativen Checkout kann mit   
+redirect_arg1 = orderstep4 
+nach Eingabe eines Gutscheins (placecart) wieder die Zusammenfassung
+der Bestellung angezeigt werden.
+
+<form action="http://__xxpath__?placecart,__xxsession__" method="post">
+  <input name="directItem" value="">
+  <input type="hidden" name="directCount" value="1">
+  <input type="hidden" name="redirect_arg1" value="orderstep4">
+</form>
+ 
+19.01.2011 ahe
+- Datumsprüfung für Felder vom Typ Datum beim Veröffentlichen
+- (INTERN) Problem bei erneutem Debuggen in VS 2003 unter Win 7 umgangen.
+  Siehe Source Safe Projekt /enterprise/ep2/freepdb/freepdb.pl
+- (INTERN) Verhindern, dass GetNewKey pro Seitenaufruf mehrmals aufgerufen wird.
+  Kann passieren bei zb ?logoffshow0,ID...,...
+  Dann würden 2 neue Sessionids generiert.
+  Einmal wegen logoff und einmal weil keine numerische Sessionid angegeben wurde.
+  
+20.01.2011 hop
+Ibopay.pm bestätigt einen PayPal POST immer mit einem HTTP-Header. Bislang geschah
+das im Fehlerfall vereinzelt nicht, was dann widerum zu Widerholungen des POSTs
+führte.
+
+21.01.2011 hop
+Bei Zugriff per Gateway können jetzt zusätzliche Parameter im Connectstring
+verwendet werden. Die Paraneter werden bei [Database] external-server angegeben.
+Beispiel 1&1: localhost;mysql_socket=/tmp/mysql5.sock
+
+26.01.2011 hop
+Neue Variable ssp::dbvend zeigt das verwendete Datenbanksystem an.
+Folgende Werte:  ACCESS, MySQL, SQLSRV, ACCE97  
+
+=============================================================================================
+Freigegeben als 3.02.05
+=============================================================================================
+14.02.2011 ahe
+- neues Feature: Kundenpasswörter online verschlüsseln
+
+16.02.2011 ahe
+- MD5-verschlüsselte Kundenpasswörter: 
+  In Shops mit deaktivierter Kundenreplizierung wird die Option ausgeblendet.
+- (INTERN) Im Dev-Dialog kann das durch uns umgeschaltet werden.
+  Dann müssen allerdings auch die Passwörter direkt online verschlüsselt werden!!!
+  Das am besten über ein kleines Perl Script erledigen.
+- Es ist nun möglich die Bildverarbeitung per Knopfdruck für alle Objekte erneut durchführen zu lassen.
+
+17.02.2011 ahe
+- Bildverarbeitung: Problem beim Speichern des Quellbild-Status behoben.
+  Das konnte u.U. dazu führen, dass einzelne Bilder bei jedem Synchronisierungsvorgang 
+  neu erzeugt wurden, obwohl das gar nicht nötig war.
+
+17.02.2011 hop  
+Sortierung von Artikel bei OL nicht Korrekt. SID Bei UNION Berücksichtigt.  
+
+23.02.2011 hop
+Wird in stdcart.ipl die ssp Funktion add_invoice oder invoice_addpos_final genutzt
+um eien Rabatt oder Zuschlag zu erhalten, kann der Wert in der Tabelle ORDERS im
+Feld XEXTRAPOS abgelegt werden und steht dann z.B. für SOAC zur Verfügung. 
+Dazu ist folgende Zeile am Ende der Callbackfunktion einzufügen (wenn $rabatt den
+Wert des Rabatts enthält): $main::FORM{'XEXTRAPOS'} = $rabatt;
+
+08.03.2011 hop
+Benutzerdefiniertes Feld für Bestellpositionen XZAHLARTTEXT. Enthält die 
+ausgewählte Zahlungsart als Text. Dieses Feld sollte bei einer bestehenden
+SOAC Installation über ALTER TABLE angelegt werden. 
+Im WorkCenter ansnschließend das Feld auch anlegen, Replikation für
+Bestellungen muss deaktiviert sein.
+
+21.03.2011 hop
+Bug: Bei Varianten im Subkatalog wurde eine Abweichende Beschreibung der Subkatalog-Varainte
+nicht übernommen. Sattdessen wurde im WK die Beschreibung des Hauptartikel angezeigt.
+Korrektur: $t_sitscat.DESCR in  WK Abfrage hinzugefügt.
+
+29.03.2011 hop
+Neue Tabelle SHOPLOG. In diese Tabelle werden Request und Suchanfragen ählich wie in Shoplog.txt
+geschrieben. Da diese Tabelle aber immer vorhanden ist und Daten enthält, lassen sich besser
+aussagefähige Abfragen bilden. Die Maximalzahl der Einträge ist auf 50.000 begrenzt. 
+
+29.03.2011 hop
+Callback::modify_detail_template(string <template>,string <itemid>, int <subcatalog>)
+ermöglicht das Standardtemplate zu ersetzen (z.B. durch ein Template
+für PDF Ausgabe.
+
+20.04.2011 ahe
+Korrigiert:
+Wenn Browser (bzw Host) ausschliessen zb ein abschliessendes , enthielt, wurden ALLE Besucher als Bot behandelt.
+Dieser Fall wird jetzt abgefangen.
+
+26.04.2011 ahe
+Listen können jetzt per ENTF gelöscht werden
+
+27.04.2011 hop
+Neue Tabelle "SHOPLOG". In dieser Tabelle werden die Shopaufrufe eingetragen. 
+Im Gegensatz zum Logfile bleiben die letzen 50.000 Seitenaufrufe im Shop gespeichert.
+Damit ist es möglich statistische Auswertungen zu machen. Z.B. eine Tag-Cloud  der
+am meisten aufgerufenen Seiten anzuzeigen. Dies hat u.a. Vorteile für die Suma
+Positionierung und bietet ein lebendiges Elment im Shop.
+Die Tabelle wird auch im Live-Betrieb angelegt, alllerdings gibt es einige Einschränkungen,
+was die Qalität der Auswertungen betrifft. 
+
+
+
+=============================================================================================
+Freigegeben als 3.03.01 29.04.11
+=============================================================================================
+
+02.05.2011 ahe
+- Anmeldung über Cookie funktioniert nun auch wenn die Passwortverschlüsselung aktiviert ist.
+
+16.05.2011 hop
+- showd nun auch als für embedded Templates möglich.
+
+16.05.2011 hop
+Dateien für pdf-Erstellung hinzugefügt.
+Diese Dateien werden im bin-Ordner abgelegt und können bei Bedarf
+in das Projektverzeichnis kopiert werden. Wenn Sie als zusätliche
+Dateien ins Projekt aufgenommen sind, werden sie in den cgi-Ordner
+kopiert.
+html2pdf.cgi ruft die Programme ps2html und ps2pdf14 auf um das
+pdf zuerstellen. Das Paket "ps2html" muss also auf dem Server 
+installiert sein.
+html2pdfcfg.ipl enhält die Konfigurationsdaten, die für jedes erzeugte
+pdf gelten.
+Das pdf wird mit dem ShopPilot Kommando "pdf" erzeugt. Derzeit
+ist nur die Detailseite implementiert, man schreibt:
+__xxpath__?pdfshowd,__xxsession__,<artnr>
+
+Es wird angeraten nicht mit dem normalen Template der Detailseite
+zu arbeiten, sondern ein vereinfachtes Template zu benutzen.
+Dieses kann über die Callback Funktion Callback::modify_detail_template
+zu verfügung gestellt werden.   
+
+31.5.2011 hop
+Fehlermeldung als Inlinemeldung möglich
+__errorTEXT035__ Bestellsumme zu gering für Gutschein
+__errorTEXT031__ Kein Artikel im Warenkorb
+
+16.6.2011 hop
+neue SSP Funktion
+set_var_cart(<Name>,<index>,<wert>)
+Schreibt einen Wert in ein benutzdefiniertes Feld einer Bestellposition
+
+07.07.2011 hop
+Kennzeichen Gutschein kann jetzt über Variable $ssp::KZGS abgefragt werden
+
+04.07.2011 ahe
+- Möglichkeit neuer Zahlungssysteme per Perl-Modul
+- neue Zahlungsart CIC
+
+18.7.2011 hop
+Bei HE VPS wird der Zeitstempel für den letzten lesenden Dateizugriff
+nicht gesetzt. Das war die Ursache für mehrfache Starts des SB. Jetzt
+wird die WK Datei über den SB alle paar Sekunden getoucht.
+
+
+22.07.2011 hop
+Falls Ordner den gleichen Namen wie andere Seiten hatten konnten diese
+nicht mehr aufgerufen werden. Namen nur noch bei Seiten kleiner 14000... vergleichen.
+
+26.7.2011 hop
+Ibostatic.pm
+Debugflag default ist 0
+Artikeldetailseite, deckt auch den Fall "show90!" ab
+_get_static_url_for_cmd berücksichtigt jetzt auch Detaillinks von Crossartikel
+
+Die .htaccess muss so aussehen (Beispiel):
+RewriteEngine on
+RewriteCond %{REQUEST_URI} ^/demo-weingenuss
+RewriteRule ^(.*) /cgi-bin/demo_weingenuss/iboshop.cgi?showstatic=$1 [L]
+
+04.08.2011 hop
+Ibodata.pm: Die Existenz von zwei  hashes wurde über defined geprüft, dies führt aber ab perl 5.12
+zu einer Warnung: defined(%hash) is deprecated
+
+08.08.2011 hop
+Dynamisches Umschreiben der URL  mit ModRewrite integriert.
+
+10.08.2011 hop
+Es kann jetzt eine SEO-URL für Artikel und Seiten eingegeben werden. Diese überschreibt
+die automatische generierte URL sowohl bei Anwendung des Static Builders als
+auch bei Nutung von ModRewrite.
+TODO:Seraialisierung
+
+12.08.2011 hop
+Das Eintragen von Vorlagen für Detailseiten im Subkatalog funktioniert jetzt
+direkt nach dem Anlegen von "xdtemplate".
+
+30.08.2011 hop
+Die Suche beherrscht jetzt auch Literale. Diese müssen in Anführungszeichen stehen.
+Z.B.: "Dr. Oetker" Pudding . Die Produktbeschreibung muss dann genau den Text "Dr Oetker"
+enthalten.
+
+01.09.2011 ahe
+ShopPilot MD: pro Händler kann nun optional eine eigene SSL-Domain angegeben werden.
+
+14.09.2011 hop
+Wird das Kommando iboshop.cgi?postorder direkt ausgeführt, wird jetzt ein Code 200 mit einem Status
+und der Sessionid zurückgegeben (vorher kam Code 500 ohne Inhalt).
+
+20.09.2011 hop
+Die Anzahl der Datensätze, die bei einer Suche oder in einer Seite ausgegeben werden können, kann
+jetzt bei MySQL Datenbanken begrenzt werden. Hierzu dienen folgende Variablen in der project.ini:
+max-search-items=2000 ; bei der Suche
+max-page-items=2000   ; Bei einer Artikelseite
+
+20.09.2011 hop
+Wird eine Detailseite mit einer ungültigen Seitennummer hinter "showd" aufgerufen,
+führte dies zu einer Fehlerhafetn Darstellung des "catalog" - Identfiers, welche
+zum Abbruch des StaticBuilders führen konnte. Jetzt wird sattdessen die
+ "catalog" Darstellung der Seite 0 angezeigt. 
+ 
+06.10.2011 ahe
+- Telecash - neue Schnittstelle
+
+
+18.10.2011 ahe
+- Korrigiert: der Gültigkeitszeitraum bei Gutscheinen wurde nicht korrekt übernommen
+- Option autom. in den WK legen: Gültigkeitszeitraum wird nun geprüft
+- Option autom. in den WK legen: Es können nun mehrere GS in den WK gelegt werden.
+
+28.10.2011 ahe
+- Browserkennung für StaticBuilder: 'StaticBuilder/1.0'
+
+06.10.2011 ahe
+- Telecash - Rückmeldung nur über http (weil https nicht funktioniert)
+
+07.11.2011 ahe
+- Neue Zahlungsart Klarna
+
+15.11.2011 hop
+Einige Feedreader (z.B. Google Base) machen einen HEAD-Request der etwas mit code 200 zurückliefern sollte.
+
+15.11.2011 hop
+Anzahl Händler und Anzahl Subkatalog jetzt bis 5000 möglich.
+Dazzu werden die Werte 251 - 253 genutzt.
+251 ->  500
+252 -> 2000
+253 -> 5000
+
+19.12.2011 ahe
+- Datenbanken per ALTER TABLE angleichen
+
+20.12.2011 ahe
+- Neue Abgleichfunktion deaktiviert bei Gateway-Connect
+- GLOBALS wird jetzt bei jedem Veröffentlichen geschrieben
+- Infotext bearbeitet
+
+21.12.2011 ahe
+- Telecash - neue Schnittstelle: Rechnungs- / Lieferdaten an Telecash übergeben
+
+
+
+
+=============================================================================================
+Freigegeben als 3.04.01 29.12.11
+=============================================================================================
+
+16.01.2012 ahe
+- MySQL + LONGTEXT: Keinen Default Wert angeben in der Spaltendefinition.
+  Das führt unter Umständen zu einem Fehler anstatt zu einer Warnung.
+
+19.01.2012 ahe
+- Problem bzgl. Gateway-Connect behoben
+
+20.01.2012 hop
+- USERITEM für KIP  hinzugefügt, um exklusiver Artikel zu ermöglichen
+
+24.01.2012 ahe
+- Fehler behoben:
+  Beim Anlegen eines neuen benutzerdef. Feldes wurde CCatAttribName::colname nicht gesetzt.
+  
+08.02.2012 ahe
+- Tabelle KIP wird jetzt immer angelegt (egal ob ol2 oder nicht) und heisst immer KIP (und nicht KIPOL)
+  Das führt u. U. zu Fehlern beim Veröffentlichen (bei Auftragskopfdaten definitiv).
+  
+09.02.2012 ahe
+- Problem mit Umlauten / Sonderzeichen bei MD5-Verschlüsselung der Passwörter behoben
+
+16.2.2012 hop
+Wird der Text in Callback::modify_mailtetxt() der Text gelöscht (Länge 0) wird keine Mail gesendet.
+
+17.2.2012 hop
+Durch die globale Var. $do_not_print_headers kann die Ausgabe der Headerdaten bei logoff gesteuert werden.
+Wenn $do_not_print_headers != 0 wird keine Element des Headers in iboshop.cgi ausgegegben.
+Sattdessen muss der Header in einem Modul in stdall.ipl ausgegeben werden. Hierdurch hat man z.B.
+die Möglichkeit einen anderen Content-Type als text/html zu nutzen.
+
+17.02.2012 ahe
+- Ibocart.pm wird jetzt zentral in der iboshop.cgi eingebunden
+- alle open(CART, ...) und close(CART) laufen jetzt über die neuen Funktionen Ibocart::openCart und Ibocart::closeCart
+- wenn die shoplog.txt per Option exklusiv geöffnet wird, werden nun auch die Warenkorbdateien so geöffnet. 
+  Hintergrund: Zugriffsprobleme bei mahreren parallelen Ajax-Requests
+  
+  
+13.03.2012 ahe
+- Static Builder Mod ReWrite unterstützt jetzt __weitereseiten__
+
+29.03.2012 hop
+HTML Entities mit Code > 255 bleiben unverändert bei Formularausgaben mit rtb()
+
+03.04.2012 hop
+Wenn Formulardaten bei 2 stufiger Anmeldung zwischengespeichert sind und im zweiten Schritt
+ist ein Formular mit mulitpart/formdata werden auch die zwichengespeicherten Daten
+fälschlicherweise als mulitpart/formdata angesehen. Deshalb gibt es ein Flag, welches
+split_post_data dazu zwingt die Daten als plain anzusehen.
+
+05.04.2012 hop
+ssp::getCurrentPageInfo liefert im Paramter "rawpgid" auch die Subpages (Fortsetzungseiten)
+zurück, falls vorhanden. Bsp. 1000!20  (20. Artikel auf Seite 1000)
+
+30.04.2012 ahe
+- Fehler behoben:
+  "Tabelle xxx nicht gefunden" beim lokalen Veröffentlichen" bei Verwendung einer lokalen MS Access Datenbank.
+- Fehler behoben: 
+  %2c (=URLCoded ,) im Query-String wird jetzt nicht mehr generell umgewandelt in ein ',', sondern nur noch, wenn sonst kein , auftaucht.
+  Somit kann im Shop nun auch sauber nach zb 15,55 gesucht werden.
+- Fehler behoben:
+  Auftragsansicht: falls rechts zb die Bestelldatenvorlage angezeigt wird MUSS umgeswitcht werden zum normalen Auftragsview.
+  Andernfalls stürzt SP evtl ab, da pOrderView vom falschen Datentyp ist.
+  
+04.05.2012 ahe
+- LiveView liefert jetzt auch Daten zurück für css-Files die mit Parameter verlinkt werden. Also zb "design.css?v20110329"
+
+08.05.2012 ahe
+- Silentcommerce für mychgzahl und mychgzone
+
+
+=============================================================================================
+Freigegeben als 3.04.02 10.05.12
+=============================================================================================
+
+21.05.2012 hop
+Neue Tabelle ADR
+Diese Tabelle ist eine Universal-Tabelle mit benutzerdef. Feldern.
+In erster Linie aber für die Speicherung von Lieferadressen gedacht.
+Automatischer Import mit "/AutoImportAddress"
+Das Feld "ADRNR" ist zusammen mit "AdrType" der Primärschlüssel.
+Wird AdrType nicht angegeben, wir das Feld zu 0 gesetzt.
+Folgende Werte sind für AdrType bislang definiert.
+AT_SHIPPING = 0 //  Lieferadresse
+AT_INVOICE = 1  //  Rechnungsadresse
+Eigene Werte können mit >= 100 angegeben werden.
+
+21.05.2012 hop
+myplacecart-Korrektur
+Wenn  man einen Artikel ohne Varianten auf der Detailseite
+in den WK legte und anschließend einen andern Artikel
+ohne Varianten auf der Artikelseite in den WK legte wurde
+auch der Artikel von der Detailseite erneut in den WK
+gelegt. Fehler ist behoben.
+ 
+21.05.2012 hop
+Passwort beim Import generieren
+Man tägt bei der Zuordnung '__generate_password__' AS PW ein.
+Da gennerierte PW ist 6 Zeichen lang und besteht aus Buchstaben
+und Zahlen.
+
+25.5.2012 hop
+Die Tabelle STATICURLSSB wird jetzt bei jedem Lauf des Static-Builders
+aktualisiert. Hintergrund: Die statischen URL's werden für Google-Shopping
+benötigt.
+
+29.5.2012 hop
+Für den SB ModRewrite beteht jetzt die Möglichkeit, dass man Paramter
+an die statsiche URL anhängt.
+
+.../weinshop/flaschenoeffner.html,adsource=werbepartner
+
+So kann per adsource die Effektivität einer Werbemassnahme
+auch in pseudo statischen Seiten gemessen werden.
+
+01.07.2012 hop
+Drei Abfragen für OL2 Version korrigiert, bei Einführung von OL2x
+sind Leerzeichen in der SQL-Abfrage abhanden gekommen.
+
+
+07.06.2012 hop ibocart.pm
+Wenn auf einer Detailseite etwas in den WK gelegt wird enthält die URL
+und anschließen die Artikelseite aufgerufen wird. Enthalten die palcecart URL's
+den Artikel aus der Detailseite. Dies führte dazu, dass dieser Artikel
+bei einem palcecart mit __xformcart__ auf der Artikelseite zusätzlich in
+den WK gelegt wurde. Bei  xformcart wird die URL nicht mehr ausgewertet.
+ 
+07.06.2012 hop ibocart.pm
+Im Alternativen Bestellvorgang wurde die Selectbox für die Zahlartauswahl
+nicht angezeigt, wenn es nur eine Zahlart gab.
+
+24.06.2012 hop 
+Das Feld KUNDENNR in USRDYN auf 50 Zeichen erweitert (vorher 25).
+
+24.06.2012 hop 
+Es wird ein Hash angelegt, der die Modul und Dateinamen der ajax-Metoden für
+die Online- Module enthält.
+Ziel ist es das alle Module den gleichen Einsprungpunkt in ajax/ajax.html nutzen.
+Der Name der Handlerfunktion muss dem Modulnamen entsprechen
+Der Modulname und die Handlerfunktion wird in einer Datei mit dem Namen "module_ajax_method.ipl"
+definiert.
+In der ersten Zeile steht von module_ajax_method.ipl:
+<!--spmacro:module(HIER_DER_MODUL_UND_METHODENNAME)
+
+sub METODENNAME {  # hier ajax request bearbeiten
+}
+Der Modulname ist identisch mit dem Metodennamen!
+
+26.06.2012 ahe
+- Fehler behoben: Gesperrte Browser / IPs (zb Google Bot) sehen immer die Login-Eingangsseite
+(Anmerk hop: Falls es mehrere Händler gibt).
+
+29.06.2012 hop
+Bei Alternativer Bestellablauf:
+Setzen der ersten (default) Zahlart, jetzt abhängig davon, ob schon eine Zahlart selektiert war.
+Die Default Zahlungsart ist die, mit der niedrigsten ID (Vorzugsweise 1). 
+
+03.07.2012 ahe
+- Änderungen Static Builder / STATICURLSSB:
+    - Tabelle wird nur neu angelegt wenn sie nicht vorhanden ist, oder wenn die Spalten nicht passen
+    - Spalte BASE hinzugefügt, enthält den Domain+Verzeichnis zur statischen Datei. BASE + '/' + URL ergibt die absolute URL zur Datei.
+    
+ 04.07.2012 hop
+ Tabellen mit ausgeschalter Replizierung und OL Tabellen: Der Dyn. Abgleich der Tabellespalten wird auch bei diesen Tabellen durchgeführt,
+ nachdem der Benutzer eine Nachfrage bestätigt hat.
+ 
+=============================================================================================
+Freigegeben als 3.05.01 5.07.12
+=============================================================================================
+ 
+  
+ 05.07.2012 ahe
+ - (INTERN?) In $main::gTableCreateAttribs wird nun die Einstellung 'default-charset' aus der project.ini gespeichert.
+    Scripte, die Tabellen erstellen, sollten das ans Create Statement anhängen, damit es nicht zu unterschiedlichen Collations / Charsets kommen kann.
+    Eingebaut für STATICURLSSB.
+    
+27.07.2012 ahe
+- Behoben: Abschicken von Formularen mit gesetztem Nachrichtentyp, zb Nachricht, hat dazu geführt, dass ein leerer Artikel in den WK gelegt wurde.
+  Zb beim Kontaktformular und beim alternativen Bestellablauf mit Registrierung.
+  
+03.08.2012 hop  
+Beim Einloggen wird geprüft, ob Artikel aus einem alten Warenkorb übernommen werden können.
+Dies geschieht in IsItemValid(). Es konnte vorkommen dass hier der falsche Subkataklog
+angenommen wurde, weil der Richtige noch nicht eingestellt war. Die Einstellung erfolgt
+jetzt vor dem Abprüfen mit isitemvalid.  
+
+03.08.2012 ahe
+- Hoffentlich behoben: Zugriffverletzung beim Speichern der istlo.
+- Captchas werden auf verschlüsselten Seiten jetzt per https ausgegeben
+
+07.08.2012 ahe
+- Mehrfachzugriff auf die WK-Dateien auf unter Windows unterbunden.
+  Dazu wird mit temporären Dateien (sessionid.lck) gearbeitet, da flock unter Windows ja nicht funktioniert.
+  
+10.08.2012 ahe
+- Korrekte Fehlermeldung wenn die Bildverarbeitung fehlschlägt
+- Beim Öffnen der module_ajax_method.ipl wird jetzt der korrekte absolute Pfad verwendet
+
+13.8.2012 hop
+Beim Login ist der Benutzername jetzt nicht mehr case sensitive.
+
+14.8.2012 hop
+Einige XHTML Inkompatiblitäten bei den Resource Strings für die Links  bereinigt. 
+
+15.08.2012 ahe
+- Sortierproblem behoben wenn für einen Artikel mehr als eine neue Variante importiert wurden, bestehende aber nicht aktualisiert.
+
+30.08.2012 hop
+Neuer Callback "post_oder_handler". Wird aufgerufen, wenn die Bestellung vollständig bearbeitet wurde.
+Z.B. um weitere Mails zu senden. Vorerst nicht öffentlich, da noch nicht alle Parameter definiert!
+
+30.08.2012 hop
+Fehler bei '__generate_password__' und Update korregiert.
+Die schon eingetragenen Passwörter konnten überschrieben werden.
+
+10.09.2012 ahe
+- Korrigiert: Beim Prüfen des Loginnamens bei Neuanmeldungen wurden Umlaute nicht korrekt geprüft. 
+
+28.09.2012 hop
+Neue SSP Funktion: get_cmdln_arg(<nr>)
+Liefert die ersten 5 Argumente (0-4) der Kommandozeile zurück, die per Komma getrennt sind.
+0: Kommando (evtl. mit Zusatzoptionen)
+1: Sessionid (evtl. auch HaendlerID)
+2: evtl. Artikelnr.
+3: evtl. Offset
+4: evtl. zusätzliche Argumente in a=b& Schreibweise  
+
+05.10.2012 hop
+Neues Kommamdo postregister
+Trägt einen Benutzer in die Datenbank ein oder aktualisiert einen 
+vorhandenen Benutzer. Dann wir der Benutzer automatisch
+im Shop angemeldet. Ermöglicht Single Sign On Zenarien.
+In den Postparameter müssen die benötigten Kundendaten mitgegeben werden.
+Die Felder sind: stammnummer,name,vorname,firma,plz,strasse,ort,email,
+timestamp,hash. Mindestens notwendig sind stammnummer, email und hash.
+
+11.10.2012 hop
+UPDATE benutzerdefinierter Felder per SQL Download jetzt auch für SITM (CSubItem) möglich. 
+
+11.10.2012 hop
+Das Kommando restorecart korrigiert jetzt auch den LBSAUTO Wert.
+Das bedeutet, der Stand vor der stornierten Bestellung wird wieder hergestellt.
+
+30.10.2012 hop
+Auf der Vorlage für die ASN-Suche führte z.B. die Ausgabe von Bestsellern (embedded Template) zu
+falschen Ergebnissen. Jetzt wird %asn_result vor Aufruf von embedded Templates gesichert und restored.
+
+07.11.2012 ahe
+- EasyKonto2: neue Schnittstelle
+- Static Builder: An SEOURL wird autom. ein .html angehangen.
+  Wenn im Workcenter ebenfalls ein .html angehangen wurde, wird dieses herausgefiltert.
+  
+08.11.2012 ahe
+- Neues Callback: Callback::override_template
+  Mit diesem Callback können sämtliche HTML-Vorlagen per SSP dynamisch "ausgetauscht" werden.
+  
+08.11.2012 hop
+- mit dem Benutzerdef. Feld NODISCOUNT kann die Rabattberechnung per Gutschein für
+bestimmte Artikel deaktiviert werden. Bei diesen Artikeln muss im Feld NODISCOUNT ein
+Wert > 0 stehen.
+
+08.11.2012 hop
+Gutscheinengabe: Ist Gültigkeitszeitraum deaktiviert (Häckchen) wird beim Speichern
+ein Leerstring in stafm3 und stafp4 eingetragen.  
+
+18.11.2012 hop
+Beim Suchen im Shop, wurde der Zeitbereich für Artikel und Gutscheine
+nicht überprüft. Jetzt können Sie nich mehr im Suchregebnis erscheinen.
+
+20.11.2012 hop
+Bei __weitereseiten__ das zusätzliche Attribut "itemcats_flag" berücksichtigen um 
+die Referenz auf die erste Seite der Suche beizubehalten.
+
+27.11.2012  hop
+Workcenter: Doppelte Verknüpfungen in einer Seite können jetzt nicht mehr erstellt werden.
+
+27.11.2012  hop
+Die Aufteilung des rechten Bildschirms (Artikel editieren) wird gespeichert und wiederhergestellt
+
+29.11.2012 hop
+Anzahl Zeilen für automatischen Download, jetzt bis 50000 möglich. 
+
+30.11.2012 hop
+Bei SEO-URL war es möglich einen Zeilenumbruch einzugeben.
+
+13.12.2012 ahe
+!!! NICHT ÖFFENTLICHE FUNKTION !!! Prüfung der Sessionid mithilfe des Session-Cookies
+
+21.12.2012 ahe
+Unterstützung von "weitereseiten" für SEO-URLs
+
+07.01.2013 ahe
+Ibocart::myplacecart:
+Wk erst einlesen NACHDEM die stdplacecart.ipl verarbeitet wurde.
+Nur so können in der stdplacecart.ipl noch Daten im WK modifiziert werden, zb per ssp::cart_write_var.
+
+11.1.2013 hop
+In der URL für die  inwk() Funktion wird jetzt das doppelte Anführungszeichen mit \" gequotet.
+Ursache Suchen nach Literalen mit ".
+ 
+15.01.2013 ahe
+Absturz behoben der wie folgt auftrat:
+1. Statistik anzeigen
+2. Nach Kundennr sortieren
+3. Besucher anzeigen
+
+21.01.2013 ahe
+Neues Callback: modify_order_cart (intern)
+Diese Callback ermöglicht die Anpassung des Warenkorbes direkt vor einer Bestellung.
+Es wird eine Referenz auf die Zeilen aus der WK-Datei übergeben, sodass diese direkt bearbeitet werden können.
+Bei Änderungen muss das Callback 1 zurückgeben damit die geänderten Zeilen auch wieder im WK gespeichert werden.
+Dass hier mit den WK Zeilen direkt gearbeitet wird ist absichtlich so realisiert.
+Würde man zb per ssp::set_var_cart arbeiten würde zig mal der WK geöffnet und geschlossen.
+Das bereitet zumindest unter Windows Probleme die oft dazu führen, dass der WK inkonsistent wird.
+
+=============================================================================================
+Freigegeben als 3.05.02a 29.01.13
+=============================================================================================
+
+01.02.2013 ahe
+Neues UDC-Kommando: udc_newuser_singlestep
+= "Neuanmeldung: Benutzer kann Daten und Login/Passwort in einem einzigen Formular eingeben"
+
+
+14.2.2013 hop
+Anlage benutzerdef. Felder in Auftragspositionen mit gleichem Namen, wie bei Artiklen oder Varianten
+führt dazu, dass die Werte bei Bestellung übernommen werden und in der
+Tabelle OITEMS (Auftragspositionen) abgespeichert werden. Sie stehen damit für späterere Auswertung
+unabhängig von der Existenz des Artikles noch zur Verfügung.   
+
+14.02.2013 ahe
+- Bildverarbeitung für externe Bilder: zentrieren eines Brandings funktioniert nun korrekt
+- Interne Bildverarbeitung: Bilder werden nun neu generiert wenn per "Suchen und Ersetzen" ein Quellbild im Artikel geändert wird.
+
+05.03.2013 ahe
+- Problem behoben bzgl. benutzerdef. Felder für Subkatalogartikel in Kombinaton mit ssp::store_globals und ssp::restore_globals.
+
+18.03.2013 ahe
+- NUR INTERN? 
+    ShopPilot ruft nun optionale, externe Callback-Scripte auf.
+    - on_after_createdatase
+    - on_after_releasedatabase
+    - on_after_createscripts
+    Dazu muss im Projektverzeichnis ein Ordener "project_callbacks" angelegt werden und dort muss dann ein enstprechendes Callback-Script hinterlegt sein.
+    ZB on_after_createdatase.pl
+    Weitere Infos zu der ganzen Sache siehe Source Safe:
+    $/tools/ShopPilotCallbacks/project_callbacks/README.txt
+    
+23.04.2013 ahe
+- Static Builder Mod-ReWrite: Subkatalogunterstützung wieder eingebaut (aber noch nicht aktiviert)
+- Static Builder Mod-ReWrite: Automatisches anlegen der STATICURLSSB sofern die Tabelle nicht existiert
+- Static Builder Mod-ReWrite: Verwendung der STATICURLSSB wieder eingebaut: Alte, durch den Static Builder generierte Links werden hierdurch weiterverwendet, sodass bereits indizierte Links nicht verloren gehen.
+- Static Builder Mod-ReWrite: Das - in Dateinamen wird nun durch das Trennzeichen ersetzt
+
+23.04.2013 hop
+Bugfix: openCart in ssp muss prefix main:: haben
+Bugfix: Leere benutzerdef. Felder im Warenkorb verschwinden (split zählte keinen leeren Felder)
+
+30.04.2013 ahe
+- Probleme bzgl. Subkatalog-Wechsel beim Login behoben:
+    - die beim Kunden eingetragene Reihenfolge der Subkatalog wurde ignoriert
+    - die Umschaltung der Sprach-Texte aus den isl-Dateien hat beim Login nicht richtig funktioniert, sondern erst bei darauf folgenden Seitenaufrufen
+    
+02.05.2013 ahe
+- neues Zahlungssystem (EPM) Saferpay HI2 vorbereitet
+- Der interne Dateiexplorer unterstützt nun auch die Vorlagen des alternativen Bestellprozesses
+- (NUR INTERN?) neues Callback "before_get_cart": Wird aufgerufen direkt bevor ein Warenkorb geöffnet bzw. neu angelegt wird. 
+  Hiermit können zb benutzerdefinierte Wiederherstellungen von alten Warenkörben realisiert werden.
+  
+08.05.2013 ahe
+- Neues benutzerdef. Feld XDEFSUBCAT:
+  Falls angelegt und gefüllt wird beim Login eines Kunden mit mehreren zugeordneten Subkatalogen der hier angegebene Subkatalog gewählt anstatt des ersten beim Kunden eingetragenen.
+  Beispielanwendung: Mehrsprachige Shops, bei denen dem Kunden mehrere mögliche Sprachen zugeordnet sind (er also selbst wechseln darf) von denen er im Kundenkonto aber eine als "Wunschsprache" festlegen kann.
+  
+10.05.2013 hop
+- Problem Verdopplung des Warenkorbs bei gespeichertem Warenkorb gelöst.
+Ursache: Der User bewegte sich mit 2 Browsern gleichzeitig im Shop und war in beiden angemeldet.
+Lösung: Der alte Warenkorb wird gelöscht sobald ein neuer in USRDYN eingetragen wird.  
+
+22.05.2013 hop
+Neue SSP Funktion ssp::is_mobile()  gibt eine 1 zurück, falls ein Mobile Phone oder Handheld die Seite aufruft. Sonst 0.
+
+22.05.2013 hop
+Wird im Bestellformular ein hidden input angelegt mit dem Namen "user" und dem Wert "KUNDENNR",
+wird bei der Neuanlage eines Kunden die vergebene Kundennummer als Loginname eingetragen.
+
+14.06.2013 hop
+Neue SSP Funktion get_embedded(). Liefert den eigebetteten Code zur weiteren Bearbeitung.
+Bei embedded() wird der Code dagegen direkt in die Vorlage eingefügt.
+
+21.06.2013 hop
+Bei Subkatalogimport darf die Preisangabe auch nur eine Länge von einem Zeichen haben (bisher mindestens zwei).
+
+26.06.2013 ahe
+- (NUR INTERN?) Fehler behoben - Regex für benutzerdef. Felder wurde nicht komplett escaped (Klammern)
+
+17.07.2013 ahe
+- SBMRW: Unterstützung Subkataloge / Multidomain
+- SBMRW: Links für den Aufruf des SB werden nun korrekt gebildet
+
+25.07.2013 ahe
+- SBMRW: Dynamische Links mit mehr als 3 Parametern werden jetzt ebenfalls korrekt statisch ersetzt.
+         Dabei wird der 3 Parameter verworfen und der 4. wird an die statische URL angehangen (siehe Änderung für Adscource)
+- SBMRW: Falls einem statischen Link keine dynamische Seite zugeordnet werden kann wird nun nicht mehr die Startseite angezeigt, sondern ein 404 Status-Code zurückgegeben.
+         Dieses Verhalten entspricht nun dem des regulären Static Builders.
+- SBMRW: (Multidomain) Es werden nun beim Lauf des SBMRW nicht alle alten Seiten gelöscht, sondern nur die für den entsprechenden Subkatalog.
+
+26.07.2013 ahe
+- SBMRW: Falls ein ungültiger Link aufgerufen wird: 404 Status Code zurückgeben und dann die Standard-Fehlerseite des Shops anzeigen
+
+2.8.2013 hop
+SPEALastschrift
+Es ist eine neue interne Zahlungsart eingerichtet. Im Bestllformular ist dazu das hidden Input "zahlung" mit "SEPALastschrift"
+vorzubelegen. Für die Eingabe steht dann das Input "BIC" und "IBAN" zu Verfügung. Beide Eingaben werden auf Plausibiltät
+geprüft. Im Fehlerfall wird TEXT017 angezeigt.  
+
+=============================================================================================
+Freigegeben als 3.05.03 10.08.13
+=============================================================================================
+
+10.08.2013 ahe
+- SBMRW: Dynamische Links mit Extra-Parametern wurden nicht korrekt durch den statischen Link ersetzt wenn keine Unterseite enthalten war (also der 3. Paramter leer war)
+
+23.09.2013 hop
+Löschen in der Liste zusätzlicher Datien mit DEL Taste ermöglicht
+
+27.09.2013 ahe
+- Die Aufruf-URLs für den StaticBuilder werden jetzt auch für den Mod Rewrite Betrieb korrekt ausgegeben
+
+02.10.2013 ahe
+- Die pilotlog.txt wird nun pro Benutzer angelegt damit beim Mehrbenutzerbetrieb keine Zugriffsverletzungen mehr auftreten können.
+  Aufbau des Dateinamens ist nun: pilotlog-USERNAME@COMPUTERNAME.txt
+
+04.10.2013 hop
+Bei Einsatz von __zonenliste__ im Bestellformular wurde das bein Kunden eingetragene LKZ nicht als default eingestellt.
+Weil die Zonenliste als Zeile iengfügt wurde, aber ein mehrzeilige String ist, konnte nicht ersetzt werden. Regex kann jetzt auch mehrzeiligen Strings ersetzen.
+
+07.10.2013 ahe
+- Automatische Backup-Funktion überarbeitet.
+-- Backups werden jetzt in Verzeichnissen organisiert
+-- Die Backupeinstellungen können nun unter "Projekt > Optionen > Sicherungen" verwaltet werden
+-- Die Infobox beim Laden eines defekten Projektes ist überarbeitet und ermöglicht nun das direkte Öffnen des Backupverzeichnisses im Windows Explorer
+
+09.10.2013 ahe
+- Korrigiert: Wenn ein neuer Händler per Copy & Paste angelegt wurde, wurden seine Zahlarten beim nächsten Veröffentlichen nicht in die Datenbank geschrieben.
+
+16.10.2013 hop
+KIP wird nur noch neu angelegt, wenn Tabelle nicht existiert
+
+16.10.2013 hop
+CVpeDateTimeCtrl auf VS 2012 angepasst
+
+29.10.2013 hop
+Behandlung von Multline Strings (z.B. PayPalInfo)
+spilot.exe hängte sich auf
+
+06.11.2013 ahe
+- Static Builder MRW: Potentielle Sicherheitslücke geschlossen
+
+25.11.2013 ahe
+- Static Builder: Maximale Dateinamenslänge von 120 auf 999 Zeichen erhöht (optional)
+(NUR INTERN:!?)
+- Neue benutzerdefinierte Callbacks per Ibostatic_callbacks.pm
+--- Möglichkeit zur Ausgabe eines eigenen HTTP Headers für showstatic-Seitenaufrufe (Static Builder MRW) (HEAD + GET). Damit können zb 301 Redirects realisiert werden oder 404 Not Founds.
+--- HEAD: Ibostatic_callbacks::on_head_request();
+--- GET:  Ibostatic_callbacks::get_http_header();
+
+02.12.2013 ahe
+- Static Builder MRW / Multidomain: Linklisten werden jetzt korrekt erstellt
+
+9.1.2014 hop
+- Im Kontextmenü der Artikelliste kann man jetzt wählen, ob die selektierten
+Artikel den Status ändern sollen oder die Artkel einschließlich aller Verknüpfungen.
+- In den Suchergebnissen aus einem Subkatalog, kann man jetzt auch den Status
+ändern (Sichtbarkeit, Original benutzen)
+
+12.1.2014 hop
+Bei der Anlage Benutzerdef. Felder wird jetzt mit der Tabellendefinition aus CDBDefines
+geprüft, ob eine gleichnamige Spalte schon vorhanden ist. Somit kann es keine
+Synatxfehler beim Anlegen der Datenbank aufgurnd von doppelten Namen geben. 
+
+13.1.2014 hop
+Umschalten der Sichtbarkeit von Kategorien per Leertaste (CTabView) wird jetzt auch
+gespeichert.
+
+21.1.2014 hop
+Benutzerdef. Felder für Seiten. Die Felder werden als Identifier mit einem vorangestelltem
+kleinen p benutzt also z.B. __pBANNER__, wenn das Feld BANNER heißt. 
+
+22.1.2014 hop
+Neue SSP Funktion: get_zones_hash liefert eine Referenz auf das hash der Lieferzonen.
+
+27.1.2014 hop
+Neues Callback: Callback::short_stock_warning(<produktid>,<product_cnt>,<index>)
+produktid: Artikelnummer
+product_cnt: Anzahl in dieser Bestellung
+index: Index im Warenkorb
+
+Diese Funktion wird aufgerufen, wenn sich der Lagerbestand eines Artikels durch einen Kauf
+vermindert hat. Es kann dann überprüft werden, ob der vorhandene Lagerbestand noch ausreichend
+ist. Falls nicht könnte eine Mail versendet werden.
+ 
+10.2.2014 hop
+StaticBuilder: Jetzt werden auch Links auf Detailseiten mit Anchor
+(Beispiel href="http://www.shoppilot.de#name") unterstützt. Dies auf Detailseiten
+jedoch nur, wenn auch Crossartikel erlaubt werden.
+
+11.2.2014 hop
+main::mod_loader() wird benötigt, um ein externes Module im main Context 
+aus einem andern Modul (ssp-Modul) nachzuladen
+(nur für intern)
+
+12.2.2014 hop
+Die benutzedefinierten Felder erscheinen jetzt auch bei Subkatalog Seiten,
+somit ist das Überschrieben von Werten aus dem Hauptkatalog je Subkatalog
+möglich. Import der Werte ist ebenfalls möglich.
+
+
+=============================================================================================
+Freigegeben als 3.06.01 20.02.14
+=============================================================================================
+
+27.02.2014 hop
+Der Wert aus "adsource" wird jetzt auch in die Orders Tabelle geschrieben, wenn ein benutzerdef. Feld 
+mit dem Namen "ADSOURCE" für Bestellungen angelegt ist. Der Identifier __adsource__ kann jetzt in
+Klein- und Grossschreibung benutzt werden. 
+
+18.03.2014 ahe
+Links für statischen SB beginnen jetzt auch mit "Logoff"
+
+24.4.2014 hop 
+Bugfix beim Löschen aller benutzerdef. Felder für Seiten (Funktion alle löschen) 
+
+19.05.2014 hop
+Spalte KUNDENNR in allen Tabellen auf 40 Zeichen erweitert. Wunsch Schulz, Dresden
+
+19.05.2014 hop
+Kundennummern können auch alphanumerisch sein. Bei der Anzeige der Eigenschaften einer Logzeile wurden aber nur numerisch Kundennummern unterstützt.
+
+30.5.2014 hop
+Neue Callbackfunktion für Social-Login Callback::social_login
+gibt die Funktion einen Wert >= 0 zurück ist das Login autorisiert
+
+
+05.06.2014 ahe
+-  Registrierung im alternativen Bestellablauf nur einmalig durchführen.
+   Auch wenn der Kunde zb auf der Zahlartseite per F5 den Browser aktualisiert.
+   Bisher hat ShopPilot dann versucht den Kunden erneut zu registrieren was zu einer Fehlermeldung führte (Für diese Email existiert schon ein Account).
+   
+10.06.2014 ahe
+- (NUR INTERN?) Neues Callback 'Callback::override_contenttype'.
+  Damit kann die Header-Zeile "Content-Type: text/html\n" überschrieben werden.
+  Zb kann man nun ausgeben "Content-Type: text/html; charset=windows-1252\n", was angeblich SEO-technisch von Vorteil ist.
+
+11.6.2014 hop
+Funktion APPEND und REMOVE für Modulinstallation hinzugefügt.
+Damit kann man Dateien an existierende Datein anhängen und wieder entfernen.
+
+01.07.2014 ahe
+- Schreib-/Lesezugriffe auf die Warenkorbdateien reduziert
+    - Caching der eingelesenen Daten
+    - cart_write_var schreibt nur in die Datei wenn neue / geänderte Werte vorliegen
+    
+    
+    
+=============================================================================================
+Freigegeben als 3.06.02 04.07.14
+=============================================================================================
+11.7.2014 hop
+Testweise eingebaut: Wenn die Option "Einsortieren" beim Import aktiv ist, werden bei einem neuem
+Artikel alle Artikel der Seite geschrieben, damit in jdem Fall die richtige Reihenfoge erreicht wird.
+Dies kann jedoch dazu führen, dass der Import länger dauert.  Suchwort: is_dirty_by_import
+
+14.07.2014 ahe
+- logoffsbuild funktioniert nun.
+  Zur Key-Prüfung wird nich mehr $rawkey benutzt sondern $main::args[1].
+  
+23.07.2014 ahe
+- Per spmacro:inlude eingebundene ipl-Dateien werden nun nur noch einmal pro Seitenaufruf geladen
+
+23.07.2014 hop
+Beim Imprort wird die Datenabnkstruktur mit eienem CRecordset::forwardOnly
+eingelesen. Es gab sonst Probleme mit dem Navison-ODBC Treiber. 
+
+24.07.2014 ahe
+- (NUR INTERN) Funktionen zum Stoppen und Neustarten von LiveView in CUtil angelegt
+- (NUR INTERN?) Nach dem Laden einer setup.ini wird LiveView neu gestartet
+
+30.07.2014 ahe
+- Neue ini-Einstellung mit der festgelegt werden kann, wieviele Einträge in der SHOPLOG-Tabelle maximal gespeichert werden dürfen
+    [database]
+    max-shoplog-length=250000
+
+08.08.2014 hop
+include mit Bedingung
+include(<filename>,<condition>)
+Anwendung: Alle Seiten
+Dieses include arbeitet wie das normale include, wenn condition wahr ist. Also einen Wert <> 0 hat.
+Ist condition hingegen 0 oder leer. wird das include nicht ausgeführt.
+condition kann eine Variable oder Funktion sein.
+Bei einer Funktion wird nur der Funktionsname angegeben, ohne Klammern und Argumente.
+
+Beispiel nur bei Liveview-Betrieb inkludieren.:
+<!--spmacro:include(scripts/mein_modul.ipl,$ssp::liveview)--> 
+
+Beispiel nur für Händler1 inkludieren.:
+sub  IstDasHaendler1 {
+   …
+   return 1;
+} 
+<!--spmacro:include(scripts/mein_modul.ipl,IstDasHaendler1)--> 
+Funktionen und Variablen müssen vor der Benutzung deklariert und definiert sein. 
+
+16.8.2014 hop
+Umstellung bei Import auf Forwardonly Recordset. Wg. VS 2012 und Informix Treiber.
+
+
+16.8.2014 hop
+FTP-Übertragung im Dateiexplorer braucht jetzt im Erfolgsfall nicht mehr mit Dialogfenster
+bestätigt werden, statt dessen wird ein Progressbar angezeigt.
+
+Inoffiziell als 3.06.02a 16.08.14
+-------------------------------------------------------------------------------------
+ 
+22.08.2014 ahe
+- Neue ini-Einstellung mit der festgelegt werden kann, dass https überall im Shop benutzt werden kann und nicht nur im Bestellprozess und auf Formular-/Infoseiten
+    [cgi]
+    allow-https-everywhere=0|1
+
+26.08.2014 ahe
+- Schwerwiegenden Bug beim Login behoben.
+  Seit der neusten Version kann man sich einloggen mit einem beliebigen Passwort.
+  Man muss nur ein verfügbares Login kennen und das Social Login Modul darf nicht installiert sein.
+
+
+27.08.2014 hop
+Neue SSP-Funktion: ssp::get_shop_base_url() liefert die Basis-URL für statsiche und Modrewrite-Seiten.
+Daraus kann dann z.B. die Angabe für das Canonical Tag generiert werden.
+
+27.08.2014 hop
+canonical.ipl (z.b. im Carshop) stellt den Identifier __canonical::url__ zur Verfügung, um
+das Canonical-Tag im HTML-Header auszugeben.
+
+5.9.2014 hop
+Fehler bei SSL und sshowidfr bei Aufruf von no_products
+
+08.09.2014 ahe
+- Problem bei Zahlartauswahl behoben.
+  Wenn im WK die Zahlart gewechselt wird, wurde im WK noch die alte Zahlungsart in der Summierung angezeigt.
+  
+14.10.2014 ahe
+- Problem mit set_default_zahlart() behoben.
+  Falls es keine Lieferzonen gibt wird das globale Hash %PZ nicht geschrieben.
+  Wenn dann noch die Zahlart mit ID=1 inaktiv ist oder nicht existiert kommt es unter Umständen zu Scriptfehlern im alternativen Bestellablauf
+  
+16.10.2014 ahe
+- Neues Zahlartsystem: Hosted DIBS Payment Window - http://tech.dibspayment.com/dibs_payment_window
+- Möglichkeit externe Zahlartsysteme per epms-Script einzubinden, ohne jedesmal eine neue ShopPilot Version erzeugen zu müssen
+
+04.11.2014 ahe
+- Wertgutscheine (Kombinierbare Gutscheine)
+  Wertgutscheine dürfen immer in den Warenkorb gelegt werden (also auch mehrere unterschiedliche).
+  
+05.11.2014 ahe
+- PayPal Problem behoben
+
+01.11.2014 hop
+Fehlerbehandlung beim Import pd_tabselect etc. entfent.
+Bei Win Server 2013 wurden machmal Fehler angezeigt, aber die Daten waren ok.
+Da andererseits diese Fehkerbehandlung noch nie zugeschlagen hat wurde sie
+entfernt. 
+
+19.11.2014 hop
+Bei aktivierter Verschlüsselung werden jetzt neue Kundendaten (J) mit Kennzeichen Y
+verschlüsselt.  Kundendatenänderung (K) mit Kennzeichen Z.
+
+21.11.2014 hop
+Bugfix: Drag&Drop bei Seiten. Beim Drop wurden die Pointer zu den benutzerdef. Feldern nicht gesetzt.
+Das führte sich dann bei der nächsten Aktion mit dem Objekt meist zu einem Programmabsturz.
+
+27.11.2014 hop
+Das Listctrl für benutzerdef Felder in Seiten, passt sich jetzt der Grösse des Dialogs an.
+
+27.11.2014 ahe
+- Callback::override_template für Detailseiten funktioniert nun auch korrekt wenn es bei der Erzeugung von Seiten für Emails verwendet wird (zb Empfehlungsmail).
+
+
+
+28.11.2014 ahe
+2 neue Callbacks:
+- on_placecart: Erlaubt die Anpassung der Warenkorbzeile beim Hereinlegen eines Artikels
+- on_changecart: Erlaubt die Anpassung der Warenkorbzeile beim Ändern einer Warenkorbposition
+
+30.11.2014 hop
+Fehler in cart_read_var behoben. 
+
+=============================================================================================
+Freigegeben als 3.06.05 01.12.14
+=============================================================================================
+08.12.2014 ahe
+HTTPS-Only-Shop nun auch mit MD-Shops realisierbar.
+Dazu einfach die Domains beim Händler (XDOMAIN) mit https:// angeben. Also zb https://www.erster-shop.de
+
+09.12.2014 ahe
+Der Static Builder MRW unterstützt nun auch die Einstellung "Links auf die Startseite durch Direktlinks auf die Domain ersetzen"
+
+10.12.2014 ahe
+Korrigiert: Das Hash %h_sdirurl in Ibossp konnte Links mit http://https://www.xxx.de beinhalten
+
+16.12.2014 hop
+bei SEPA kann jetzt 'bekannt' für IBAN und BIC eingegeben werden. Dies verhindert
+eine Prüfung.
+
+29.12.2014 hop
+Bei Änderung der Kundennummer mit dem Dialog Kundennummer ändern, werden jetzt auch die Kundennummer
+in den Aufrägen geändert. Und entspechend in die DB repliziert.
+Der Kunde verleiert also nicht seine Aufträge.
+
+30.12.2014 hop
+Automatische Sprachermittelung aus der Browser-Variablen HTTP_ACCEPT_LANGUAGE.
+Es wird dann automatisch der richtige Subkatalog angezeigt, falls Browsersprache
+und eine Subkatalogsprache übereinstimmt.
+
+22.01.2014 ahe
+- Korrigiert: Fehler in setItemsPerPage
+  (http://ticket.ibois.de/redmine/issues/195)
+- (NUR INTERN?) Ein POST via multipart/form-data funktioniert nun auch lokal unter Windows.
+  Es wird nicht mehr fix nach \r\n gesplittet, sondern auch nur nach \n falls der Zeilenumbruch so im Script aufschlägt.
+
+23.01.2015 hop
+Dialog für Benutzerdef. Felder bei Seiten korrigiert. Die Inhalte wurden nicht dargestellt.
+
+23.01.2015 hop
+Neues Setup der Software. Dieses ermöglicht, dass die spilot.exe auch ohne Adminrechte ausgeführt werden
+kann. Die Demoshops und die Datei spilot.ini werden dabei unter "Eigene Dateien" im Ordner
+"shoppilot" abgelegt. Sollte noch keine spilot.ini existieren, wird die aus der alten Installation 
+an den neuen Ort kopiert.
+
+=============================================================================================
+Freigegeben als 3.06.06 25.01.15
+=============================================================================================
+1.2.2015 hop
+Zahlarten mit einer ID >= 2000 sind nicht in der Liste auswählbar (für PayPal Express) 
+
+10.02.2015 ahe
+- Static Builder MRW - .htaccess Ausgabe im Dialog:
+  Auch für MD Shops wird nun das https?:// korrekt entfernt
+  
+13.02.2015 ahe
+- Die Einträge in der Browserliste können nun beliebig verschoben werden (und somit auch ein abweichender Standardbrowser gesetzt werden)
+
+17.02.2015 ahe
+- Option "nur eine einzige Detailseite erzeugen" wird nun auch vom Static Builder Mod Rewrite unterstützt
+- MD: Code zur Bestimmung des zuständigen Händlers für eine URL korrigiert
+- (INTERN) Unnötige Logausgabe entfernt
+
+=============================================================================================
+Freigegeben als 3.06.06a 18.02.15
+=============================================================================================
+
+20.20.2015 ahe
+- Der Steuersatz von Artikeln im Warenkorb kann nun per ssp::get_var_cart('ustsatz', $index) abgefragt werden
+
+02.03.2015 ahe
+- Fehler in fuzzy Suche korrigiert
+
+10.03.2015 hop
+ Reihenfolge von der Artikelliste ($str) wird eingehalten bei csearch,
+war bisher zufällig sortiert
+ssp::embedded("csearch","mini_cross_artikel.txt",$str . ":10000000"); 
+
+12.3.2015 hop
+Im alternativen Bestellvorgang muss die Einstellung der Zahlart über SSL erfolgen,
+wenn der Bestellvorgang schon ins SSL war. Bei einem Fehler im Normalen Bestellvorgang (z.b. keine Zahlart ausgewählt)
+wird der Warenkorb auch in SSL angezeigt. Dann darf aber die Einstellung der Zahlart nicht über SSL erfolgen.
+
+15.3.2015 hop
+Bei der Suchkategorie gibt es jetzt folgende Möglichkeiten:
+1 Teilstringsuche
+2 Exakte Suche
+3 Exakte Suche am Wortanfang
+<input name="suchkategorie" value="30100000">
+Sucht nach eine Artikelnummer die mit dem Suchstring beginnt oder der Suchstring ist Teilstring von Ergaenzung1
+
+05.05.2015 ahe
+Für die Identifier __zonen__, __zahlart__ und __zahlartradio__ werden jetzt automatisch Anker eingefügt, sodass der Kunde bei einem Wechsel der Einstellung wieder an derselben Stelle landet.
+
+06.05.2015 ahe
+(NUR INTERN) Im Developer Dialog können nun verschlüsselte Order-Logzeilen entschlüsselt werden
+
+14.5.2015 hop
+Das benutzerdef. Feld XMODIFYCUR des Händlers erlaubt es eine andere Währung für einen Händler festzulegen. Dazu muss die ID der Währung hier eingetragen werden. Bleibt das Feld leer, wird es nicht beachtet.
+
+15.05.2015 ahe
+Prüfung der Dateiendung beim Upload durch den Kunden ist nun case insensitive
+
+20.05.2015 ahe
+- Unterstützung für das neue Format der .mod-Dateien der Module
+- Abhängigkeiten von Modulen (ab .mod v2) können jetzt optional auch eine minimale Version erfordern.
+  Beim Installieren wird dann geprüft, ob ein bereits installiertes Modul aktualisiert werden muss.
+
+
+  
+21.05.2015 ahe
+- Bei Deinstallation eine Moduls wird nun geprüft, ob es noch in einem anderen Modul benötigt wird.
+
+27.05.2015 ahe
+- (NUR INTERN) Erweiterung der module_ajax_method Dateien: Vor und zwischen der Moduldefinition und der Export-Angaben dürfen jetzt Leerzeilen, Kommentare und <!--spmacro:include(...)--> kommen.
+
+28.05.2015 hop
+Neue Project.ini Einstellung:
+[content]
+enable_jsfunct=on | on_login | off
+Default ist "on". Der von ShopPilot eingefügte Javascriptbereich mit include von jsfunct.js kann deaktiviert werden. 
+Da diese Funktionen oft nur nach Login benutzt werden, ist auch die Einstellung on_login möglich.
+Ziel: Verbesserung der Pagespeed. 
+
+03.06.2015 ahe
+- SBMRW MD: Probleme behoben in Shops bei denen keine unterschiedliche Domain benutzt wird, jedoch unterschiedliche Ausgabeverzeichnisse definiert sind.
+
+11.06.2015 hop
+Bei der Passwortänderung im Kundenkonto (udc_chguserdata) kann jetzt
+auch das alte Passwort nochmal abgeprüft werden. Dazu ist ein Feld mit dem
+Namen "pre_pass" einzurichten, hier muss da alte Passwort eingegeben wérden.
+Stimmt das Passwort nicht, wird die Fehlermeldung 401 ausgegeben.   
+
+18.06.2015 ahe
+- Caching der Warenkorbvariablen wird nach der Ausführung von Callback::before_get_cart zurückgesetzt.
+
+
+25.06.2015 hop
+Zwei neue Callback Funktionen zur Filterung:
+<bool> can_display_user_item(<produktid>,@token)
+<bool> can_display_page(@token)
+Außerdem unterstützt der Identifier __catalog__ einen 
+angehängten Filter Parameter. Z.B:
+http://www.........iboshop.cgi?show200,<sessionid>,,,filter=outdoor
+
+
+25.06.2015 hop
+Eine neue Tabelle NOTIFY. Sie kann benutzt werden, um Benachrichtigungswünsche 
+für User einzutragen. 
+
+=============================================================================================
+Freigegeben als 3.06.07 26.06.15
+=============================================================================================
+
+08.07.2015 ahe
+- (NUR INTERN) neues Callback modify_ordernr - Dieses Callback ermöglicht die Anpassung der Bestellnummern
+
+16.07.2015 ahe
+- Es werden nur Artikel in den Warenkorb gelegt, die auch in der DB existieren.
+  Diese Prüfung wird jetzt auch bei Multiplacecart-Formularen durchgeführt.
+
+23.07.2015 hop
+Im Login Formular kann ein Häckchen "eingeloggt bleiben" sein
+Dafür muss es hidden Input mit dem Namen enable_stay_logged geben
+aufgrund des Wertes der Checkbox stay_logged wird dann NOCOOKIE negiert
+und in die DB geschrieben
+
+
+03.08.2015 ahe
+Korrigiert: Ein $ im Datenbankpasswort kann zum Scriptfehler führen, da es in den Scripten nicht escaped wurde.
+
+04.08.2015 ahe
+Die Dialoge für den Datenimport sind nun deutlich grösser.
+Ebenso die Listen der Tabellen in denen man nun sofort auch längere Tabellennamen ohne Scrolling sehen kann.
+Die Tabellennamen werden nun ausserdem sortiert dargestellt.
+
+05.08.2015 ahe
+Drag and Drop von Verknüpfungen auf Variantenartikel:
+Problem behoben, das dazu führte, dass die Varianten aus dem Shop gelöscht und ohne Datenbankneuanlage nicht wieder eingefügt wurden.
+
+10.08.2015 ahe
+- Wiederherstellung Fenstergrösse: Es werden nun auch mehrere Monitore unterstützt
+- Wiederherstellung Fenstergrösse: Styles des Fensters werden wiederhergestellt (u.a. Vollbildanzeige)
+- (NUR INTERN) Shopscripte: Im Liveviewbetrieb bleiben nun alle Kommentare und Leerzeichen erhalten
+
+25.8.2015 hop
+Neue Funktion ssp::get_wkanzahl()  . Arbeitet wie __wkanzahl__, kann also Anzahl Positionen oder Anzahl Artikel ausgeben.
+
+=============================================================================================
+Freigegeben als 3.06.07a 27.08.15 (interne Freigabe)
+=============================================================================================
+
+18.9.2015 hop
+Modulinstallation: Module mit Modulbeschreiung v1 wurden nicht mehr ins richtige Verzeichnis installiert.
+
+21.9.2015 hop
+CPreviewFileDlg wurde an zwei Stellen falsch verwendet. Es wurde kein Path berücksichtigt.
+Die Datei konnte nur direkt im Projektordner geöffnet werden.
+
+23.10.2015 ahe
+Perl aktualisiert auf Version 5.20.3.1 / 32bit
+
+26.10.2015 ahe
+STDOUT Zeichensatz in iboshop.cgi explizit auf Windows-Zeichensatz gesetzt.
+
+29.10.2015 ahe
+STDOUT Encoding auf iso-8859-1 geändert
+
+03.11.2015 ahe
+Perl: Neue Module hinzugefügt, die nötig sind, um per LWP https URLs abrufen zu können.
+
+04.11.2015 ahe
+Neues Callback::myreadCatalog_skipItems
+Mithilfe dieses Callbacks kann das Einlesen der Artikel einer Seite unterbunden werden.
+Hilfreich zb für Filterseiten bei denen alle Artikel auf einer Seite liegen, aber die komplette Ausgabe von eigenen Scripten realisiert wird.
+In diesem Fall ist das Einlesen hier unnötig und kostet teilweise sehr viel Zeit bei mehreren 1000 Artikeln auf der Seite.
+
+11.11.2015 ahe
+Neues Callback modify_currency($g_currencyid, \@currency)
+Mithilfe dieses Callbacks kann zb der Währungsumrechnungskurs per Script gesetzt werden.
+
+13.11.2015 ahe
+- Korrigiert: Static Builder MRW - Artikel - Der Static Builder MRW verwendet nicht die Subkatalog-Texte für die Vergabe der Artikel Dateinamen, sondern den Titel aus dem Hauptkatalog.
+- Korrigiert: Static Builder MRW - Wenn man die Option "nur eine Detailseite erzeugen" aktiviert hat, kann es passieren, dass URLs doppelt vergeben werden (einmal für Seiten und einmal für Artikel).
+
+20.11.2015 ahe
+- Artikelbild im WC anzeigen (http://ticket.ibois.de/redmine/issues/479)
+
+3.12.2015 hop
+Alle Zeichen >= 128 werden in CUtil::htmlconv in HTML Entities umgewandelt 
+
+=============================================================================================
+Freigegeben als 3.07.01 3.12.15 
+=============================================================================================
+
+
+07.12.2015 ahe
+Korrigiert: Static Builder MRW - Artikel - Feld idescription wird nur verwendet wenn es auch wirklich existiert
+
+08.12.2015 ahe
+Alle Entities durch ihre numerische Darstellung ersetzt.
+
+09.12.2015 ahe
+Korrigiert: XZAHLARTEX wurde ignoriert wenn man Callback::exclude_zahlart benutzte. Nun werden beide Bedingungen zusammengeführt.
+
+10.12.2015 ahe
+Modulinstallation: Module mit Modulbeschreibung v1 wurden nicht mehr ins richtige Verzeichnis installiert.
+
+03.02.2016 ahe
+Absturz / Endlosschleife behoben bei Dateien im alten Format, bei denen vor der Moduldefinition ein Kommentar inkl. Umlaut auftaucht
+
+
+=============================================================================================
+Freigegeben als 3.07.02 5.01.16 
+=============================================================================================
+
+07.03.2016 ahe
+Währungsformat: Hochkomma (') kann als Tausendertrennzeichen verwendet werden.
+
+14.03.2016 ahe
+Escaping erweitert (Comboboxen mit benutzerdef. Kundenfeldern)
+
+01.04.2016 ahe
+- Neues Callback zur Modifizierung der Ausgabe von __zahlartradio__ 
+    $outItem = &Callback::override_zahlartradio_item(
+        html => $outItem,
+        pZahlart => $pZahlart,
+        bIsChecked => ($gzahlungsart_selected == $pZahlart->{id}),
+    );
+- Projektkonfiguration (iboshop) auf die neuen Perl-Verzeichnisse umgestellt
+
+
+12.04.2016 Kundenindividuelle Preise (KIP) werden jetzt auch im Workcenter unterstützt.
+Neben diesen angepassten Preisen gibt es eine Artikeleigenschaft, nur sichtbar für
+diesen Kunden. Hiermit kann man bestimmte Artikel nur für bestimmte Kunden sichtbar machen.
+In der Datei stdall.ipl ist hierfür eine Callbackfunktion notwendig.
+Für nähere Details bitte in den Hifstexten nachschauen.
+
+
+12.04.2016 Neues Schema 177: Die Objekte für die Tabelle KIP wurden ins Workcenter integriert.
+Man kann jetzt KIP Objekte anlegen/editieren und replizieren. Damit keine
+anderweitig genutzte KIP-Tabelle überschrieben wird, ist die Replizierung für
+die KIP-Tabelle nach einem Upgrade auf dieses Schema zunächst deaktiviert.  
+
+04.05.2016 ahe
+- In der Lieferzonenliste werden jetzt ID und Name auusgegeben
+- Problem mit der .ilk Datei behoben.
+  Bisher war es so, dass die Sperre aufgehoben wurde, wenn man das bereits gesperrte Projekt ein 2. Mal auf demselben Rechner aufgerufen hat.
+  Jetzt wird die Sperre nur noch von dem SP-Prozess aufgehoben, der die Sperre auch gesetzt hat.
+
+09.05.2016 ahe
+- URL für die PayPal Verifikation angepasst. Es werden jetzt die neuen URLs ipnpb.paypal.com und ipnpb.sandbox.paypal.com verwendet.
+  Siehe auch: https://www.paypal-knowledge.com/infocenter/index?page=content&id=FAQ1916&expand=true&locale=en_US
+  
+17.05.2016 ahe
+- Bildverarbeitung: Wenn im Feld für das Quellbild ein Text mit weniger als 3 Zeichen (zb ein -) eingetragen / importiert wird, werden alle Zielfelder gelöscht.
+  D.h., falls vorher durch die Bildverarbeitung schon Bilder generiert und eingetragen werden, so werden diese wieder ausgetragen.
+  
+18.05.2016 ahe
+- Beim Veröffentlichen des Shops werden nun alle Dateien mit Textlänge < 3 Zeichen ignoriert
+
+24.05.2016 hop
+- Import für die KIP Tabelle mit /AutoImportKip
+
+24.05.2016 hop
+- Die Eigenschaften eines KIP Eintrages können jetzt festgepinnt werden.
+Somit kann der Kunde un der Artikel selektiert und in das jeweilige Feld übernommen werden.
+
+27.06.2016 ahe
+- In der spilot.ini werden beim Schliessen des Workcenters die Fensterdaten (Position, Grösse, Styles) gespeichert.
+  Wenn das Fenster minimiert ist, dürfen die Fensterdaten allerdings nicht gespeichert werden.
+  Andernfalls tritt ein Fehler beim erneuten Öffnen des Workcenters auf.
+
+28.07.2016 hop 
+Suche nach Sonderzeichen (z.b. franz) korrigiert
+
+28.07.2016 hop 
+Zahlungsart Paydirekt implementiert
+
+28.07.2016 hop 
+Logausgaben für SaticBuilder ModRewrite entfernt
+(führte offenbar auf Windowsserver zu Bufferüberlauf)
+
+28.07.2016 hop 
+Punkt und doppelter Zeilenumbruch am Ende von Mails entfernt.
+(offenbar nicht mehr notwendig)
+
+28.07.2016 hop 
+Prüfung der notwendigen Formularwerte bei der Vergabe eines generierten Passwords.
+Falls ein Wert fehlt, wird kein Passwort generiert.
+
+28.07.2016 hop 
+Der Assistent für "neues Shopprojekt" wird derzeit überarbeitet für Version 4.0 und ist nicht nutzbar.
+
+=============================================================================================
+Freigegeben als 3.08.01 28.07.16 
+=============================================================================================
+
+23.08.2016 ahe
+- (INTERN) $dbh->{'LongReadLen'} = 65530 wird jetzt in Ibostatic gesetzt, sodass (unsichtbare) Fehler wegen abgeschnittener Daten der Vergangenheit angehören sollten.
+- (INTERN) StaticBuilder MRW: Unter Umständen konnte versucht werden NULL als ITEMID in die DB zu schreiben. Das wird jetzt verhindert.
+
+29.8.2016 hop 
+Bein Änderung des Passwords im Kundenkonto kann jetzt das Feld pre_pass definiert werden, es muss das alte Passwort enthalten.
+
+29.8.2016 hop 
+Bei Anmeldung kann jetzt eine Checkbox für angemeldet bleiben verwendet werden.
+Wenn das hidden Input enable_stay_logged einen Wert hat.
+Wird mit der Checkbox stay_logged die Variable $my_ivalue{'NOCOOKIE'} gesetzt/rückgesetzt. 
+
+12.09.2016 ahe
+- (INTERN) Bei Bestellung mit Registrierung im alternative Bestellprozess wurde geprüft, ob die angegebene Email schon einmal verwendet wurde.
+  Dabei wurde allerdings die Funktion isuserallowed verwendet, bei der das Ergebnis vom benutzerdef. Feld NOCOOKIE abhängt.
+  Die Prüfung funktioniert so nicht zuverlässig.
+  
+  Ab jetzt wird die Funkion readUser direkt verwendet.
+
+12.09.2016 hop
+Bei der Prüfung auf die Obergrenze für gespeicherte Delete-Satements wurden CDelItmEx nicht berücksichtigt.
+Ist jetzt korrigiert.
+
+14.09.2016 ahe
+- Möglichkeit die automatische Subkatalogauswahl per Browser HTTP_ACCEPT_LANGUAGE zu deaktivieren.
+  Dazu muss beim betreffenden Händler ein benutzerdefiniertes Feld für Händler (NOAUTOLANG) angelegt werden mit Wert '1'.
+
+15.09.2016 hop
+Es können jetzt auch Staffelpreise als KIP-Preise benutzt werden. Staffelpreise können eingegeben und editiert werden.
+Ebenso ist jetzt der Import ala kundenindividueller Preis möglich.
+
+15.09.2016 hop
+Felder XLOGIN (letzte Anmeldung) und XCREATED (Kunde angelegt) für Kunden hinzugefügt. 
+
+16.09.2016 hop
+Fehler behoben. Benutzerdef. Felder für Seiten wurden bei neuangelegtem Subkatalog nicht übernommen.
+
+=============================================================================================
+Freigegeben als 3.08.02 16.09.16 
+=============================================================================================
+
+30.11.2016 hop
+Lieferzonen: Es kann jetzt auch der Wert bei Eigenschaften (ISO Code) benutzt werden um das Auswahlselect der Zone voreinzustellen 
+
+22.01.2017 hop
+Es kann jetzt die Variable "atype" an die URL angehängt werden ,,,,atype=100
+Ist der Wert 100, ist die Session als Angebot gekennzeichnet.
+Bei einer Bestellung werden keine Mails versendet und atype wird mit dem Wert 100
+im Log und in die DB (ORDERS) übernommen.
+Von SOAC wird dann die Bestellung als Angebot interpretiert. 
+
+30.01.2017 hop
+WorkCenter: Wenn man bei der Dateiauswahl in ein Unterverzeichnis geht, wir dieses für die nächste Dateiauswahl gemerkt.
+
+26.06.2017 hop
+Neuer Ansatz für Mehrsprachigkeit:
+Für die Mehrsprachigkeit ist language.ipl noch nutzbar. Neuere Shops sollten ibolang.pm und mytexts.pm benutzen.
+Texte werden mit lang::get() oder mit __lang::myprint()__ abgerufen. Die Sprachdateien für Systemtexte (*.isl) Dateien
+werden nicht mehr genutzt. Alle Systemtexte werden jetzt in mytexts.pm gepflegt.
+
+Wird in bestehenden Shops die language.ipl genutzt, muss man folgende Änderung durch führen.
+$mainRES existiernt nämlich nicht mehr. Der ursprüngliche Code ist auskommentiert.
+
+# Sprache ermitteln
+#our $m_lang = $main::RES{"$main::lng-TEXT000"};
+our ($fullname_dummy,$m_lang) = split(/,/,@main::SCATLANGNAME[$main::lng]);
+
+my $m_debug = 0;
+
+our $m_JSSynced = 0;
+
+sub get_lang {
+    my ($fullname_dummy,$m_lang) = split(/,/,@main::SCATLANGNAME[$main::lng]);
+    return $m_lang; #$main::RES{"$main::lng-TEXT000"};
+}
+
+
+
+26.06.2017 hop
+ShopPilot Designer
+Es können jetzt gekennzeichnete  Werte in den CSS_Dateien projektweit verändert werden.
+Das betrifft Farben, Maße und Schriftarten. Somit kann man das Design eines Shops mit wenigen
+Klicks weitgehend verändern. In den SCCS Dateien werden zu ändernde Variablen nach folgendem Muster gekennzeichnet.
+
+Vor der Variablen steht ein zweizeiliger Kommentar.
+In der ersten Zeile wird der Typ der Eigenschaft angegeben (hier color).
+In der zweiten Zeile der Name der Variablen. Beispiel:
+
+
+/*ShopPilot-css-control:color
+$brand-warning*/
+//css-description:Die Grundfarbe für Warnungen.
+$brand-warning:         #f0ad4e;
+  
+
+26.06.2017 hop
+Einen modernen Shop über die Funktion "Neu" erstellen.
+
+
+17.05.2018 hop
+Benutzerdef Felder mit Inhalt | beim Kunden wurden falsch ersetzt
+
+=============================================================================================
+Freigegeben als 4.00.01 20.02.18 
+=============================================================================================
+
+28.6.2018 hop
+Fehler bei Bearbeitung von KIP im Dialog und Import korrigiert.
+Die Konfigurationsdaten des Imports werden noch nicht serialisiert.
+
+11.7.2018 hop
+LBSAUTO bei myplacecart über ajax berücksichtigen
+
+13.07.2018 hop
+An einigen Stellen (z.B. Sortierung von Benutzern) wurde noch die alte subcatid benutzt und nicht das Array subcatids
+
+22.08.2018 hop
+Anzahl bei automatischen Gutscheinen berücksichtigt (Gutscheine die nach dem Aufruf des Shops automatisch im WK sind)
+
+31.08.2018 hop
+Beim Kommando "login" kann jetzt optional die URL einer Seite angehängt werden.
+Diese Seite wird dann nach erfolgreichen login aufgerufen.
+Die Funktion ermöglicht, dass der Benutzer auf der Seite bleibt, auf der er sich eingeloggt hat.
+
+Beispiel:
+        my $url = ssp::pageurl(0);
+        $url =~ s/$ssp::xxpath\?//;
+		<form method="post" action="$ssp::xxspath?login$url">
+
+
+31.08.2018 hop
+Seite Datenschutz bei "Shop neu" anlegen
+
+07.09.2018 hop
+In der XWGRBLISTE für benutzerdefinierten Rabatt können jetzt auch float-Werte (z.B. 16.67 Dezimalzeichen ist der Punkt) angegeben werden.
+
+14.09.2018 hop
+Access gibt bei einer Union max 256 Zeichen zurück. Deshalb werden Unions bei der OL-Version nur für MYSQL hinzugefügt.

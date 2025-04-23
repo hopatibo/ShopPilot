@@ -1,0 +1,61 @@
+<html>
+<head>
+<META HTTP-EQUIV="Content-Type" content="text/html; charset=Windows-1252">
+</head>
+<body>
+<pre>
+<table width=100% bgcolor=#CFCFE5><tr> <td> <font face=arial size=+3>
+Buildprotokoll</font></table><table width=* cellspacing=0 cellpadding=0><tr><td width=0 bgcolor=#EDEDF5>&nbsp;</td><td width=0 bgcolor=#FFFFFF>&nbsp;</td><td width=*><pre>
+<h3>------- Buildvorgang wurde gestartet: Projekt: SPAdmin, Konfiguration: OL2-Debug|Win32 -------</h3>
+</pre></table><table width=100% bgcolor=#DFDFE5><tr><td><font face=arial size=+2>
+Befehlszeilen</font></table><table width=* cellspacing=0 cellpadding=0><tr><td width=0 bgcolor=#EDEDF5>&nbsp;</td><td width=0 bgcolor=#FFFFFF>&nbsp;</td><td width=*><pre>Die temporäre Datei "c:\work\ep2\ep2-vc7\spadmin\OL2-Debug\RSP000011.rsp" wird erstellt. Inhalt:[/Od /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "_AFXDLL" /D "_MBCS" /FD /EHsc /RTC1 /MDd /Yc"stdafx.h" /Fp".\Debug/spadmin.pch" /Fo".\Debug/" /Fd".\Debug/" /W3 /c /ZI /TP
+".\StdAfx.cpp"]Erstellen der Befehlszeile "cl.exe @"c:\work\ep2\ep2-vc7\spadmin\OL2-Debug\RSP000011.rsp" /nologo"Die temporäre Datei "c:\work\ep2\ep2-vc7\spadmin\OL2-Debug\RSP000012.rsp" wird erstellt. Inhalt:[/Od /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "_AFXDLL" /D "_MBCS" /FD /EHsc /RTC1 /MDd /Yu"stdafx.h" /Fp".\Debug/spadmin.pch" /Fo".\Debug/" /Fd".\Debug/" /W3 /c /ZI /TP
+".\UserSheet.cpp"
+".\UserPageMain.cpp"
+".\UserPageExt.cpp"
+".\spadminView.cpp"
+".\spadminDoc.cpp"
+".\spadmin.cpp"
+".\MainFrm.cpp"
+".\HelpClass.cpp"
+".\AdmUserList.cpp"
+".\AdmUser.cpp"
+".\Admin.cpp"]Erstellen der Befehlszeile "cl.exe @"c:\work\ep2\ep2-vc7\spadmin\OL2-Debug\RSP000012.rsp" /nologo"Erstellen der Befehlszeile "rc.exe /d "_DEBUG" /d "_AFXDLL" /l 0x407 /fo"OL2-Debug/spadmin.res" ".\spadmin.rc""Die temporäre Datei "c:\work\ep2\ep2-vc7\spadmin\OL2-Debug\RSP000013.rsp" wird erstellt. Inhalt:[/OUT:".\Debug/spadmin.exe" /INCREMENTAL:NO /NOLOGO /DEBUG /PDB:".\Debug/spadmin.pdb" /SUBSYSTEM:WINDOWS /MACHINE:X86
+".\Debug\Admin.obj"
+".\Debug\AdmUser.obj"
+".\Debug\AdmUserList.obj"
+".\Debug\HelpClass.obj"
+".\Debug\MainFrm.obj"
+".\Debug\spadmin.obj"
+".\OL2-Debug\spadmin.res"
+".\Debug\spadminDoc.obj"
+".\Debug\spadminView.obj"
+".\Debug\StdAfx.obj"
+".\Debug\UserPageExt.obj"
+".\Debug\UserPageMain.obj"
+".\Debug\UserSheet.obj"]Erstellen der Befehlszeile "link.exe @"c:\work\ep2\ep2-vc7\spadmin\OL2-Debug\RSP000013.rsp""</pre></table><table width=100% bgcolor=#DFDFE5><tr><td><font face=arial size=+2>
+Ausgabefenster</font></table><table width=* cellspacing=0 cellpadding=0><tr><td width=0 bgcolor=#EDEDF5>&nbsp;</td><td width=0 bgcolor=#FFFFFF>&nbsp;</td><td width=*><pre>Kompilieren...
+StdAfx.cpp
+ WINVER not defined. Defaulting to 0x0501 (Windows XP and Windows .NET Server)
+Kompilieren...
+UserSheet.cpp
+UserPageMain.cpp
+UserPageExt.cpp
+spadminView.cpp
+spadminDoc.cpp
+spadmin.cpp
+c:\work\ep2\ep2-vc7\spadmin\spadmin.cpp(60) : warning C4996: 'CWinApp::Enable3dControls' wurde als veraltet deklariert
+        c:\Programme\Microsoft Visual Studio .NET 2003\Vc7\atlmfc\include\afxwin.h(4369): Siehe Deklaration von 'CWinApp::Enable3dControls'
+MainFrm.cpp
+HelpClass.cpp
+AdmUserList.cpp
+AdmUser.cpp
+Admin.cpp
+Code wird generiert...
+Ressourcen werden kompiliert...
+Verknüpfen...
+LINK : warning LNK4075: '/EDITANDCONTINUE' wird auf Grund der Angabe von '/INCREMENTAL:NO' ignoriert
+</pre></table><table width=100% bgcolor=#DFDFE5><tr><td><font face=arial size=+2>
+Ergebnisse</font></table><table width=* cellspacing=0 cellpadding=0><tr><td width=0 bgcolor=#EDEDF5>&nbsp;</td><td width=0 bgcolor=#FFFFFF>&nbsp;</td><td width=*><pre>
+Das Build-Protokoll wurde unter "file://c:\work\ep2\ep2-vc7\spadmin\OL2-Debug\BuildLog.htm" gespeichert.SPAdmin - 0 Fehler, 2 Warnung(en)</pre></table><table   width=100% height=20 bgcolor=#CFCFE5><tr><td><font face=arial size=+2>
+</font></table></body></html>

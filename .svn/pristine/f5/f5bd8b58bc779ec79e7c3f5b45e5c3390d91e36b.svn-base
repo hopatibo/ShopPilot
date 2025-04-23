@@ -1,0 +1,2038 @@
+// StatObj.cpp: Implementierung der Klasse CStatObj.
+//
+//////////////////////////////////////////////////////////////////////
+
+#include "stdafx.h"
+#include "istool.h"
+#include "istooldoc.h"
+#include "Util.h"
+#include "DatenLadenDlg.h"
+#include "CatObj.h"
+#include "StatObj.h"
+#include "previewFileDlg.h"
+#include "catattrib.h"
+#include "FtpUtils.h"
+#include "db.h"
+#include "SQLtoDataObj.h"
+
+#ifdef _DEBUG
+#undef THIS_FILE
+static char THIS_FILE[]=__FILE__;
+#define new DEBUG_NEW
+#endif
+
+#include "shop.h"
+#include "progdlg.h"
+
+//////////////////////////////////////////////////////////////////////
+//  CStatItemList
+//////////////////////////////////////////////////////////////////////
+
+IMPLEMENT_SERIAL( CStatItemList, CObject, VERSIONABLE_SCHEMA | SCHEMA)
+
+CStatItemList::CStatItemList()
+{
+	maxentries = 0;
+	usedatabase = false;
+	m_pdb = NULL;
+	Tablename = SHOPLOG;
+}
+
+BOOL CStatItemList::MsgBoxCount = 0;
+
+
+CStatItemList::~CStatItemList()
+{
+}
+
+//Alle Items in DB schreiben
+void CStatItemList::CopyItemsToDB(CDatabase *pdb) {
+	POSITION i = GetHeadPosition();
+	while (i) {
+		CStatItem* si = GetAt(i);
+		if (!AddNewItem(si,pdb,false)) break;
+		GetNext(i);
+	}
+}
+
+// Bei Update = True wird der interne Buffer gefüllt
+BOOL CStatItemList::AddNewItem(CStatItem *si, CDatabase *pdb, BOOL update) {
+	if (update) CObList::AddHead(si);
+	if (pdb) {
+		CString SqlStmt;
+		__time64_t t = si->rtime.GetTime();
+		CString rtime; rtime.Format("%ld",t); // in Sekunden
+
+		CIstoolDoc* pdoc = ((CIstoolApp*) AfxGetApp())->GetDocument();
+		CString prefix = CUtil::GetTablePrefix(pdoc);
+
+		SqlStmt = "INSERT INTO " + prefix + SHOPLOG +
+		(CString)" (REQUEST ,SESSIONID,\
+PRODUCTID , CLIENT, BROWSER, TYPE,\
+RTIME, ATIME, HAENDLERID, KUNDENNR, WKPRODSUM, ADSOURCE ) VALUES ("
+		+ (CString)"'" + si->request + "',"
+		+ (CString)"'" + si->sessionid + "',"
+		+ (CString)"'" + si->productid + "',"
+		+ (CString)"'" + CUtil::ConvDB(si->client) + "',"
+		+ (CString)"'" + CUtil::ConvDB(si->browser) + "',"
+		+ (CString)"'" + si->type + "',"
+			 		   + rtime + ","
+		+ (CString)"'" + si->rtime.Format("%X %x") + "',"
+		+ (CString)"'" + si->haendlerid + "',"
+		+ (CString)"'" + si->kundennr + "',"
+		+ (CString)"'" + si->wkprodsum + "',"
+		+ (CString)"'" + si->adsource + "')";
+
+		try
+		{
+			((CDb*) pdb)->ExecuteSQL(SqlStmt,TRUE);
+		}
+		catch(CDBException *e)
+		{
+			if (IDOK != pdoc->m_shop.myMsgBox(e->m_strError + "\r\n" + e->m_strStateNativeOrigin + "\r\n", MB_OKCANCEL, MsgBoxCount)) {
+				return FALSE;
+			}
+			++MsgBoxCount;
+		}
+	}
+	if (update)
+		while ((CObList::GetCount() > maxentries) && (maxentries > 0))
+			delete  (CObList::RemoveTail());
+
+	return TRUE;
+}
+ 
+int CStatItemList::Analyse(  CObList &adconvlist,
+							 int &show,
+							 int &showd,
+							 int &placecart,
+							 int &delcart,
+							 int &chgzone,
+							 int &chgzahl,
+							 int &showidfr,
+							 int &showidfrpre,
+							 int &order,
+							 int &odersum,
+							 int &placecartsum)
+{
+    int count = 0;
+	// von hinten nach vorne
+	POSITION p = GetTailPosition();
+	while (p ) {
+		CStatItem* si = GetAt(p);
+		++count;
+		if (si->request.Find("showd") == 0) ++showd;
+		else
+		if (si->request.Find("showidfrpre") == 0) ++showidfrpre;
+		else
+		if (si->request.Find("showidfr") == 0) ++showidfr;
+		else
+		if (si->request.Find("show") == 0) ++show;
+		else
+		if (si->request.Find("placecart") == 0) ++placecart;
+		else
+		if (si->request.Find("chgzone") == 0) ++chgzone;
+		else
+		if (si->request.Find("chgzahl") == 0) ++chgzahl;
+		else
+		if (si->request.Find("order") == 0) ++order;
+
+		if (si->adsource.GetLength()) {
+			BOOL found = false;
+			POSITION pos = adconvlist.GetHeadPosition();
+			while(pos) {
+				ASConversion *as = 	(ASConversion*) adconvlist.GetAt(pos);
+				if ((as->Name ==  si->adsource) && (si->sessionid == as->Session)) {
+					found = true;
+					++as->PageCount;
+					if (si->request.Find("order") == 0) {
+						++as->OrderCount;
+						as->Amount += (float) atof(si->wkprodsum);
+					}
+					break;
+				}
+				adconvlist.GetNext(pos);
+			}
+			if (!found) {
+				ASConversion *as = new ASConversion; 
+				as->Name = si->adsource;
+				as->Session = si->sessionid;
+				as->contact = si->rtime;
+				++as->PageCount;
+				adconvlist.AddTail(as);
+			}
+		}
+
+		GetPrev(p);
+	}
+	return count;
+}
+
+
+void CStatItemList::Serialize( CArchive& ar )
+{
+	if( ar.IsStoring() )
+	{
+		ar << ConnectStr;
+		ar << Tablename;
+		ar << maxentries;
+		ar << usedatabase;
+
+		ar << GetCount();
+		POSITION pos = GetHeadPosition();
+		while (pos) {
+			CStatItem* p = GetAt(pos);
+			p->Serialize(ar);
+			GetNext(pos);
+		}
+		ar << ignorebrowser;
+		ar << ignorehosts;
+	}
+	else
+	{
+		int nVersion = ar.GetObjectSchema();
+		int k = DOCVER;
+		if (nVersion != -1) DOCVER = nVersion;
+
+		if (DOCVER >= 145 ) {
+			ar >> ConnectStr;
+			ar >> Tablename;
+			ar >> maxentries;
+			ar >> usedatabase;
+		} else {
+			maxentries = 0;
+			usedatabase = false;
+			Tablename = SHOPLOG;
+			ConnectStr ="";
+		}
+
+		if (DOCVER < 153) {
+			// Alte Datenstruktur einlesen und in die aktuelle überführen
+			CTypedPtrList<CObList, CStatItem*> l;
+			l.Serialize(ar);
+			POSITION pos = l.GetHeadPosition();
+			while (pos) {
+				CStatItem* p = l.GetAt(pos);
+				AddTail(p);
+				l.GetNext(pos);
+			}
+		} else {
+			int count = 0;
+			ar >> count;
+			for (int i = 0; i < count; i++) {
+				CStatItem* p = new CStatItem;
+				p->Serialize(ar);
+				AddTail(p);
+			}
+		}
+		if (DOCVER >= 155 ) {
+			ar >> ignorebrowser;
+			ar >> ignorehosts;
+		}
+	}
+	//CObList::Serialize(ar);
+}
+
+//////////////////////////////////////////////////////////////////////
+//  CStatObj
+//////////////////////////////////////////////////////////////////////
+IMPLEMENT_SERIAL( CStatObj, CObject, VERSIONABLE_SCHEMA | SCHEMA)
+
+CStatObj::CStatObj()
+{
+}
+
+
+CStatObj::~CStatObj()
+{
+	POSITION i = mysitems.GetHeadPosition();
+	while (i) {
+		CStatItem* si = mysitems.GetAt(i);
+		delete si;
+		mysitems.GetNext(i);
+	}
+	mysitems.RemoveAll();
+
+	i = myorders.GetHeadPosition();
+	while (i) {
+		COrderItem* oi = myorders.GetAt(i);
+		delete oi;
+		myorders.GetNext(i);
+	}
+	myorders.RemoveAll();
+
+	i = mysearch.GetHeadPosition();
+	while (i) {
+		CStatSearch* oi = mysearch.GetAt(i);
+		delete oi;
+		mysearch.GetNext(i);
+	}
+	mysearch.RemoveAll();
+
+	while (myuser.GetCount()) delete myuser.RemoveHead();
+}
+
+void CStatObj::Serialize( CArchive& ar )
+{
+	//es gibt nur ein statobj
+	CFile* fp = ar.GetFile();
+	CString patho = fp->GetFilePath() + "o";
+	CFile* fpo = NULL;
+
+	int mode,fmode;
+
+	if (ar.IsStoring()) {
+		mode = CArchive::store;
+		fmode = CFile::modeWrite|CFile::modeCreate;
+	}
+	else {
+		mode = CArchive::load;
+		fmode = CFile::modeRead;
+	}
+
+
+	if( ar.IsStoring( ) )
+	{
+		fpo = new CFile(patho,fmode);
+		CArchive aro(fpo,mode,8192*2);
+
+
+		mysitems.Serialize(ar);
+		myorders.Serialize(aro);
+		mysearch.Serialize(ar);
+	}
+	else
+	{
+		
+		int nVersion = ar.GetObjectSchema();
+		int k = DOCVER;
+		if (nVersion != -1) DOCVER = nVersion;
+
+		mysitems.Serialize(ar);
+
+		if (DOCVER <= 144 )
+			myorders.Serialize(ar);
+		else {
+			fpo = new CFile(patho,fmode);
+			CArchive aro(fpo,mode,8192*2);
+			myorders.Serialize(aro);
+			if (DOCVER < 150 ) { // Bestellnr. eintragen
+				POSITION k = myorders.GetTailPosition();
+				int cnt = 1;
+				while (k) {
+ 					COrderItem* oi = myorders.GetAt(k);
+					oi->m_iOrderNr = ++cnt;
+					myorders.GetPrev(k);
+				}
+			}
+		}
+
+		mysearch.Serialize(ar);
+	
+		//myusers aufbauen (hier Besucher)
+		POSITION p = mysitems.GetTailPosition();
+		CStatItem* si;
+		while (p) {
+			si = (CStatItem*) mysitems.GetAt(p);
+			ScanStatsItem(si);
+			mysitems.GetPrev(p);
+		}
+	}
+	if (fpo) delete fpo;
+}
+
+// falls Session schon vorhanden CStatUser aktualisieren
+void CStatObj::ScanStatsItem(CStatItem* si) {
+	if (!si->sessionid.IsEmpty()) {
+		POSITION p = myuser.GetHeadPosition();
+		CTimeSpan dt(0);
+		int userfound = 0;
+		// nicht weiter als 30 Min zurück
+		while (p && (dt.GetTotalMinutes() < 30)) {
+			CStatUser *pp = myuser.GetAt(p);
+			dt = si->rtime - pp->rtime;
+			if (dt.GetTotalMinutes() < 30) {
+				if (si->sessionid == pp->sessionid) { // user gefunden
+					pp->sessionlength = (int) dt.GetTotalMinutes() + 1;
+					if ((si->request).Left(strlen("order")) == "order") ++pp->ordercnt;
+					if ((si->request).Left(strlen("placecart")) == "placecart") ++pp->incartcnt;
+					userfound = 1;
+					break;
+				}
+			}
+			myuser.GetNext(p);
+		}
+		if (!userfound) {
+			CStatUser *pu = new CStatUser(si->client,si->browser,si->sessionid,0,si->rtime,si->haendlerid,si->kundennr);
+			if ((si->request).Left(strlen("placecart")) == "placecart")	++pu->incartcnt;
+			if ((si->request).Left(strlen("order")) == "order") ++pu->ordercnt; // kann eigentlich nicht vorkommen
+			myuser.AddHead(pu);
+		}
+	}
+}
+
+
+BOOL CStatObj::Create(CIstoolDoc * pd)
+{
+	pdoc = pd;
+	CProgressDlg dlg(IDS_PRG_READFILES);
+	CShop *ps = &(pd->m_shop);
+	DatenLadenDlg dl_dlg;
+	CString uploadpath;
+	//lokale Datei
+	m_statfile = ps->m_Catalog +"\\temp-shoplog.txt";
+	int size;
+
+	if (ps->m_destin) { // FTP Einrichten
+		CString strServerName;
+		CString strObject;
+		INTERNET_PORT nPort;
+		DWORD dwServiceType;
+		if (ps->m_ftpserver.IsEmpty()) {
+				pdoc->m_shop.myMsgBox("kein FTP-Server angegeben", MB_OK);
+				return FALSE;
+		}
+		if (!AfxParseURL(ps->m_ftpserver, dwServiceType, strServerName, strObject, nPort))
+		{
+			// try adding the "ftp://" protocol
+			CString strFtpURL = _T("ftp://");
+			strFtpURL += ps->m_ftpserver;
+			if (!AfxParseURL(strFtpURL, dwServiceType, strServerName, strObject, nPort)) {	
+				pdoc->m_shop.myMsgBox("ungültige URL (FTP-Server)", MB_OK);
+				return FALSE;
+			}
+		}
+		if ((dwServiceType == INTERNET_SERVICE_FTP) && !strServerName.IsEmpty())
+		{
+			// Anzahl Zeilen lesen
+			if ((size = logdown("2",dl_dlg.m_zeilen)) < 0) return FALSE;
+
+			int result;
+			int zeilen = atoi(dl_dlg.m_zeilen);
+
+			if (!ps->auto_download) { //manuell
+				if (dl_dlg.DoModal()!=IDOK) return FALSE;
+				result = dl_dlg.result;
+			} else { // automatisch
+				if (zeilen >= ps->auto_download_lines)
+					result = 1; //umkopieren
+				else
+					result = 2; //aus logdatei
+			}
+			dlg.Create();  //progress Dialog
+
+			CString uploadroot;
+			uploadroot = ps->m_ftpwwwroot + "/" + ps->CgiOnServer;
+
+			if (result == 1) {
+				uploadpath = uploadroot + "/temp-shoplog.txt";
+				if ((size = logdown("1",dl_dlg.m_zeilen)) < 0)
+				  return FALSE;
+			}
+			if (result == 2) {
+				uploadpath = uploadroot + "/shoplog.txt";
+			}
+			if (result == 3) {
+				uploadpath = uploadroot + "/temp-shoplog.txt";
+			}
+
+			try
+			{
+				InetSession = new CInternetSession();;
+				myftpc = InetSession->GetFtpConnection(strServerName,
+						  ps->m_username,ps->decrypt(ps->m_password),nPort,ps->ftp_passive);
+								
+				CFtpUtils::SetOptions(InetSession);
+
+			}
+			catch (CInternetException* pEx)	{
+				CString nr;
+				nr.Format("Windows-Fehlernummer: %d",pEx->m_dwError);
+				pdoc->m_shop.myMsgBox("keine Verbindung möglich \n" + nr, MB_OK);
+				return FALSE;
+			}
+		} else {
+			pdoc->m_shop.myMsgBox("ungültige URL (FTP-Server)", MB_OK);
+			return FALSE;
+		}
+		dlg.StepIt();
+	}
+	if (ps->m_destin) { // FTP Kopieren
+		DWORD ttype = FTP_TRANSFER_TYPE_ASCII;
+		DWORD access = GENERIC_READ;
+		char* buffer;
+		BOOL ERR_CLR = FALSE;
+		try
+		{
+    		CInternetFile* ifile = myftpc->OpenFile(uploadpath, access,ttype);
+			dlg.StepIt();
+			CFile* fw = new CFile(m_statfile,CFile::modeCreate | CFile::modeWrite);
+			// int l= ifile->GetLength();
+
+			int steps = size/8 + 1;
+			int rbytes;
+
+			buffer = new char[size/8 + 1024];
+			do {  
+				rbytes = ifile->Read(buffer,steps);
+				fw->Write(buffer,rbytes);
+				dlg.StepIt();
+			} 
+			while ( rbytes == steps);
+
+			ifile->Close();
+			fw->Close();
+			delete fw;
+
+		} catch (CInternetException* ei)	{
+			CString nr;
+			nr.Format("Windows-Fehlernummer: %d",ei->m_dwError);
+			pdoc->m_shop.myMsgBox("Datei kann nicht übertragen werden:\n" +
+			uploadpath + " " + nr, MB_ICONEXCLAMATION);
+			ERR_CLR = TRUE;
+		}
+		catch ( CFileException* ef )
+		{
+			CString err = "";
+			err.Format("%d", ef->m_cause);
+			pdoc->m_shop.myMsgBox("Konnte Logfile nicht schreiben\n " +
+				m_statfile + "\n" + err, MB_ICONEXCLAMATION);
+			ERR_CLR = TRUE;
+		}
+
+		delete myftpc;
+		InetSession->Close();
+		delete InetSession;
+		delete buffer;
+		if (ERR_CLR) return FALSE; // bei Fehler beenden 
+
+	} else  {// bei lokalem Server nur kopieren (nicht aufrufbar!)
+/*            CString dest = ps->m_LocalWeb + "\\" + ps->CatalogOnServer;
+			if (ps->m_LocalWeb.IsEmpty()) {
+ 				pdoc->m_shop.myMsgBox("Es ist kein Verzeichnis für den lokalen Web-Server angegeben (unter Erstellen|Optionen).\nLegen Sie das Shop-Verzeichnis und das CGI-BIN-Verzeichnis lokal an.\nSiehe auch Hilfe zu \"Web Server einrichten\" und \"Shop generieren\".",
+				MB_ICONEXCLAMATION);
+				return FALSE;
+			}
+			CString s1 = ps->m_LocalWeb + "\\" + ps->LocCgiOnServer + "\\shoplog.txt";
+			if(!CopyFile(s1,m_statfile, FALSE)) {
+	 			pdoc->m_shop.myMsgBox("Datei kann nicht kopiert werden:\n" +
+				dest,MB_ICONEXCLAMATION);
+				return FALSE;
+			}
+*/
+	}
+	// logfile einlesen
+	if (!ps->m_destin) { // Offline per ALT F5
+		CopyFile( ps->m_Catalog + "\\shoplog.txt", m_statfile,FALSE);
+	}
+		try {
+			CStdioFile* fr = new CStdioFile(m_statfile,	CFile::modeRead | CFile::typeText );
+			CStatItem* x;
+			COrderItem* y;
+			CStatSearch *z;
+			CUserData *u;
+			CString l;
+			int cntnew = 0;
+			int neworders = 0;
+			int newusers = 0;
+			int chgusers = 0;
+			int sqlstmnts = 0;
+
+
+			// newone zurücksetzen
+			POSITION p = myorders.GetHeadPosition();
+			while (p) {
+				COrderItem *o = myorders.GetAt(p);
+				o->newone = 0;
+				myorders.GetNext(p);
+			}
+			// try to connect Database
+			if (mysitems.ConnectStr.GetLength() && mysitems.usedatabase) {
+				if (!mysitems.m_pdb)
+					mysitems.m_pdb = new CDatabase();
+				if (mysitems.m_pdb->IsOpen())
+					mysitems.m_pdb->Close();
+				mysitems.m_pdb->Open(mysitems.ConnectStr);
+			}
+
+			while (fr->ReadString(l)) {
+				if ((l.GetLength() > 1) && (l[1] == ',')) {
+					if ((l[0] == 'I') || (l[0] == 'X'))
+					{ //Bestellung unverschlüsselt/verschlüsselt
+						y = new COrderItem(TRUE);
+						y->m_tempobject = TRUE;
+						if (y->Create(l,pd)) {
+							if ((myorders.IsEmpty())
+								|| (y->IsNewer(myorders.GetHead())) ) {
+								++neworders;
+								y->m_tempobject = FALSE;
+								myorders.AddHead(y);
+							} else delete y;
+						} else 	delete y;
+					} else if (l[0] == 'R') { // Statistik
+ 						x = new CStatItem();
+  	 					if (x->Create(l))
+							if ((mysitems.IsEmpty()) || (x->IsNewer(mysitems.GetHead())) ) {
+								ScanStatsItem(x);
+								++cntnew;
+								if (!mysitems.AddNewItem(x,mysitems.m_pdb,true)) {
+									mysitems.m_pdb = NULL; //nicht mehr in DB schreiben
+								};
+							}
+							else
+								delete x;
+						else
+							delete x;
+					} else if (l[0] == 'S') { // Searchwords
+						z = new CStatSearch();
+	 					if (z->Create(l))
+							if ((mysearch.IsEmpty()) || (z->IsNewer(mysearch.GetHead())) ) {
+								++cntnew;
+								mysearch.AddHead(z);
+							}
+							else
+								delete z;
+						else
+							delete z;
+					} else if (l[0] == 'J') {  // Benutzeranmeldung
+						u = new CUserData();
+	 					if (u->CreateOnline(l))
+							if ((pd->myuserlist.IsEmpty()) || (u->IsNewerOnline(pd->myuserlist)) ) {
+								++newusers;
+								pd->myuserlist.AddHead(u);
+							}
+					/* sre (17.03.2003)
+					   Da der Destruktor die Kundennummer in eine "zu löschen" Liste einträgt
+					   würde beim nächsten Hochladen der Kunde online gelöscht.
+					   An dieser Stelle ist das aber gar nicht gewünscht, sondern es
+					   soll nur Speicherplatz freigegeben werden.
+					   Mit dem Ausblenden von 'delete' wird der Speicher nicht mehr
+					   freigegen, das sollte aber kein Problem sein.
+							else
+								delete u;
+						else
+							delete u;
+					*/
+					} else if (l[0] == 'K') {  // Änderung Benutzerdaten
+						CUserData::UpdateUserOnline(l,pd->myuserlist);
+						++chgusers;
+					}
+					else if ((l[0] == 'Q') || (l[0] == 'L'))
+					{ //SQL unverschlüsselt/verschlüsselt
+						SQLtoDataObj sdo(pdoc);
+						if (sdo.Create(l))
+							++sqlstmnts;
+					}
+				}
+			}
+			fr->Close();
+			CString cnt;
+			cnt.Format("%d neue Aufträge hinzugefügt\n%d neue Zeilen hinzugefügt\n\
+%d neue Benutzeranmeldungen\n%d Änderung der Benutzerdaten\n%d Direkte SQL Statements\n",
+neworders, cntnew, newusers, chgusers, sqlstmnts);
+ 			pdoc->m_shop.myMsgBox(cnt,MB_ICONINFORMATION);
+		}
+		catch ( CFileException* e )
+		{
+			pdoc->m_shop.myMsgBox("Konnte Logfile nicht lesen\n" + e->m_cause,MB_ICONEXCLAMATION);
+			return FALSE;
+		}
+//	}
+	return TRUE;
+}
+
+CString CStatObj::GetTimeSpan()
+{
+	CString TimeSpan;
+	if (!mysitems.IsEmpty()) {
+		TimeSpan += mysitems.GetTail()->rtime.Format("%d.%m.%y") + "-" + 
+					mysitems.GetHead()->rtime.Format("%d.%m.%y");
+	} else TimeSpan ="(keine Einträge)";
+	return TimeSpan;
+}
+
+
+int CStatObj::logdown(CString code,CString &lines)
+{
+	CWaitCursor cursor;	// this will automatically display a wait cursor
+	CString bytes;
+	CString doc;
+	try
+	{
+		InetSession = new CInternetSession();
+		CString key;
+		key.Format("%d",CUtil::GetOldLicenseKey(pdoc->m_shop.WebServer,pdoc->m_shop.LicenseKey)/31917);
+		if (pdoc->m_shop.CgiOnSrvAlias.IsEmpty()) {
+			doc = pdoc->m_shop.WebServer + "/"
+				+ pdoc->m_shop.CgiOnServer + "/" + CC_iboshop + "?logdown,"
+				+ key + "," + code;
+		} else {
+			doc = pdoc->m_shop.WebServer + "/"
+				+ pdoc->m_shop.CgiOnSrvAlias + "/" + CC_iboshop + "?logdown,"
+				+ key + "," + code;
+		}
+		CStdioFile *f = InetSession->OpenURL(doc);
+		char buffer[1000];
+		int rbytes = f->Read(buffer,500);
+		CString cbuf(buffer,rbytes);
+		int pos = 0;
+		CString x1 = CUtil::GetToken(cbuf,";",pos); //dummy
+		lines = CUtil::GetToken(cbuf,";",pos);
+		bytes = CUtil::GetToken(cbuf,";",pos);
+	}
+	catch (CInternetException* pEx)	{
+		CString nr;
+		nr.Format("Windows-Fehlernummer: %d",pEx->m_dwError);
+		pdoc->m_shop.myMsgBox(doc + "\nKann iboshop nicht erreichen\n" + nr, MB_OK);
+		return -1;
+	}
+	InetSession->Close();
+	delete InetSession;
+	return atoi(bytes);
+}
+// Kurzschreibung
+#define QE(A) CUtil::QuoteExport(A)
+
+void CStatObj::ExportAuftrag(CIstoolDoc * pd)
+{
+	CString FileName;
+	BOOL newonly;
+	pdoc = pd;
+
+
+	if (! pd->m_shop.m_exp_csv) {
+		char *filter ="Auftrag-Logfile (*.txt)|*.txt|Alle Dateien (*.*)|*.*||";
+		CPreviewFileDlg fd(FALSE,NULL,NULL,
+			OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST ,filter);
+
+		fd.m_ofn.lpstrTitle = "Aufträge exportieren";
+		if (pdoc)
+			fd.m_ofn.lpstrInitialDir = pdoc->m_shop.m_Catalog;
+		else
+			fd.m_ofn.lpstrInitialDir = "C:\\";
+		fd.m_ofn.lpstrFile = FileName.GetBuffer(_MAX_PATH);
+
+
+		fd.m_bPreview = pd->m_shop.m_exp_newonly; //default
+		if (fd.DoModal() != IDOK) return;
+		FileName = fd.GetFileName();
+		newonly = fd.m_bPreview;
+	}
+	else {
+		FileName = pd->m_shop.m_exp_csv_file;
+		newonly = pd->m_shop.m_exp_newonly;
+	}
+	CWaitCursor cursor;	// this will automatically display a wait cursor
+
+	CFile* fw = new CFile(FileName,CFile::modeCreate | CFile::modeWrite);
+
+	CString bufstr;
+	CString produkt;
+
+	// erste Zeile mit Feldnamen
+	bufstr = "primarykey,rtime,sessionid,firma,anrede,name,vorname,LKZ,PLZ,ort,strasse,";
+	bufstr +="email,fax,tel,BLZ,konto,type,zahlung,zusatz,browser,client,";
+	bufstr +="kundennr,haendlerid,subkatalog";
+
+	POSITION b = CUserData::extra_attrib_name.GetHeadPosition();
+	while (b) {
+		CCatAttribName *an = CUserData::extra_attrib_name.GetAt(b);
+		if (!an->name.IsEmpty() && (an->datatype < CCatAttribName::BDD_MAX)) {
+			bufstr += "," + an->name;
+		}
+		CUserData::extra_attrib_name.GetNext(b);
+	}
+	bufstr +=",productid,anzahl,preis\r\n";
+	fw->Write(bufstr.GetBuffer(1024),bufstr.GetLength());
+
+	if (!myorders.IsEmpty()) {
+		POSITION i = myorders.GetHeadPosition();
+		while (i) {
+			COrderItem* oi = myorders.GetAt(i);
+			CString pk,x;
+			// immer ausser wenn kein neuer und nur neue speichern gewählt
+			if (!((newonly) && (oi->newone == 0))) { 
+				bufstr = ",\""  +
+				oi->rtime.Format("%d.%m.%y %H:%M") + "\",\""  +
+				oi->sessionid + "\",\""  + 
+				oi->firma + "\",\""  + 
+				oi->anrede +"\",\""  + 
+				oi->name + "\",\"" + 
+				oi->vorname + "\",\"" + 
+				oi->LKZ + "\",\""  + 
+				oi->PLZ + "\",\""  + 
+				oi->ort + "\",\""  + 
+				oi->strasse + "\",\"" + 
+				oi->email   + "\",\"" + 
+				oi->fax     + "\",\"" + 
+				oi->tel     + "\",\"" + 
+				oi->BLZ     + "\",\"" + 
+				oi->konto   + "\",\"" + 
+				oi->type    + "\",\"" + 
+				oi->zahlung + "\",\"" +
+				QE(oi->zusatz)  + "\",\"" +
+				QE(oi->browser) + "\",\"" +
+				QE(oi->client)  + "\",\"" +
+				oi->kundennr + "\",\"" +
+				oi->haendlerid + "\",\"" +
+				oi->subkatalogid + "\"";
+
+				POSITION b = oi->extra_attrib_data_user.GetHeadPosition();
+				while (b) {
+					CCatAttribData *ab = oi->extra_attrib_data_user.GetAt(b);
+					bufstr += ",\"" + QE(ab->GetValue()) + "\"";
+					oi->extra_attrib_data_user.GetNext(b);
+				}
+				bufstr += ",\"";
+
+  				POSITION k = oi->mylist.GetHeadPosition();
+				int count = 1;
+				while (k) {
+					pk.Format("%x",(long) oi->rtime.GetTime());
+					x.Format("g%x",atoi(oi->sessionid));
+					pk += x;
+					x.Format("g%02d",count);
+					pk += x;
+					COrderList* ol = oi->mylist.GetAt(k);
+					produkt = ol->productid + "\",\"" + 
+							  ol->count + "\",\"" + 
+							  ol->price + "\"\r\n";
+					produkt = pk + bufstr + produkt; 
+					fw->Write(produkt.GetBuffer(1024),produkt.GetLength());
+					oi->mylist.GetNext(k);
+					++count;
+				}
+			}
+			myorders.GetNext(i);
+		}
+	}
+	fw->Close();
+
+
+	if (pd->m_shop.m_exp_xml) {
+		CString extension = "xml"; //default
+		// Dateiendung aus Bestelldatenvorlag des Standardhaendlers
+		// ermitteln.
+		POSITION p = pd->myhaendlerlist.GetHeadPosition();
+		while(p) {
+			CHaendlerData* hl = pd->myhaendlerlist.GetAt(p);
+			if (hl->standard) {
+				extension = hl->m_bestelldaten_vorl.GetExtension();
+				break;
+			}
+			pd->myhaendlerlist.GetNext(p);
+		}
+		if (!myorders.IsEmpty()) {
+			POSITION i = myorders.GetHeadPosition();
+			while (i) {
+				COrderItem* oi = myorders.GetAt(i);
+				// immer ausser wenn kein neuer und nur neue speichern gewählt
+				if (!((newonly) && (oi->newone == 0))) { 
+					if (!oi->xmlorder.IsEmpty()) {
+						CString wbuffer = oi->xmlorder;	
+						if ((extension != "xml") || pd->m_shop.m_exp_xmltoansi) {
+							wbuffer = CUtil::UTF8toANSI(wbuffer);
+						}
+						bufstr = oi->rtime.Format("%y-%m-%d-%H-%M--") +	oi->sessionid + "." + extension; 
+					    CString filename  = pd->m_shop.m_exp_xml_dir + "\\" + bufstr; 
+						TRY
+						{	
+							CStdioFile* f = new CStdioFile(filename, CFile::modeCreate | CFile::modeWrite | CFile::typeText );
+							f->WriteString(wbuffer);
+							f->Close();
+							delete f;
+						}
+						CATCH( CFileException, e )
+						{
+							CString err;
+							err.Format("Fehler: %d",e->m_cause);
+							AfxMessageBox("Fehler beim Erstellen der Export XML-Dateien\n" + filename + "\n" + err,
+							MB_ICONEXCLAMATION);
+						}
+						END_CATCH
+
+					}
+				}
+				myorders.GetNext(i);
+			}
+
+			// Post-Perlscript aufrufen?
+			//if (pd->m_shop.m_exp_xml_dir + "\\" + bufstr;) {
+			CFileFind ff;
+			if (ff.FindFile(pd->m_shop.m_exp_xml_dir + "\\postprocess.pl")) {
+				CString perl = CUtil::GetProgDir() + "\\perl.exe";
+				CUtil::StartProgram(perl, pd->m_shop.m_exp_xml_dir,  pd->m_shop.m_exp_xml_dir + "\\postprocess.pl", TRUE);
+			}
+			ff.Close();
+			//}
+		}
+	}
+}
+
+
+void CStatObj::ExportStatistik(CIstoolDoc * pd)
+{
+	char *filter ="Statistik-Datei (*.txt)|*.txt|Alle Dateien (*.*)|*.*||";
+	pdoc = pd;
+
+	CString FileName;
+	
+	CFileDialog fd(FALSE,NULL,NULL,
+		OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST ,filter); 
+	CString title;
+	fd.m_ofn.lpstrTitle = "Statistik exportieren";
+	if (pdoc)
+		fd.m_ofn.lpstrInitialDir = pdoc->m_shop.m_Catalog;
+	else
+		fd.m_ofn.lpstrInitialDir = "C:\\";
+	fd.m_ofn.lpstrFile = FileName.GetBuffer(_MAX_PATH);
+
+	if (fd.DoModal() == IDOK) {
+		CWaitCursor cursor;	// this will automatically display a wait cursor
+
+		CFile* fw = new CFile(fd.GetFileName(),CFile::modeCreate | CFile::modeWrite);
+		CString bufstr;
+
+		// erste Zeile mit Feldnamen
+		bufstr = "primarykey,rtime,sessionid,type,request,productid,browser,client,kundennr,haendlerid\r\n";
+		fw->Write(bufstr.GetBuffer(1024),bufstr.GetLength());
+
+		if (!mysitems.IsEmpty()) {
+		
+			POSITION i = mysitems.GetHeadPosition();
+			while (i) {
+				CStatItem* oi = mysitems.GetAt(i);
+				CString pk,x;
+				pk.Format("%x",(long) oi->rtime.GetTime());
+				x.Format("g%x",atoi(oi->sessionid));
+				pk += x; 
+				bufstr = pk + "," + oi->rtime.Format("%d.%m.%y %H:%M") + ",\""  +
+				oi->sessionid + "\",\""  + 
+				oi->type + "\",\"" + 
+				oi->request + "\",\"" + 
+				oi->productid + "\",\"" + 
+				oi->browser + "\",\"" +
+				oi->client + "\",\"" + 
+				oi->kundennr + "\",\"" +
+				oi->haendlerid + "\"\r\n";
+				fw->Write(bufstr.GetBuffer(1024),bufstr.GetLength());
+				mysitems.GetNext(i);
+			}
+		}
+		fw->Close();
+	}
+}
+
+void CStatObj::ExportSuch(CIstoolDoc * pd)
+{
+	char *filter ="Such-Datei (*.txt)|*.txt|Alle Dateien (*.*)|*.*||";
+	pdoc = pd;
+
+	CString FileName;
+
+	CFileDialog fd(FALSE,NULL,NULL,
+		OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST ,filter); 
+	CString title;
+	fd.m_ofn.lpstrTitle = "Suchdaten exportieren";
+	if (pdoc)
+		fd.m_ofn.lpstrInitialDir = pdoc->m_shop.m_Catalog;
+	else
+		fd.m_ofn.lpstrInitialDir = "C:\\";
+	fd.m_ofn.lpstrFile = FileName.GetBuffer(_MAX_PATH);
+
+	if (fd.DoModal() == IDOK) {
+		CWaitCursor cursor;	// this will automatically display a wait cursor
+
+		CFile* fw = new CFile(fd.GetFileName(),CFile::modeCreate | CFile::modeWrite);
+		CString bufstr;
+
+		// erste Zeile mit Feldnamen
+		bufstr = "rtime,searchword,foundcnt,browser,client,kundennr,haendlerid\r\n";
+		fw->Write(bufstr.GetBuffer(1024),bufstr.GetLength());
+
+		if (!mysitems.IsEmpty()) {
+		
+			POSITION i = mysearch.GetHeadPosition();
+			while (i) {
+				CStatSearch* oi = mysearch.GetAt(i);
+				bufstr = oi->rtime.Format("%d.%m.%y %H:%M") + ",\""  +
+				oi->searchword + "\",\"" + 
+				oi->foundcnt + "\",\"" + 
+				oi->browser + "\",\"" +
+				oi->client + "\",\"" +
+				oi->kundennr + "\",\"" +
+				oi->haendlerid + "\"\r\n";
+				fw->Write(bufstr.GetBuffer(1024),bufstr.GetLength());
+				mysearch.GetNext(i);
+			}
+		}
+		fw->Close();
+	}
+}
+
+//////////////////////////////////////////////////////////////////////
+// OrderList
+//////////////////////////////////////////////////////////////////////
+IMPLEMENT_SERIAL( COrderList, CObject, VERSIONABLE_SCHEMA | SCHEMA)
+
+COrderList::COrderList(CString pcnt,CString pprice, CString pbaseid,CString listid1, CString listid2)
+{
+	//setzt it,si,found,foundsi
+	productid = ItemIdText(pbaseid,listid1,listid2);
+
+	price = pprice;
+	count = pcnt;
+	baseid= pbaseid;
+
+	// if                then        else
+	listid1.IsEmpty() ? list1 = -1 : list1 = atoi(listid1);
+	listid2.IsEmpty() ? list2 = -1 : list2 = atoi(listid2);
+
+	status = 1;
+	Modified = CTime::GetCurrentTime();
+
+	// Lagerbestand aktualisieren
+	if (it && !foundsi) { // falls Artikel kein Subitem ist
+		POSITION p = CItem::extra_attrib_name.GetHeadPosition();
+		CCatAttribName *np;
+		while (p) {
+			np = CItem::extra_attrib_name.GetAt(p);
+			if (np->name == (CString) "LBSAUTO") {
+				CString val = it->GetDatabyName("LBSAUTO");
+				val.Format("%d",atoi(val) - atoi(pcnt));
+				it->SetDatabyName("LBSAUTO",val);
+				break;
+			}
+			CItem::extra_attrib_name.GetNext(p);
+		}
+	} 
+	if (si) {
+		POSITION p = CItem::extra_attrib_name.GetHeadPosition();
+		CCatAttribName *np;
+		while (p) {
+			np = CItem::extra_attrib_name.GetAt(p);
+			if (np->use_in_subitems) {
+				if (np->name == (CString) "LBSAUTO") {
+					CString val = si->GetDatabyName("LBSAUTO");
+					val.Format("%d",atoi(val) - atoi(pcnt));
+					si->SetDatabyName("LBSAUTO",val);
+					break;
+				}
+			}
+			CItem::extra_attrib_name.GetNext(p);
+		}
+	}
+}
+
+CItem* COrderList::it = NULL;
+CSubItem* COrderList::si = NULL;
+BOOL COrderList::found = FALSE;
+BOOL COrderList::foundsi = FALSE;
+
+
+COrderList::COrderList()
+{
+	Modified = CTime(1); // 0 nicht als Standard
+	status = 0;
+	list1 = -1;
+	list2 = -1;
+}
+
+COrderList::~COrderList()
+{
+
+}
+
+
+CString COrderList::ItemIdText(CString baseid,CString listid1,CString listid2) {
+   
+	CIstoolDoc *pdoc = ((CIstoolApp*) AfxGetApp())->GetDocument();
+	it = NULL;
+	si = NULL;
+	found = FALSE;
+	foundsi = FALSE;
+	int position = 0;
+
+	if (listid1 == (CString)"-1") listid1 = "";
+	if (listid2 == (CString)"-1") listid2 = "";
+
+	POSITION p = pdoc->myitems.GetHeadPosition();
+	while (p) {
+		it = pdoc->myitems.GetAt(p);
+		if ((CString) it->GetIdNr() == baseid) {
+			found = true; break;}	
+		pdoc->myitems.GetNext(p);
+	}
+
+	if (!found) { //Subitems (Varianten)
+		POSITION p = pdoc->mysubitems.GetHeadPosition();
+		while (p) {
+			si = pdoc->mysubitems.GetAt(p);
+			if ((CString) si->GetIdNr() == baseid) {
+				foundsi = true; break;}	
+			pdoc->mysubitems.GetNext(p);
+		}
+		if (foundsi) found  = true;
+	}
+
+	if (!found) {
+		pdoc->m_shop.myMsgBox((CString) "Achtung!\nArtikel " + baseid + " ist nicht (mehr) im Katalog vorhanden.");
+		it = NULL;
+		si = NULL;
+	}
+
+	if (si && foundsi) {
+		it = NULL;
+		BOOL found = FALSE;
+		CString mid=si->GetItemRef(); //Hauptartikel finden
+		POSITION p = pdoc->myitems.GetHeadPosition();
+		while (p) {
+			it = pdoc->myitems.GetAt(p);
+			if ((CString) it->GetIdNr() == mid) {
+				found = true; break;}	
+			pdoc->myitems.GetNext(p);
+		}
+		if (!found) it = NULL;
+	}
+
+	if (!listid1.IsEmpty() && it) {
+		//mit list1 passende Liste finden 
+		CString list1 = it->GetListbox1();
+		CAList *li = NULL;
+		BOOL found = FALSE;
+		if (!list1.IsEmpty()) {
+			POSITION p = pdoc->myalists.GetHeadPosition();
+			while (p) {
+				li = pdoc->myalists.GetAt(p);
+				if ((CString) li->GetIdNr() == list1) {
+					found = TRUE;
+					break;
+				}
+				pdoc->myalists.GetNext(p);
+			}
+		}
+		if (found) { //falls Liste gefunden
+			//id Text oder Artikelnummerergänzung finden
+			CString alles = li->GetDescription();
+			CString attrib;
+			position = 0;
+			int count = 0;
+			do {
+				attrib = CUtil::GetToken(alles,",",position);
+				if (count == atoi(listid1)) break;
+				++count;
+			} while (!attrib.IsEmpty());
+			CString attrib1,attrib2;
+			position = 0;
+			attrib1 = CUtil::GetToken(attrib,":",position);
+			attrib2 = CUtil::GetToken(attrib,":",position);
+			if (!attrib2.IsEmpty())
+				listid1 = attrib2;
+			else 
+				listid1 = attrib1;
+		} else 
+			listid1 = " (not found) " + listid1 ;
+
+	}
+	if (!listid2.IsEmpty() && it) { 
+		//mit list2 passende Liste finden 
+		CString list2 = it->GetListbox2();
+		CAList *li = NULL;
+		BOOL found = FALSE;
+		if (!list2.IsEmpty()) {
+			POSITION p = pdoc->myalists.GetHeadPosition();
+			while (p) {
+				li = pdoc->myalists.GetAt(p);
+				if ((CString) li->GetIdNr() == list2) {
+					found = TRUE;
+					break;
+				}
+				pdoc->myalists.GetNext(p);
+			}
+		}
+		if (found) { //falls Liste gefunden
+			//id Text oder Artikelnummerergänzung finden
+			CString alles = li->GetDescription();
+			CString attrib;
+			position = 0;
+			int count = 0;
+			do {
+				attrib = CUtil::GetToken(alles,",",position);
+				if (count == atoi(listid2)) break;
+				++count;
+			} while (!attrib.IsEmpty());
+			CString attrib1,attrib2;
+			position = 0;
+			attrib1 = CUtil::GetToken(attrib,":",position);
+			attrib2 = CUtil::GetToken(attrib,":",position);
+			if (!attrib2.IsEmpty())
+				listid2 = attrib2;
+			else 
+				listid2 = attrib1;
+		} else
+			listid2 = " (not found) " + listid2 ;
+	}				
+	return baseid + listid1 + listid2;
+}
+
+
+void COrderList::SetBaseid(CString s){
+	baseid = s;
+}
+void COrderList::SetList1(CString s){
+	s.IsEmpty() ? list1 = -1 : list1 = atoi(s);
+}
+
+CString COrderList::GetList1(){
+	CString ret;
+	ret.Format("%d",list1);
+    return ret;
+}
+
+void COrderList::SetList2(CString s){
+	s.IsEmpty() ? list2 = -1 : list2 = atoi(s);
+}
+
+CString COrderList::GetList2(){
+	CString ret;
+	ret.Format("%d",list2);
+    return ret;
+}
+
+void COrderList::SetProductid(CString s){
+	productid =  s;
+}
+void COrderList::SetStatus(CString s){
+	if (status != atoi(s)){
+		Modified = CUtil::GetModiTime();
+		status = atoi(s);
+	}
+}
+void COrderList::SetCount(CString s){
+	if (count != s){
+		Modified = CUtil::GetModiTime();
+		count =  s;
+	}
+}
+// Preis in "xxx.xx"
+void COrderList::SetPrice(CString s){
+	if (s != price) {
+		Modified = CUtil::GetModiTime();
+		price =  s;
+	}
+}
+void COrderList::SetMemo1(CString s){
+	if (memo1 != s) {
+		Modified = CUtil::GetModiTime();
+		memo1 = s;
+	}
+}
+void COrderList::SetMemo2(CString s){
+	if (memo2 != s) {
+		Modified = CUtil::GetModiTime();
+		memo2 = s;
+	}
+}
+void COrderList::Serialize( CArchive& ar )
+{
+	if( ar.IsStoring( ) )
+	{
+		ar << productid;
+		ar << price;
+		ar << count;
+		ar << baseid; //Artikelnr ohne Listbox 
+		ar << memo1;
+		ar << memo2;
+		ar << list1;
+		ar << list2;
+		ar << status;
+	}
+	else
+	{
+		ar >> productid;
+		ar >> price;
+		ar >> count;
+		if (DOCVER >= 129){
+			ar >> baseid;
+		} else baseid = productid;
+		if (DOCVER >= 155){
+			ar >> memo1;
+			ar >> memo2;
+			ar >> list1;
+			ar >> list2;
+			ar >> status;
+		}
+	}
+}
+
+
+//////////////////////////////////////////////////////////////////////
+// OrderItem
+//////////////////////////////////////////////////////////////////////
+IMPLEMENT_SERIAL( COrderItem, CObject, VERSIONABLE_SCHEMA | SCHEMA)
+
+COrderItem::COrderItem() // aus Serialisierung
+{
+	newone = 0;
+	status = 0;
+	m_tempobject = FALSE; // default nicht temporär
+	m_iOrderNr = 0;
+	Modified = CTime(1); // 0 nicht als Standard
+}
+
+COrderItem::COrderItem(BOOL Flag)
+{
+	newone = 1;
+	status = 0;
+	m_tempobject = FALSE; // default nicht temporär
+	m_iOrderNr = 0;
+	Modified = CTime(1); // 0 nicht als Standard
+	// Benutzerdefinierte Felder COrderItem
+	POSITION a = COrderItem::extra_attrib_name.GetHeadPosition();
+	while (a) {  // erstes Feld holen
+		CCatAttribName *an = COrderItem::extra_attrib_name.GetAt(a);
+		if (an->datatype < CCatAttribName::BDD_DTYPE::BDD_MAX) {
+			CCatAttribData *ad = new CCatAttribData(an);
+			ad->np = an;
+			extra_attrib_data.AddTail(ad);
+		} 
+		COrderItem::extra_attrib_name.GetNext(a);
+	}
+	// Benutzerfelder hinzufügen
+	a = CUserData::extra_attrib_name.GetHeadPosition();
+	while (a) { 
+		CCatAttribName *an = CUserData::extra_attrib_name.GetAt(a);
+		if (!an->name.IsEmpty() && (an->datatype < CCatAttribName::BDD_MAX)) {
+			CCatAttribData *ad = new CCatAttribData();
+			ad->np = an;
+			extra_attrib_data_user.AddHead(ad);
+		}
+		CUserData::extra_attrib_name.GetNext(a);
+	}
+}
+
+
+CCatAttribNameList COrderItem::extra_attrib_name;
+
+
+COrderItem::~COrderItem()
+{
+	POSITION i = mylist.GetHeadPosition();
+	while (i) {
+		COrderList* it = mylist.GetAt(i);
+		delete it;
+		mylist.GetNext(i);
+	}
+	mylist.RemoveAll();
+	if (!m_tempobject) // falls das Object temporär war, barucht es ncht in der DB geöscht zu werden
+		new CDelOrderItem(sessionid,rtime,GetOrderNr());
+
+	while (extra_attrib_data.GetCount()) delete extra_attrib_data.RemoveHead();
+}
+
+
+void COrderItem::SetDatabyDBName(CString name, CString val) {
+	if (name == CN_STATUS) {
+		status = atoi(val);
+	}
+	if (name == CN_TRACKINGCODE) {
+		trackingcode = val;
+	}
+	if (name == CN_ORDERNR) {
+		m_iOrderNr = atoi(val);
+	}
+	// hier nur benutzerdefiniert 
+	POSITION p = extra_attrib_data.GetHeadPosition();
+	while (p) {
+		CCatAttribData *ad = extra_attrib_data.GetAt(p);
+		if (ad->np->name == name) {
+			ad->SetValue(val,this);
+			return;
+		}
+		extra_attrib_data.GetNext(p);
+	}
+}
+
+
+CString COrderItem::GetDatabyName(CString name) {
+	// Benutzerdefinierte Felder suchen
+	POSITION p = extra_attrib_data.GetHeadPosition();
+	while (p) {
+		CCatAttribData *ad = extra_attrib_data.GetAt(p);
+		if (ad->np->name == name) return ad->GetValue();
+		extra_attrib_data.GetNext(p);
+	}
+	return "na"; // nichts gefunden
+}
+
+
+
+void COrderItem::createUser(CUserData *u)
+{
+ 	    u->anrede	=anrede;
+		u->email	=email;
+		u->fax		=fax;
+		u->firma	=firma;
+		u->name		=name;
+		u->ort		=ort;
+		u->PLZ		=PLZ;
+		u->strasse	=strasse;
+		u->tel		=tel;
+		u->vorname	=vorname;
+		u->LKZ		=LKZ;
+
+		POSITION b = extra_attrib_data_user.GetHeadPosition();
+		while (b) {
+			CCatAttribData *ab = extra_attrib_data_user.GetAt(b);
+			POSITION c = u->extra_attrib_data.GetHeadPosition();
+			while (c) {
+				CCatAttribData *ac = u->extra_attrib_data.GetAt(c);
+				if (ac->np->name == ab->np->name) 
+					ac->SetValue(ab->GetValue(),this);
+				u->extra_attrib_data.GetNext(c);
+			}
+			extra_attrib_data_user.GetNext(b);
+		}
+}
+
+
+
+
+void COrderItem::Serialize( CArchive& ar )
+{
+	if( ar.IsStoring( ) )
+	{
+		ar << browser;
+		ar << client;
+		ar << rtime;
+		ar << sessionid;
+		ar << anrede;
+		ar << BLZ;
+		ar << email;
+		ar << fax;
+		ar << firma;
+		ar << konto;
+		ar << name;
+		ar << ort;
+		ar << PLZ;
+		ar << strasse;
+		ar << tel;
+		ar << type;
+		ar << vorname;
+		ar << zahlung;
+		
+		ar << LKZ;
+		ar << zusatz;
+		ar << newone;
+
+		ar << haendlerid;
+		ar << kundennr;
+		ar << subkatalogid;
+		
+		ar <<  xmlorder;   //e1.5
+		ar <<  lastprint;	//e1.5
+		ar <<  lastexport; //e1.5
+
+		mylist.Serialize(ar);
+
+		//Benutzerdefinierte Daten des Kunden 
+		extra_attrib_data_user.Serialize(ar);
+
+		ar << status; // e2.10
+		ar << trackingcode; // e2.10
+		ar << m_iOrderNr; // e2.10
+
+		extra_attrib_data.Serialize(ar); // e2.10
+
+	}
+	else
+	{
+		ar >> browser;
+		ar >> client;
+		ar >> rtime;
+		ar >> sessionid;
+		ar >> anrede;
+		ar >> BLZ;
+		ar >> email;
+		ar >> fax;
+		ar >> firma;
+		ar >> konto;
+		ar >> name;
+		ar >> ort;
+		ar >> PLZ;
+		ar >> strasse;
+		ar >> tel;
+		ar >> type;
+		ar >> vorname;
+		ar >> zahlung;
+
+		if (DOCVER >= 13){
+			ar >> LKZ;
+			ar >> zusatz;
+			ar >> newone;
+		}
+		if (DOCVER >= 107){
+			ar >> haendlerid;
+			ar >> kundennr;
+			ar >> subkatalogid;
+		}
+
+		if (DOCVER >= 129) {
+			ar >>  xmlorder;   //e1.5
+			ar >>  lastprint;	//e1.5
+			ar >>  lastexport; //e1.5
+		}
+		
+		mylist.Serialize(ar);
+
+		if (DOCVER >= 122) {
+	 	    //Benutzerdefinierte Daten des Kunden 
+			extra_attrib_data_user.Serialize(ar);
+		}
+		if (DOCVER >= 150) { //e2.10
+			ar >> status;
+			ar >> trackingcode;
+			ar >> m_iOrderNr; 
+			extra_attrib_data.Serialize(ar);
+		}
+	}
+}
+
+
+
+BOOL COrderItem::Create(CString line, CIstoolDoc *pdoc)
+{
+	int p=0;
+	int cnt = 0;
+	CString token;
+	CString pid,pcnt,pprice,baseid;
+	CString listid1 = "";
+	CString listid2 = "";
+	CString listid1org = "";
+	CString listid2org = "";
+	newone = 1; //ein neuer Eintrag
+
+	if ((line[0]=='X') || (line[0]=='I')) { 
+		if (line[0] == 'X')
+			line = "I," + CUtil::xdecrypt(line.Right(line.GetLength() - 2),
+			            CUtil::GetOldLicenseKey(pdoc->m_shop.WebServer,pdoc->m_shop.LicenseKey));
+		Modified = CUtil::GetModiTime(); // aktuelle zeit merken
+		while (p != -1) {
+			token=CUtil::GetToken(line,",",p);
+			if (cnt == 0) {
+				type = token;
+			}
+			if (cnt == 1) {
+				sessionid = token;
+			}
+			if (cnt == 2) {
+					client = token;
+			}
+			if (cnt == 3) {
+					time_t ltime = atoi(token);
+					rtime = ltime;
+			}
+			if (cnt == 4) {
+					browser = token;
+			}
+			if (cnt == 5) {
+				anrede = token;
+			}
+			if (cnt == 6) {
+				vorname = token;
+			}
+			if (cnt == 7) {
+				name = token;
+			}
+			if (cnt == 8) {
+				firma = token;
+			}
+			if (cnt == 9) {
+				strasse = token;
+			}
+			if (cnt == 10) {
+				PLZ = token;
+			}
+			if (cnt == 11) {
+				ort = token;
+			}
+			if (cnt == 12) {
+				email = token;
+			}
+			if (cnt == 13) {
+				tel = token;
+			}
+			if (cnt == 14) {
+				fax = token;
+			}
+			if (cnt == 15) {
+				zahlung = token;
+			}
+			if (cnt == 16) {
+				LKZ = token;
+			}
+			if (cnt == 17) {
+				BLZ = token;
+			}
+			if (cnt == 18) {
+				konto = token;
+			}
+			int k = 19; //variables offset
+			POSITION b = extra_attrib_data_user.GetTailPosition();
+			while (b) {
+				CCatAttribData *an = extra_attrib_data_user.GetAt(b);
+				if (cnt == k)
+					an->SetValue(token,this);
+				extra_attrib_data_user.GetPrev(b);
+				++k;
+			}
+			if (cnt == k) {
+				haendlerid = token;
+			}
+			++k;
+			if (cnt == k) {
+				kundennr = token;
+				if (!kundennr.IsEmpty()) {
+					// Kunde suchen
+					CUserDataList &ul = pdoc->myuserlist;
+					POSITION p = ul.GetHeadPosition();
+					while (p) {
+						CUserData *u;
+						u = ul.GetAt(p);
+						if ((CString) u->GetIdNr() == kundennr) {
+							u->lastorder = CTime(rtime);
+						}
+						ul.GetNext(p);
+					}
+				} else {
+					// Kunde ohne Login
+					kundennr = "-1";
+				}
+			}
+			++k;
+			if (cnt == k) {
+				// Kunde ohne Login
+				subkatalogid = token;
+				if (subkatalogid.IsEmpty()) {
+					subkatalogid = "-1";
+				}
+			}
+			++k;
+			if (cnt == k) {
+				zusatz = token;
+			}
+			++k;
+			if (cnt == k) {	// OrderNr auslesen
+				if (token.IsEmpty()) {
+					m_iOrderNr = 0;
+				} else 
+					m_iOrderNr = atoi(token);
+			}
+			++k;
+			if (cnt == k) {
+				xmlorder = token; 
+			} 
+			++k;
+
+			if (cnt >= k) {
+				if ((cnt-k) % 3 == 0)  {
+					int position = 0; 
+					baseid  = CUtil::GetToken(token,":",position);
+					listid1 = CUtil::GetToken(token,":",position);
+					listid2 = CUtil::GetToken(token,":",position);
+					listid1org = listid1;
+					listid2org = listid2;
+					//mit baseid Artikel finden
+				}
+				if ((cnt-k) % 3 == 1)
+					pcnt = token;
+				if ((cnt-k) % 3 == 2) {
+ 					pprice = token;
+					COrderList *x = new COrderList(pcnt,pprice,baseid,listid1org,listid2org);
+					mylist.AddHead(x);
+				}
+			}
+			++cnt;		
+		} 
+	} 
+	return TRUE;
+}
+
+BOOL COrderItem::IsNewer(COrderItem * last)
+{
+	if (last->rtime < rtime) return TRUE;
+	newone  = 0;
+	return FALSE;
+}
+
+
+CString COrderItem::Tablename = "ORDERS";
+
+
+void COrderItem::SetStatus(int s) {
+	if (status != s) {
+		Modified = CUtil::GetModiTime();
+		status=s;
+	}
+}
+
+void COrderItem::SetOrderNr(int iOrderNr) {
+	if (m_iOrderNr != iOrderNr) {
+		Modified = CUtil::GetModiTime();
+		m_iOrderNr = iOrderNr;
+	}
+}
+
+void COrderItem::SetSubkatalogId(CString sid) {
+	if (subkatalogid != sid) {
+		Modified = CUtil::GetModiTime();
+		subkatalogid = sid;
+	}
+}
+
+void COrderItem::SetHaendlerId(CString hid) {
+	if (haendlerid != hid) {
+		Modified = CUtil::GetModiTime();
+		haendlerid = hid;
+	}
+}
+
+void COrderItem::SetSessionId(CString sid) {
+	if (sessionid != sid) {
+		Modified = CUtil::GetModiTime();
+		sessionid = sid;
+	}
+}
+
+void COrderItem::SetStatus(CString s) {
+	if (status != atoi(s)) {
+		Modified = CUtil::GetModiTime();
+		status = atoi(s);
+	}
+}
+
+
+void COrderItem::SetShippingInfo(CString t) {
+	if (trackingcode != t) {
+		Modified = CUtil::GetModiTime();
+		trackingcode = t;
+	}
+}
+
+void COrderItem::SetRtime(CString ts) {
+	__time64_t t = atoi(ts); 
+	if (rtime != CTime(t)) {
+		Modified = CUtil::GetModiTime();
+		rtime = CTime(t);
+	}
+}
+
+void COrderItem::SetKundenNr(CString k) {
+	if (kundennr != k) {
+		Modified = CUtil::GetModiTime();
+		kundennr = k;
+	}
+}
+
+int COrderItem::GetOrderNr() {
+	return m_iOrderNr;
+}
+
+void COrderItem::AddStandardAttribNames() {
+	/* Attribute eintragen */
+	CCatAttribName* pan;
+
+	pan = new CCatAttribName();
+	COrderItem::extra_attrib_name.AddTail(pan);
+	pan->name     = DN_STATUS;
+	pan->colname  = CN_STATUS;
+
+	pan->datatype = CCatAttribName::INT_TEXTNUM;
+	pan->visible = TRUE;
+	pan->size = 80;
+	pan->order = 1;
+	pan->sorttype = dtSTRING;
+
+	pan = new CCatAttribName();
+	COrderItem::extra_attrib_name.AddTail(pan);
+	pan->name     = DN_TRACKINGCODE;
+	pan->colname  = CN_TRACKINGCODE;
+
+	pan->datatype = CCatAttribName::INT_TEXTNUM;
+	pan->visible = TRUE;
+	pan->size = 80;
+	pan->order = 2;
+	pan->sorttype = dtSTRING;
+
+	pan = new CCatAttribName();
+	COrderItem::extra_attrib_name.AddTail(pan);
+	pan->name     = DN_ORDERNR;
+	pan->colname  = CN_ORDERNR;
+
+	pan->datatype = CCatAttribName::INT_TEXTNUM;
+	pan->visible = TRUE;
+	pan->size = 80;
+	pan->order = 2;
+	pan->sorttype = dtSTRING;
+}
+
+//////////////////////////////////////////////////////////////////////
+// StatItem
+//////////////////////////////////////////////////////////////////////
+IMPLEMENT_SERIAL( CStatItem, CObject, VERSIONABLE_SCHEMA | SCHEMA)
+
+CStatItem::CStatItem()
+{}
+
+CStatItem::~CStatItem()
+{}
+
+
+void CStatItem::Serialize( CArchive& ar )
+{
+	if( ar.IsStoring( ) )
+	{
+		ar << browser;
+		ar << client;
+		ar << productid;
+		ar << request;
+		ar << rtime;
+		ar << sessionid;
+		ar << type;
+		ar << haendlerid;
+		ar << kundennr;
+		ar << wkprodsum;
+		ar << adsource;
+	}
+	else
+	{
+		ar >> browser;   browser.FreeExtra();
+		ar >> client;    client.FreeExtra();
+		ar >> productid; productid.FreeExtra();
+		ar >> request;   request.FreeExtra();
+		ar >> rtime; 
+		ar >> sessionid; sessionid.FreeExtra();
+		ar >> type;      type.FreeExtra();
+		if (DOCVER >= 107){
+			ar >> haendlerid;
+			ar >> kundennr;
+		}
+		if (DOCVER >= 155){
+			ar >> wkprodsum;
+			ar >> adsource;
+		}
+	}
+}
+
+
+BOOL CStatItem::Create(CString line)
+{
+	int p=0;
+	int cnt = 0;
+	CString token;
+    while (p != -1) {
+		token=CUtil::GetToken(line,",",p);
+		if (cnt == 0) {
+			type = token;
+		}
+		if (type == 'R') {
+			if (cnt == 1) {
+				request = token;
+			}
+			if (cnt == 2) {
+				sessionid = token;
+			}
+			if (cnt == 3) {
+				productid = token;
+			}
+			if (cnt == 4) {
+				client = token;
+			}
+			if (cnt == 5) {
+				time_t ltime = atoi(token);
+				rtime = ltime;
+			}
+			if (cnt == 6) {
+				browser = token;
+			}
+			if (cnt == 7) {
+				haendlerid = token;
+			}
+			if (cnt == 8) {
+				kundennr = token;
+			}
+			if (cnt == 9) {
+				wkprodsum = token;
+			}
+			if (cnt == 10) {
+				adsource = token;
+			}
+
+		}
+		if (type == 'I') {
+
+		}
+		++cnt;		
+	}
+	return TRUE;
+}
+
+BOOL CStatItem::IsNewer(CStatItem * last)
+{
+	if (last->rtime < rtime) return TRUE;
+	return FALSE;
+}
+
+BOOL CStatItem::IsNewSession(CStatItem * lasti)
+{
+	if (lasti->sessionid == sessionid || sessionid.IsEmpty() || lasti->sessionid.IsEmpty())  return FALSE;
+	return TRUE;
+}
+
+
+//////////////////////////////////////////////////////////////////////
+// StatUser
+//////////////////////////////////////////////////////////////////////
+IMPLEMENT_SERIAL( CStatUser, CObject, VERSIONABLE_SCHEMA | SCHEMA)
+
+CStatUser::CStatUser()
+{
+
+}
+
+CStatUser::CStatUser(CString h,CString b,CString S, int SL, CTime starttime,CString hid,CString kdnr)
+{
+	rtime = starttime;
+	client = h;
+	browser = b;
+	sessionid = S;
+	sessionlength = SL;
+	incartcnt = 0;
+	ordercnt = 0;
+	kundennr = kdnr;
+	haendlerid =hid;
+}
+
+
+
+CStatUser::~CStatUser()
+{
+
+}
+
+
+
+//////////////////////////////////////////////////////////////////////
+// StatSearch
+//////////////////////////////////////////////////////////////////////
+IMPLEMENT_SERIAL( CStatSearch, CObject, VERSIONABLE_SCHEMA | SCHEMA)
+
+CStatSearch::CStatSearch()
+{
+}
+
+
+CStatSearch::~CStatSearch()
+{
+}
+
+
+void CStatSearch::Serialize( CArchive& ar )
+{
+	if( ar.IsStoring( ) )
+	{
+		ar << browser;
+		ar << client;
+		ar << searchword;
+		ar << request;
+		ar << rtime;
+		ar << foundcnt;
+		ar << type;
+		ar << haendlerid;
+		ar << kundennr;
+	}
+	else
+	{
+		ar >> browser;
+		ar >> client;
+		ar >> searchword;
+		ar >> request;
+		ar >> rtime;
+		ar >> foundcnt;
+		ar >> type;
+		if (DOCVER >= 107){
+			ar >> haendlerid;
+			ar >> kundennr;
+		}
+	}
+}
+
+
+BOOL CStatSearch::Create(CString line)
+{
+	int p=0;
+	int cnt = 0;
+	CString token;
+    while (p != -1) {
+		token=CUtil::GetToken(line,",",p);
+		if (cnt == 0) {
+			type = token;
+		}
+		if (type == 'S') {
+			if (cnt == 1) {
+				request = token;
+			}
+			if (cnt == 2) {
+				 searchword = token;
+			}
+			if (cnt == 3) {
+				foundcnt = token;
+			}
+			if (cnt == 4) {
+				client = token;
+			}
+			if (cnt == 5) {
+				time_t ltime = atoi(token);
+				rtime = ltime;
+			}
+			if (cnt == 6) {
+				browser = token;
+			}
+			if (cnt == 7) {
+				haendlerid = token;
+			}
+			if (cnt == 8) {
+				kundennr = token;
+			}
+		}
+		++cnt;		
+	}
+	return TRUE;
+}
+
+BOOL CStatSearch::IsNewer(CStatSearch * last)
+{
+	if (last->rtime < rtime) return TRUE;
+	return FALSE;
+}
+
+
+//-----------------------------------------------------------------------------
+
+ASConversion::ASConversion() {
+	Name = "";
+	OrderCount = 0;
+	PageCount = 0;
+	Amount = 0.0;
+	Session = "";
+}
+
+
+
+ASConversionSum::ASConversionSum() {
+	Name = "";
+	LeadCount = 0;
+	PageCount = 0;
+	OrderCount = 0;
+	Amount = 0.0;
+}

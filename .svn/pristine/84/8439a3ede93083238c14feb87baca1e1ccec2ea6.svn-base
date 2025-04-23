@@ -1,0 +1,109 @@
+<html>
+<head>
+<META HTTP-EQUIV="Content-Type" content="text/html; charset=Windows-1252">
+</head>
+<body>
+<pre>
+<table width=100% bgcolor=#CFCFE5><tr> <td> <font face=arial size=+3>
+Buildprotokoll</font></table><table width=* cellspacing=0 cellpadding=0><tr><td width=0 bgcolor=#EDEDF5>&nbsp;</td><td width=0 bgcolor=#FFFFFF>&nbsp;</td><td width=*><pre>
+<h3>------- Buildvorgang wurde gestartet: Projekt: iboshop, Konfiguration: OL2Release|Win32 -------</h3>
+</pre></table><table width=100% bgcolor=#DFDFE5><tr><td><font face=arial size=+2>
+Befehlszeilen</font></table><table width=* cellspacing=0 cellpadding=0><tr><td width=0 bgcolor=#EDEDF5>&nbsp;</td><td width=0 bgcolor=#FFFFFF>&nbsp;</td><td width=*><pre>Die temporäre Datei "c:\work\ep2\ep2-vc7\iboshop-ep\OL2Release\BAT000008.bat" wird erstellt. Inhalt:[@echo off
+copy iboshopol.cgi iboshop.cgx
+copy Ibocartol.pm Ibocart.px
+copy Ibodataol.pm Ibodata.px
+copy Ibouserol.pm Ibouser.px
+copy Ibosspol.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopayol.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+copy Ibolib.pm Ibolib.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+//" iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+//" Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Ibodata.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+//" Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Ibocart.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/use CGI::Carp qw.*//" iboshop.cgx
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+//" Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibouser.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+//" Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+//" Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibosb.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibossp.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+//" Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibopay.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Iboesd.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Iboesd.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Iboesd.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibosicom.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Ibosicom.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibosicom.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibolib.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Ibolib.px
+..\..\..\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibolib.px
+copy jsfunct.js  ..\..\..\shoppilot-ol\bin\jsfunct.js
+copy iboshop.cgx  ..\..\..\shoppilot-ol\bin\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ol\bin\Ibocart.px
+copy ibodata.px  ..\..\..\shoppilot-ol\bin\Ibodata.px
+copy ibouser.px  ..\..\..\shoppilot-ol\bin\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ol\bin\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ol\bin\Ibosb.px
+copy ibopay.px  ..\..\..\shoppilot-ol\bin\Ibopay.px
+copy iboesd.px  ..\..\..\shoppilot-ol\bin\Iboesd.px
+copy ibosicom.px  ..\..\..\shoppilot-ol\bin\Ibosicom.px
+copy ibolib.px  ..\..\..\shoppilot-ol\bin\Ibolib.px
+copy *.isl ..\..\..\shoppilot-ol\bin
+
+if errorlevel 1 goto VCReportError
+goto VCEnd
+:VCReportError
+echo Project : error PRJ0019: Ein Tool hat einen Fehlercode aus folgender Quelle zurückgegeben: "Ein benutzerdefinierter Buildschritt wird ausgeführt."
+exit 1
+:VCEnd]Erstellen der Befehlszeile ""c:\work\ep2\ep2-vc7\iboshop-ep\OL2Release\BAT000008.bat""</pre></table><table width=100% bgcolor=#DFDFE5><tr><td><font face=arial size=+2>
+Ausgabefenster</font></table><table width=* cellspacing=0 cellpadding=0><tr><td width=0 bgcolor=#EDEDF5>&nbsp;</td><td width=0 bgcolor=#FFFFFF>&nbsp;</td><td width=*><pre>Ein benutzerdefinierter Buildschritt wird ausgeführt.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+        1 Datei(en) kopiert.
+deutsch.isl
+english.isl
+francais.isl
+        3 Datei(en) kopiert.
+</pre></table><table width=100% bgcolor=#DFDFE5><tr><td><font face=arial size=+2>
+Ergebnisse</font></table><table width=* cellspacing=0 cellpadding=0><tr><td width=0 bgcolor=#EDEDF5>&nbsp;</td><td width=0 bgcolor=#FFFFFF>&nbsp;</td><td width=*><pre>
+Das Build-Protokoll wurde unter "file://c:\work\ep2\ep2-vc7\iboshop-ep\OL2Release\BuildLog.htm" gespeichert.iboshop - 0 Fehler, 0 Warnung(en)</pre></table><table   width=100% height=20 bgcolor=#CFCFE5><tr><td><font face=arial size=+2>
+</font></table></body></html>

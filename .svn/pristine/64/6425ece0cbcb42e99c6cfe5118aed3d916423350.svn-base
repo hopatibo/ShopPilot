@@ -1,0 +1,117 @@
+
+
+	require MIME::base64;
+	
+	print "test2\n";
+	
+
+	$encrypted = encrypt('show1300000400,ID1234567,,,user=ruth@shoppilot.de&pass=73776');
+	print "$encrypted\n";
+	
+	$decrypted = decrypt($encrypted);
+	print "$decrypted\n";
+
+	
+
+
+sub encrypt {
+	my $text = shift;
+	$priv = 'if ($i++){shift;}';
+	
+	# Make sure to encrypt similar or equal text to different strings
+	my $scramble_left  = sprintf("%04d", substr(1048576 * rand(), 0, 4));
+	my $scramble_right = sprintf("%04d", substr(1048576 * rand(), 0, 4));
+
+	my $text_scrambled = "$scramble_left\t$text\t$priv\t$scramble_right";
+
+	my $bin_text = &atob($text_scrambled);
+	my $bin_priv = &atob($priv);
+
+	my $encryp = &bin_add($bin_text, $bin_priv);
+	my $encryp_pack = "";
+
+	for (my $i = 0; $i < length($encryp); $i += 8) {
+		my $elem = substr($encryp, $i, 8);
+		$encryp_pack .= pack('B8', $elem);
+	}
+	my $encrypted = '';
+	$encrypted = iso2hex($encryp_pack);
+#		$encrypted = MIME::Base64::encode($encryp_pack);
+#		chomp $encrypted;
+
+	return $encrypted;
+}
+
+sub decrypt {
+	my $encryp_base64 = shift;
+	$priv = 'if ($i++){shift;}';
+	my $bin_priv = &atob($priv);
+	
+	my $base64toplain = '';
+
+	$base64toplain = hex2iso($encryp_base64);
+#	$base64toplain=MIME::Base64::decode($encryp_base64);
+
+	my $encryp_pack = "";
+	for (my $i = 0; $i < length($base64toplain); $i++) {
+		my $elem = substr($base64toplain, $i, 1);
+		my $bin  = unpack('B8', $elem);
+
+		$encryp_pack .= $bin;
+	}
+
+	my $bin_new = &bin_add($encryp_pack, $bin_priv);
+
+	$encryp_pack = "";
+	for (my $i = 0; $i < length($bin_new); $i += 8) {
+        	my $elem = substr($bin_new, $i, 8);
+        	$encryp_pack .= pack('B8', $elem);
+	}
+
+	my ($rand1, $result, $priv_wrapped, $rand2) = split /\t/, $encryp_pack;
+	return '' if $rand1 =~ /\D/;
+	return '' if $rand2 =~ /\D/;
+	return '' unless $priv eq $priv_wrapped;
+	return $result; # return middle element of array only
+}
+
+sub atob ($) {
+	my $str = shift;
+	my $bin = "";
+	for (my $i = 0; $i < length($str); $i++) { $bin .= unpack('B8', substr($str, $i, 1)); }
+	$bin;
+}
+
+sub bin_add ($$) {
+	my $a = shift;
+	my $b = shift;
+
+	my $i = my $j = 0;
+	for ($j = 0; $j < length($a); $j++) {
+		substr($a, $j, 1) += substr($b, $i, 1);
+		substr($a, $j, 1) = 0 if substr($a, $j, 1) == 2;
+		$i = 0 if ++$i > length($priv);
+	}
+	$a;
+}
+
+sub iso2hex ($) {
+	my $string = $_[0];
+	my $hex_string = '';
+
+	for (my $i = 0; $i < length($string); $i++) {
+		$hex_string .= unpack('H8',  substr($string, $i, 1));
+	}
+	$hex_string;
+}
+
+sub hex2iso ($) {
+	my $hex_string = $_[0];
+	my $iso_string = '';
+
+	for (my $i = 0; $i < length($hex_string); $i += 2) {
+		my $char = substr(pack('H8',  substr($hex_string, $i, 2)), 0, 1); # 1 char
+		$iso_string .= $char;
+	}
+	$iso_string;
+}

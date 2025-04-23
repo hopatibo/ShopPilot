@@ -1,0 +1,13 @@
+
+
+
+print(xcode("a32323яд№") . "|\n");
+
+sub xcode {
+	my $k =0;
+	foreach $i (unpack("C*",pack("A*",$_[0]))) {
+		if ($k % 4 == 0) {$y  = "";} 
+		$i = $i ^ (0xff & $y); $i = sprintf("%02x",$i);
+		push (@n,$i);$y = ($y >> 8); ++$k;}
+	return join('',@n);
+}

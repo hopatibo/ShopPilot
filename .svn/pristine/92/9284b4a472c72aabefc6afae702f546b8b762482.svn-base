@@ -1,0 +1,334 @@
+#include "stdafx.h"
+#include ".\modulutil.h"
+#include "util.h"
+#include "istooldoc.h"
+#include "Regex.h"
+
+
+CModulUtil::CModulUtil(void)
+{
+}
+
+CModulUtil::~CModulUtil(void)
+{
+}
+
+BOOL CModulUtil::GetModuleInfo(CString filename, CModulInfo* pInfo) 
+{
+	CString modulname = "";
+	CString version = "";
+	CString beschreibung = "";
+	CString seiten = "";
+	CString outdir = "";
+	int module_script_version=1;
+
+	CStdioFile f;
+	CString line = "";
+
+
+
+	/*
+	// Install Daten
+	CString install_title;
+	CString install_description;
+	CStringList install_operations;
+	CString install_final_description;
+	
+	// Uninstall Daten
+	CString uninstall_title;
+	CString uninstall_description;
+	CStringList uninstall_operations;
+	CString uninstall_final_description;
+	*/
+
+	if (!f.Open(filename, CFile::modeRead)) return FALSE;
+
+	// Infobereich auslesen!
+	if (!f.ReadString(line)) return FALSE;		// 1. Zeile --> Trenner
+
+	if (line == "; mod file v2 - do not change this line!") {
+		// Neues Dateiformat
+		module_script_version=2;
+		CString curSection = "";
+
+		while (f.ReadString(line))
+		{
+			CStringArray matches;
+			if (CRegex::Match(line, "^\\b*;")) {
+				// Kommentar
+			} else if (line == "") {
+				// Leerzeile
+			} else if (CRegex::Match(line, "^\\b*\\[{.+?}\\]", 0, &matches)) {
+				// Sektion
+				curSection = matches[0];
+			} else if (CRegex::Match(line, "^\\b*{[a-z0-9\\-_]+}={.*}$", 0, &matches)) {
+				// Key/Val
+				CString key = matches[0];
+				CString val = matches[1];
+
+				if (curSection == "startinfo") {
+					if (key == "module") modulname = val;
+					else if (key == "version") { version = val; }
+					else if (key == "reserved_pages") { seiten = val; }
+					else if (key == "description") { beschreibung = val; beschreibung.Replace("\\n", "\n"); }
+					else if (key == "targetdir") { outdir = val; }
+				} else if (curSection == "required_modules") {
+					if (key == "module") { 
+						CStringArray version;
+						if (CRegex::Match(val, "{[^\\[]+}\\[{.+?}\\]", 0, &version)) {
+							pInfo->requiredModules.AddTail(new CModulRequired(version[0], version[1])); 
+						} else {
+							pInfo->requiredModules.AddTail(new CModulRequired(val, "")); 
+						}
+					}	
+				} else if (curSection == "editable_files") {
+					if (key == "file") { pInfo->editablefiles.AddTail(val); }
+				} else if (curSection == "additional_files") {
+					if (key == "file") { pInfo->additionalFiles.AddTail(val); }
+				} else if (curSection == "install") {
+					if (key == "info") pInfo->install_title = val;
+					else if (key == "description") { pInfo->install_description = val; pInfo->install_description.Replace("\\n", "\n"); }
+					else if (key == "cmd") { pInfo->install_operations.AddTail(val); }
+					else if (key == "final_message") { pInfo->install_final_description = val; pInfo->install_final_description.Replace("\\n", "\n"); }
+				} else if (curSection == "uninstall") {
+					if (key == "info") pInfo->uninstall_title = val;
+					else if (key == "description") { pInfo->uninstall_description = val; pInfo->uninstall_description.Replace("\\n", "\n"); }
+					else if (key == "cmd") { pInfo->uninstall_operations.AddTail(val); }
+					else if (key == "final_message") { pInfo->uninstall_final_description = val; pInfo->uninstall_description.Replace("\\n", "\n"); }
+				}
+			}
+		}
+	} else {
+		// Altes Dateiformat
+		module_script_version=1;
+		if (!f.ReadString(modulname)) return FALSE;	// 2. Zeile --> Modulname
+		if (!f.ReadString(version)) return FALSE;	// 3. Zeile --> Versionsnummer
+		if (!f.ReadString(seiten)) return FALSE;	// 3. Zeile --> Versionsnummer
+
+		while (f.ReadString(line))	// ab 5. Zeile --> Modulbeschreibung
+		{
+			int iPos = line.Find("---", 0);
+			if (iPos == 0)
+			{ 
+				int iPos2 = line.Find("---", iPos+1); //Section suchen
+				CString sectionname = line.Mid(iPos+3, iPos2-3); //Namen der Section holen
+				CString endsectionname = "---END_" + sectionname + "---";
+				if (sectionname == "EDITABLEFILES") { //Section EDITABLEFILES
+					do {
+						f.ReadString(line);
+						if (line != endsectionname) {
+							line.Replace("/", "\\");
+							pInfo->editablefiles.AddTail(line); 
+						}
+					} while (line != endsectionname);
+				}
+				if (sectionname == "TARGETDIR") { //Section EDITABLEFILES
+					do {
+						f.ReadString(line);
+						if (line != endsectionname) {
+							line.Replace("/", "\\");
+							outdir = line; 
+						}
+					} while (line != endsectionname);
+				}
+			} else {
+				if (line.CompareNoCase("___endinfo___")  == 0){ 
+					break;	
+				}
+				beschreibung += line + "\n";
+			}
+		}
+
+		// Erst alle Zeilen innerhalb eines __install__/__endinstall__
+		// bzw __uninstall__/__enduninstall__ -Blocks in Liste einlesen
+		BOOL inBlock = FALSE;
+		int nSubBlock = 0;
+		while (f.ReadString(line))
+		{
+			if (inBlock)
+			{
+				if (line != "___endinstall___") {
+					if (line == "---") {
+						nSubBlock++;
+					} else if (line == "") {
+					} else if (CRegex::Match(line, "^\\b*#")) {
+					} else {
+						if (nSubBlock == 0) {
+							pInfo->install_title = line;
+						} else if (nSubBlock == 1) {
+							pInfo->install_description += line + "\n";
+						} else if (nSubBlock == 2) {
+							pInfo->install_operations.AddTail(line);
+						} else if (nSubBlock == 3) {
+							pInfo->install_final_description += line + "\n";
+						}
+					}
+				}
+				else break;
+			} else if (line == "___install___") {
+				inBlock = TRUE;
+			}
+		}
+
+		inBlock = FALSE;
+		nSubBlock = 0;
+		while (f.ReadString(line))
+		{
+			if (inBlock)
+			{
+				if (line != "___enduninstall___") {
+					if (line == "---") {
+						nSubBlock++;
+					} else if (line == "") {
+					} else if (CRegex::Match(line, "^\\b*#")) {
+					} else {
+						if (nSubBlock == 0) {
+							pInfo->uninstall_title = line;
+						} else if (nSubBlock == 1) {
+							pInfo->uninstall_description += line + "\n";
+						} else if (nSubBlock == 2) {
+							pInfo->uninstall_operations.AddTail(line);
+						} else if (nSubBlock == 3) {
+							pInfo->uninstall_final_description += line + "\n";
+						}
+					}
+				}
+				else break;
+			} else if (line == "___uninstall___") {
+				inBlock = TRUE;
+			}
+		}
+		// falls bei v1 kein Targtdir angegeben ist ist der Modulname das Targetdir
+		if (!outdir.GetLength()) {
+			outdir = filename.Right(filename.GetLength() - filename.ReverseFind('\\') - 1);;
+			outdir = outdir.Left(outdir.ReverseFind('.'));
+		}
+	}
+	
+	f.Close();
+
+	pInfo->name = modulname;
+	pInfo->version = version;
+	pInfo->beschreibung = beschreibung;
+	pInfo->seiten = seiten;
+	pInfo->datei_abs = filename;
+	pInfo->datei_rel = filename.Right(filename.GetLength() - filename.ReverseFind('\\') - 1);
+	pInfo->outdir = outdir;
+
+	// Seitenbereiche zuordnen
+	int i = 0;
+	CString cur = "";
+	seiten.Remove(' '); seiten.Remove('\r'); seiten.Remove('\n');
+	while (i != -1) {
+		cur = seiten.Tokenize(",", i);
+		int ipos = cur.Find("-", 0);
+		if (ipos > -1) {	// Seitenbereich
+			int iVon = atoi(cur.Left(ipos));
+			int iBis = atoi(cur.Mid(ipos+1,cur.GetLength()-ipos));
+			for (int j=iVon; j<=iBis; j++) { 
+				pInfo->AddReservedPageID(j); 
+			}
+		} else {			// einzelne Seite
+			pInfo->AddReservedPageID(atoi(cur));
+		}
+	}
+
+	return TRUE;
+}
+
+void CModulUtil::GetInstalledModules(CIstoolDoc* pdoc, CModulInfoList* pOut) 
+{
+	VERIFY(pOut && pdoc);
+	while (pOut->GetCount() > 0) delete pOut->RemoveTail();
+
+	CString modul = "";
+	CString projdir = pdoc->GetPathName();
+	projdir = projdir.Left(projdir.ReverseFind('\\'));
+    //"d:\\work\\tabshop_news\\wa_modul_0_1.mod";
+
+	// Mehrfach auftretende Module zusammenfassen
+	// Fehler trat aus irgendeinem Grunde damals auf: 
+	// Bei Installation eines Moduls war es mehrmals gespeichert
+	{
+		// Temp. Liste erzeugen
+		CStringList lOut;
+		POSITION pos = pdoc->m_module.GetHeadPosition();
+		while (pos) {
+			CString modul = pdoc->m_module.GetAt(pos);
+			if (!lOut.Find(modul)) {
+				lOut.AddTail(modul);				
+			}
+			pdoc->m_module.GetNext(pos);
+		}
+
+		// Temp. Liste speichern
+		pdoc->m_module.RemoveAll();
+		pos = lOut.GetHeadPosition();
+		while (pos) {
+			pdoc->m_module.AddTail(lOut.GetAt(pos));
+			lOut.GetNext(pos);
+		}
+	}
+	
+	POSITION pos = pdoc->m_module.GetHeadPosition();
+	while (pos) 
+	{
+		modul = projdir + "\\" + pdoc->m_module.GetAt(pos);
+		
+		if (CUtil::FileExists(modul)) {
+			CModulInfo* pInfo = new CModulInfo;
+			if (CModulUtil::GetModuleInfo(modul, pInfo))
+				pOut->AddTail(pInfo);
+			else 
+				AfxMessageBox("Fehler im Modul:\n" + modul);
+		}
+		
+		pdoc->m_module.GetNext(pos);
+	}
+}
+
+void CModulUtil::GetAvailableModules(CModulInfoList* pOut)
+{
+	VERIFY(pOut);
+	while (pOut->GetCount() > 0) delete pOut->RemoveTail();
+
+	CString modul = "";
+	CString dir = CUtil::GetProgDir();
+	dir += "\\..\\ep-modules";	// Hier liegen die Module
+    
+	// Alle Dateien *.mod dort suchen
+	CFileFind ff;
+	if (ff.FindFile(dir + "\\*.mod"))
+	{
+		while (ff.FindNextFile())
+		{
+			CString ext = ff.GetFilePath();
+			ext = ext.Right(ext.GetLength() - ext.ReverseFind('.') - 1);
+			if (ext.CompareNoCase("mod") != 0) continue;
+			CModulInfo* pinfo = new CModulInfo;
+			if (CModulUtil::GetModuleInfo(ff.GetFilePath(), pinfo)) 
+			{
+				//// Modul eintragen
+				//int i = m_list.GetItemCount();
+				//m_list.InsertItem(i, pinfo->name);
+				//m_list.SetItemText(i, 1, pinfo->version);
+				//m_list.SetItemData(i, (DWORD) pinfo);
+				pOut->AddTail(pinfo);
+			} else delete pinfo;
+		}
+		CString ext = ff.GetFilePath();
+		ext = ext.Right(ext.GetLength() - ext.ReverseFind('.') - 1);
+		if (ext.CompareNoCase("mod") != 0) return;
+		CModulInfo* pinfo = new CModulInfo;
+		if (CModulUtil::GetModuleInfo(ff.GetFilePath(), pinfo)) 
+		{
+			// Modul eintragen
+			/*int i = m_list.GetItemCount();
+			m_list.InsertItem(i, pinfo->name);
+			m_list.SetItemText(i, 1, pinfo->version);
+			m_list.SetItemData(i, (DWORD) pinfo);*/
+			pOut->AddTail(pinfo);
+		} else delete pinfo;
+	}
+	return;
+}

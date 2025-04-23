@@ -1,0 +1,946 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug_AHE|Win32">
+      <Configuration>Debug_AHE</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Demo|Win32">
+      <Configuration>Demo</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="O2-Release|Win32">
+      <Configuration>O2-Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="OL2-Debug|Win32">
+      <Configuration>OL2-Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="OL2-Release|Win32">
+      <Configuration>OL2-Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="OL2Release|Win32">
+      <Configuration>OL2Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release-Demo|Win32">
+      <Configuration>Release-Demo</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{34908A7B-D21E-463A-8718-0BC8F5F4DA51}</ProjectGuid>
+    <RootNamespace>iboshop</RootNamespace>
+    <SccProjectName>
+    </SccProjectName>
+    <SccAuxPath />
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccProvider>
+    </SccProvider>
+    <Keyword>MFCProj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='OL2Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v110</PlatformToolset>
+    <UseOfMfc>Static</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='O2-Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v110</PlatformToolset>
+    <UseOfMfc>Static</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='OL2-Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v110</PlatformToolset>
+    <UseOfMfc>false</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='OL2-Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v110</PlatformToolset>
+    <UseOfMfc>false</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_AHE|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v110</PlatformToolset>
+    <UseOfMfc>false</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Demo|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v110</PlatformToolset>
+    <UseOfMfc>Static</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release-Demo|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v110</PlatformToolset>
+    <UseOfMfc>Static</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v110</PlatformToolset>
+    <UseOfMfc>false</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v110</PlatformToolset>
+    <UseOfMfc>Static</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='OL2Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='O2-Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='OL2-Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='OL2-Debug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug_AHE|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Demo|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release-Demo|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>11.0.50727.1</_ProjectFileVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>.\Release\</OutDir>
+    <IntDir>.\Release\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>.\</OutDir>
+    <IntDir>.\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+    <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release-Demo|Win32'">
+    <OutDir>$(Configuration)\</OutDir>
+    <IntDir>$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Demo|Win32'">
+    <OutDir>$(Configuration)\</OutDir>
+    <IntDir>$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_AHE|Win32'">
+    <OutDir>$(Configuration)\</OutDir>
+    <IntDir>$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='OL2-Debug|Win32'">
+    <OutDir>$(Configuration)\</OutDir>
+    <IntDir>$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='OL2-Release|Win32'">
+    <OutDir>$(Configuration)\</OutDir>
+    <IntDir>$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='O2-Release|Win32'">
+    <OutDir>$(Configuration)\</OutDir>
+    <IntDir>$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='OL2Release|Win32'">
+    <OutDir>$(Configuration)\</OutDir>
+    <IntDir>$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <PrecompiledHeader />
+      <PrecompiledHeaderOutputFile>.\Release/iboshop.pch</PrecompiledHeaderOutputFile>
+      <AssemblerListingLocation>.\Release/</AssemblerListingLocation>
+      <ObjectFileName>.\Release/</ObjectFileName>
+      <ProgramDataBaseFileName>.\Release/</ProgramDataBaseFileName>
+      <WarningLevel>Level3</WarningLevel>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+    </ClCompile>
+    <CustomBuildStep>
+      <Command>copy iboshop.cgi iboshop.cgx
+copy Ibocart.pm Ibocart.px
+copy Ibodata.pm Ibodata.px
+copy Ibouser.pm Ibouser.px
+copy Ibossp.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopay.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+copy Ibolib.pm Ibolib.px
+copy Ibostatic.pm Ibostatic.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibodata.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibodata.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibodata.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibodata.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibocart.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibocart.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibocart.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibocart.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/use CGI::Carp qw.*//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibouser.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibouser.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibouser.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibouser.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibosb.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibosb.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibosb.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibosb.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibopay.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibopay.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibopay.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibopay.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Iboesd.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Iboesd.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Iboesd.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibosicom.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibosicom.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibosicom.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibolib.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibolib.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibolib.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibostatic.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibostatic.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibostatic.px
+copy ibolib.px  ..\..\..\shoppilot-ep\bin\Ibolib.px
+copy jsfunct.js  ..\..\..\shoppilot-ep\bin\jsfunct.js
+copy iboshop.cgx  ..\..\..\shoppilot-ep\bin\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ep\bin\Ibocart.px
+copy ibodata.px  ..\..\..\shoppilot-ep\bin\Ibodata.px
+copy ibouser.px  ..\..\..\shoppilot-ep\bin\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ep\bin\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ep\bin\Ibosb.px
+copy ibopay.px  ..\..\..\shoppilot-ep\bin\Ibopay.px
+copy iboesd.px  ..\..\..\shoppilot-ep\bin\Iboesd.px
+copy ibosicom.px  ..\..\..\shoppilot-ep\bin\Ibosicom.px
+copy Ibostatic.px ..\..\..\shoppilot-ep\bin\Ibostatic.px
+copy *.isl ..\..\..\shoppilot-ep\bin
+copy html2pdf* ..\..\..\shoppilot-ep\bin</Command>
+      <Outputs>$(OutDir)$(TargetName);%(Outputs)</Outputs>
+    </CustomBuildStep>
+    <Link>
+      <OutputFile>.\Release/iboshop.exe</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <ProgramDatabaseFile>.\Release/iboshop.pdb</ProgramDatabaseFile>
+      <SubSystem>Console</SubSystem>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <Midl>
+      <TypeLibraryName>.\Release/iboshop.tlb</TypeLibraryName>
+      <HeaderFileName />
+    </Midl>
+    <ResourceCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0407</Culture>
+    </ResourceCompile>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <PrecompiledHeader />
+      <PrecompiledHeaderOutputFile>.\Debug/iboshop.pch</PrecompiledHeaderOutputFile>
+      <AssemblerListingLocation>.\Debug/</AssemblerListingLocation>
+      <ObjectFileName>.\Debug/</ObjectFileName>
+      <ProgramDataBaseFileName>.\Debug/</ProgramDataBaseFileName>
+      <WarningLevel>Level3</WarningLevel>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+    </ClCompile>
+    <CustomBuildStep>
+      <Command>copy iboshop.cgi  iboshop.cgx
+copy Ibocart.pm Ibocart.px
+copy Ibodata.pm Ibodata.px
+copy Ibouser.pm Ibouser.px
+copy Ibossp.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopay.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+copy Ibolib.pm Ibolib.px
+copy Ibostatic.pm Ibostatic.px
+copy jsfunct.js ..\..\..\shoppilot-ep\bin\jsfunct.js
+copy iboshop.cgx ..\..\..\shoppilot-ep\bin\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ep\bin\Ibocart.px
+copy ibodata.px ..\..\..\shoppilot-ep\bin\Ibodata.px
+copy ibouser.px ..\..\..\shoppilot-ep\bin\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ep\bin\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ep\bin\Ibosb.px
+copy ibopay.px ..\..\..\shoppilot-ep\bin\Ibopay.px
+copy iboesd.px ..\..\..\shoppilot-ep\bin\Iboesd.px
+copy Ibosicom.px ..\..\..\shoppilot-ep\bin\Ibosicom.px
+copy Ibolib.px ..\..\..\shoppilot-ep\bin\Ibolib.px
+copy Ibostatic.px ..\..\..\shoppilot-ep\bin\Ibostatic.px
+copy *.isl ..\..\..\shoppilot-ep\bin
+</Command>
+      <Inputs>c:\xxxx.xxx;%(Inputs)</Inputs>
+      <Outputs>$(OutDir)$(TargetName);%(Outputs)</Outputs>
+    </CustomBuildStep>
+    <Link>
+      <AdditionalDependencies>odbc32.lib;odbccp32.lib;md5.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>.\Debug/iboshop.exe</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>.\Debug/iboshop.pdb</ProgramDatabaseFile>
+      <SubSystem>Console</SubSystem>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <Midl>
+      <TypeLibraryName>.\Debug/iboshop.tlb</TypeLibraryName>
+      <HeaderFileName />
+    </Midl>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0407</Culture>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release-Demo|Win32'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <PrecompiledHeader />
+      <PrecompiledHeaderOutputFile>.\Release/iboshop.pch</PrecompiledHeaderOutputFile>
+      <AssemblerListingLocation>.\Release/</AssemblerListingLocation>
+      <ObjectFileName>.\Release/</ObjectFileName>
+      <ProgramDataBaseFileName>.\Release/</ProgramDataBaseFileName>
+      <WarningLevel>Level3</WarningLevel>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+    </ClCompile>
+    <CustomBuildStep>
+      <Command>copy iboshop.cgi  iboshop.cgx
+copy Ibocart.pm Ibocart.px
+copy Ibodata.pm Ibodata.px
+copy Ibouser.pm Ibouser.px
+copy Ibossp.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopay.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+//" iboshop.cgx
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" iboshop.cgx
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" iboshop.cgx
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" iboshop.cgx
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibodata.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+//" Ibodata.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibodata.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Ibodata.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibocart.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+//" Ibocart.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibocart.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Ibocart.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/use CGI::Carp qw.*//" iboshop.cgx
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+//" Ibouser.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibouser.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Ibouser.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibouser.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+//" Ibossp.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibossp.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Ibossp.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibossp.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+//" Ibosb.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibosb.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Ibosb.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibosb.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibossp.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+//" Ibopay.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibopay.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Ibopay.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibopay.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Iboesd.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Iboesd.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Iboesd.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibosicom.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/##.*//" Ibosicom.px
+\work\shoppilot-ep\bin\perl -p -i.bak -e "s/^\s+$//" Ibosicom.px
+copy iboshop.cgx  \work\shoppilot-ep\bin\iboshop.cgx
+copy ibocart.px  \work\shoppilot-ep\bin\Ibocart.px
+copy ibodata.px  \work\shoppilot-ep\bin\Ibodata.px
+copy ibouser.px  \work\shoppilot-ep\bin\Ibouser.px
+copy ibossp.px  \work\shoppilot-ep\bin\Ibossp.px
+copy ibosb.px  \work\shoppilot-ep\bin\Ibosb.px
+copy ibopay.px  \work\shoppilot-ep\bin\Ibopay.px
+copy iboesd.px  \work\shoppilot-ep\bin\Iboesd.px
+copy ibosicom.px  \work\shoppilot-ep\bin\Ibosicom.px
+copy *.isl \work\shoppilot-ep\bin
+</Command>
+      <Inputs>c:\xxxx.xxx;%(Inputs)</Inputs>
+      <Outputs>$(OutDir)$(TargetName);%(Outputs)</Outputs>
+    </CustomBuildStep>
+    <Link>
+      <OutputFile>.\Release/iboshop.exe</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <ProgramDatabaseFile>.\Release/iboshop.pdb</ProgramDatabaseFile>
+      <SubSystem>Console</SubSystem>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <Midl>
+      <TypeLibraryName>.\Release/iboshop.tlb</TypeLibraryName>
+      <HeaderFileName />
+    </Midl>
+    <ResourceCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0407</Culture>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Demo|Win32'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <PrecompiledHeader />
+      <PrecompiledHeaderOutputFile>.\Release/iboshop.pch</PrecompiledHeaderOutputFile>
+      <AssemblerListingLocation>.\Release/</AssemblerListingLocation>
+      <ObjectFileName>.\Release/</ObjectFileName>
+      <ProgramDataBaseFileName>.\Release/</ProgramDataBaseFileName>
+      <WarningLevel>Level3</WarningLevel>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+    </ClCompile>
+    <CustomBuildStep>
+      <Command>copy iboshop.cgi iboshop.cgx
+copy Ibocart.pm Ibocart.px
+copy Ibodata.pm Ibodata.px
+copy Ibouser.pm Ibouser.px
+copy Ibossp.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopay.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+copy Ibolib.pm Ibolib.px
+copy Ibostatic.pm Ibostatic.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibodata.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibodata.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibodata.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibodata.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibocart.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibocart.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibocart.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibocart.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/use CGI::Carp qw.*//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibouser.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibouser.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibouser.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibouser.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibosb.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibosb.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibosb.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibosb.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibopay.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibopay.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibopay.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibopay.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Iboesd.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Iboesd.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Iboesd.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibosicom.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibosicom.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibosicom.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibolib.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibolib.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibolib.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibostatic.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibostatic.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibostatic.px
+copy ibolib.px  ..\..\..\shoppilot-ep\bin\Ibolib.px
+copy jsfunct.js  ..\..\..\shoppilot-ep\bin\jsfunct.js
+copy iboshop.cgx  ..\..\..\shoppilot-ep\bin\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ep\bin\Ibocart.px
+copy ibodata.px  ..\..\..\shoppilot-ep\bin\Ibodata.px
+copy ibouser.px  ..\..\..\shoppilot-ep\bin\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ep\bin\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ep\bin\Ibosb.px
+copy ibopay.px  ..\..\..\shoppilot-ep\bin\Ibopay.px
+copy iboesd.px  ..\..\..\shoppilot-ep\bin\Iboesd.px
+copy ibosicom.px  ..\..\..\shoppilot-ep\bin\Ibosicom.px
+copy Ibostatic.px ..\..\..\shoppilot-ep\bin\Ibostatic.px
+copy *.isl ..\..\..\shoppilot-ep\bin
+copy html2pdf* ..\..\..\shoppilot-ep\bin
+</Command>
+      <Outputs>$(OutDir)$(TargetName);%(Outputs)</Outputs>
+    </CustomBuildStep>
+    <Link>
+      <OutputFile>.\Release/iboshop.exe</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <ProgramDatabaseFile>.\Release/iboshop.pdb</ProgramDatabaseFile>
+      <SubSystem>Console</SubSystem>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <Midl>
+      <TypeLibraryName>.\Release/iboshop.tlb</TypeLibraryName>
+      <HeaderFileName />
+    </Midl>
+    <ResourceCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0407</Culture>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug_AHE|Win32'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <PrecompiledHeader />
+      <PrecompiledHeaderOutputFile>.\Debug/iboshop.pch</PrecompiledHeaderOutputFile>
+      <AssemblerListingLocation>.\Debug/</AssemblerListingLocation>
+      <ObjectFileName>.\Debug/</ObjectFileName>
+      <ProgramDataBaseFileName>.\Debug/</ProgramDataBaseFileName>
+      <WarningLevel>Level3</WarningLevel>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+    </ClCompile>
+    <CustomBuildStep>
+      <Command>copy iboshop.cgi  iboshop.cgx
+copy Ibocart.pm Ibocart.px
+copy Ibodata.pm Ibodata.px
+copy Ibouser.pm Ibouser.px
+copy Ibossp.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopay.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+copy iboshop.cgx ..\..\..\shoppilot-ep\bin\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ep\bin\Ibocart.px
+copy ibodata.px ..\..\..\shoppilot-ep\bin\Ibodata.px
+copy ibouser.px ..\..\..\shoppilot-ep\bin\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ep\bin\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ep\bin\Ibosb.px
+copy ibopay.px ..\..\..\shoppilot-ep\bin\Ibopay.px
+copy iboesd.px ..\..\..\shoppilot-ep\bin\Iboesd.px
+copy Ibosicom.px ..\..\..\shoppilot-ep\bin\Ibosicom.px
+copy *.isl ..\..\..\shoppilot-ep\bin
+</Command>
+      <Inputs>c:\xxxx.xxx;%(Inputs)</Inputs>
+      <Outputs>$(OutDir)$(TargetName);%(Outputs)</Outputs>
+    </CustomBuildStep>
+    <Link>
+      <AdditionalDependencies>odbc32.lib;odbccp32.lib;md5.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>.\Debug/iboshop.exe</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>.\Debug/iboshop.pdb</ProgramDatabaseFile>
+      <SubSystem>Console</SubSystem>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <Midl>
+      <TypeLibraryName>.\Debug/iboshop.tlb</TypeLibraryName>
+      <HeaderFileName />
+    </Midl>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0407</Culture>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='OL2-Debug|Win32'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <PrecompiledHeader />
+      <PrecompiledHeaderOutputFile>.\Debug/iboshop.pch</PrecompiledHeaderOutputFile>
+      <AssemblerListingLocation>.\Debug/</AssemblerListingLocation>
+      <ObjectFileName>.\Debug/</ObjectFileName>
+      <ProgramDataBaseFileName>.\Debug/</ProgramDataBaseFileName>
+      <WarningLevel>Level3</WarningLevel>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+    </ClCompile>
+    <CustomBuildStep>
+      <Command>copy iboshopol.cgi iboshop.cgx
+copy Ibocartol.pm Ibocart.px
+copy Ibodataol.pm Ibodata.px
+copy Ibouserol.pm Ibouser.px
+copy Ibosspol.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopayol.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+copy Ibolib.pm Ibolib.px
+copy Ibostatic.pm Ibostatic.px
+copy jsfunct.js  ..\..\..\shoppilot-ep\binol\jsfunct.js
+copy iboshop.cgx  ..\..\..\shoppilot-ep\binol\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ep\binol\Ibocart.px
+copy ibodata.px  ..\..\..\shoppilot-ep\binol\Ibodata.px
+copy ibouser.px  ..\..\..\shoppilot-ep\binol\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ep\binol\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ep\binol\Ibosb.px
+copy ibopay.px  ..\..\..\shoppilot-ep\binol\Ibopay.px
+copy iboesd.px  ..\..\..\shoppilot-ep\binol\Iboesd.px
+copy ibosicom.px  ..\..\..\shoppilot-ep\binol\Ibosicom.px
+copy ibolib.px  ..\..\..\shoppilot-ep\binol\Ibolib.px
+copy Ibostatic.px ..\..\..\shoppilot-ep\bin\Ibostatic.px
+copy *.isl ..\..\..\shoppilot-ep\binol
+</Command>
+      <Inputs>c:\xxxx.xxx;%(Inputs)</Inputs>
+      <Outputs>$(OutDir)$(TargetName);%(Outputs)</Outputs>
+    </CustomBuildStep>
+    <Link>
+      <AdditionalDependencies>odbc32.lib;odbccp32.lib;md5.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>.\Debug/iboshop.exe</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>.\Debug/iboshop.pdb</ProgramDatabaseFile>
+      <SubSystem>Console</SubSystem>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <Midl>
+      <TypeLibraryName>.\Debug/iboshop.tlb</TypeLibraryName>
+      <HeaderFileName />
+    </Midl>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0407</Culture>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='OL2-Release|Win32'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <PrecompiledHeader />
+      <PrecompiledHeaderOutputFile>.\Debug/iboshop.pch</PrecompiledHeaderOutputFile>
+      <AssemblerListingLocation>.\Debug/</AssemblerListingLocation>
+      <ObjectFileName>.\Debug/</ObjectFileName>
+      <ProgramDataBaseFileName>.\Debug/</ProgramDataBaseFileName>
+      <WarningLevel>Level3</WarningLevel>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+    </ClCompile>
+    <CustomBuildStep>
+      <Command>copy iboshop.cgi  iboshop.cgx
+copy Ibocart.pm Ibocart.px
+copy Ibodata.pm Ibodata.px
+copy Ibouser.pm Ibouser.px
+copy Ibossp.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopay.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+copy Ibostatic.pm Ibostatic.px
+copy iboshop.cgx ..\..\..\shoppilot-ep\bin\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ep\bin\Ibocart.px
+copy ibodata.px ..\..\..\shoppilot-ep\bin\Ibodata.px
+copy ibouser.px ..\..\..\shoppilot-ep\bin\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ep\bin\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ep\bin\Ibosb.px
+copy ibopay.px ..\..\..\shoppilot-ep\bin\Ibopay.px
+copy iboesd.px ..\..\..\shoppilot-ep\bin\Iboesd.px
+copy Ibosicom.px ..\..\..\shoppilot-ep\bin\Ibosicom.px
+copy Ibostatic.px ..\..\..\shoppilot-ep\bin\Ibostatic.px
+copy *.isl ..\..\..\shoppilot-ep\bin
+</Command>
+      <Inputs>c:\xxxx.xxx;%(Inputs)</Inputs>
+      <Outputs>$(OutDir)$(TargetName);%(Outputs)</Outputs>
+    </CustomBuildStep>
+    <Link>
+      <AdditionalDependencies>odbc32.lib;odbccp32.lib;md5.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>.\Debug/iboshop.exe</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>.\Debug/iboshop.pdb</ProgramDatabaseFile>
+      <SubSystem>Console</SubSystem>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <Midl>
+      <TypeLibraryName>.\Debug/iboshop.tlb</TypeLibraryName>
+      <HeaderFileName />
+    </Midl>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0407</Culture>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='O2-Release|Win32'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <PrecompiledHeader />
+      <PrecompiledHeaderOutputFile>.\Release/iboshop.pch</PrecompiledHeaderOutputFile>
+      <AssemblerListingLocation>.\Release/</AssemblerListingLocation>
+      <ObjectFileName>.\Release/</ObjectFileName>
+      <ProgramDataBaseFileName>.\Release/</ProgramDataBaseFileName>
+      <WarningLevel>Level3</WarningLevel>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+    </ClCompile>
+    <CustomBuildStep>
+      <Command>copy iboshop.cgi iboshop.cgx
+copy Ibocart.pm Ibocart.px
+copy Ibodata.pm Ibodata.px
+copy Ibouser.pm Ibouser.px
+copy Ibossp.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopay.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibodata.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibodata.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibodata.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibodata.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibocart.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibocart.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibocart.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibocart.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/use CGI::Carp qw.*//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibouser.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibouser.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibouser.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibouser.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibosb.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibosb.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibosb.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibosb.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibopay.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibopay.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibopay.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibopay.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Iboesd.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Iboesd.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Iboesd.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibosicom.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibosicom.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibosicom.px
+copy iboshop.cgx  ..\..\..\shoppilot-ep\bin\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ep\bin\Ibocart.px
+copy ibodata.px  ..\..\..\shoppilot-ep\bin\Ibodata.px
+copy ibouser.px  ..\..\..\shoppilot-ep\bin\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ep\bin\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ep\bin\Ibosb.px
+copy ibopay.px  ..\..\..\shoppilot-ep\bin\Ibopay.px
+copy iboesd.px  ..\..\..\shoppilot-ep\bin\Iboesd.px
+copy ibosicom.px  ..\..\..\shoppilot-ep\bin\Ibosicom.px
+copy *.isl ..\..\..\shoppilot-ep\bin
+</Command>
+      <Outputs>$(OutDir)$(TargetName);%(Outputs)</Outputs>
+    </CustomBuildStep>
+    <Link>
+      <OutputFile>.\Release/iboshop.exe</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <ProgramDatabaseFile>.\Release/iboshop.pdb</ProgramDatabaseFile>
+      <SubSystem>Console</SubSystem>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <Midl>
+      <TypeLibraryName>.\Release/iboshop.tlb</TypeLibraryName>
+      <HeaderFileName />
+    </Midl>
+    <ResourceCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0407</Culture>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='OL2Release|Win32'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <PrecompiledHeader />
+      <PrecompiledHeaderOutputFile>.\Release/iboshop.pch</PrecompiledHeaderOutputFile>
+      <AssemblerListingLocation>.\Release/</AssemblerListingLocation>
+      <ObjectFileName>.\Release/</ObjectFileName>
+      <ProgramDataBaseFileName>.\Release/</ProgramDataBaseFileName>
+      <WarningLevel>Level3</WarningLevel>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+    </ClCompile>
+    <CustomBuildStep>
+      <Command>copy iboshopol.cgi iboshop.cgx
+copy Ibocartol.pm Ibocart.px
+copy Ibodataol.pm Ibodata.px
+copy Ibouserol.pm Ibouser.px
+copy Ibosspol.pm Ibossp.px
+copy Ibosb.pm Ibosb.px
+copy Ibopayol.pm Ibopay.px
+copy Iboesd.pm Iboesd.px
+copy Ibosicom.pm Ibosicom.px
+copy Ibolib.pm Ibolib.px
+copy Ibostatic.pm Ibostatic.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibodata.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibodata.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibodata.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibodata.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibocart.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibocart.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibocart.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibocart.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/use CGI::Carp qw.*//" iboshop.cgx
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibouser.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibouser.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibouser.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibouser.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibosb.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibosb.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibosb.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibosb.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibossp.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+//" Ibopay.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibopay.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibopay.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibopay.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Iboesd.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Iboesd.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Iboesd.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibosicom.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibosicom.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibosicom.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibolib.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibolib.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibolib.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^#[^!].*//" Ibostatic.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/##.*//" Ibostatic.px
+..\..\..\shoppilot-ep\perl\bin\perl -p -i.bak -e "s/^\s+$//" Ibostatic.px
+copy jsfunct.js  ..\..\..\shoppilot-ol\bin\jsfunct.js
+copy iboshop.cgx  ..\..\..\shoppilot-ol\bin\iboshop.cgx
+copy ibocart.px  ..\..\..\shoppilot-ol\bin\Ibocart.px
+copy ibodata.px  ..\..\..\shoppilot-ol\bin\Ibodata.px
+copy ibouser.px  ..\..\..\shoppilot-ol\bin\Ibouser.px
+copy ibossp.px  ..\..\..\shoppilot-ol\bin\Ibossp.px
+copy ibosb.px ..\..\..\shoppilot-ol\bin\Ibosb.px
+copy ibopay.px  ..\..\..\shoppilot-ol\bin\Ibopay.px
+copy iboesd.px  ..\..\..\shoppilot-ol\bin\Iboesd.px
+copy ibosicom.px  ..\..\..\shoppilot-ol\bin\Ibosicom.px
+copy ibolib.px  ..\..\..\shoppilot-ol\bin\Ibolib.px
+copy Ibostatic.px ..\..\..\shoppilot-ep\bin\Ibostatic.px
+copy *.isl ..\..\..\shoppilot-ol\bin
+</Command>
+      <Outputs>$(OutDir)$(TargetName);%(Outputs)</Outputs>
+    </CustomBuildStep>
+    <Link>
+      <OutputFile>.\Release/iboshop.exe</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <ProgramDatabaseFile>.\Release/iboshop.pdb</ProgramDatabaseFile>
+      <SubSystem>Console</SubSystem>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <Midl>
+      <TypeLibraryName>.\Release/iboshop.tlb</TypeLibraryName>
+      <HeaderFileName />
+    </Midl>
+    <ResourceCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0407</Culture>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="checkimages.pl" />
+    <None Include="deutsch.isl" />
+    <None Include="english.isl" />
+    <None Include="francais.isl" />
+    <None Include="html2pdf.cgi" />
+    <None Include="html2pdfcfg.ipl" />
+    <None Include="iboadmin.pm" />
+    <None Include="ibocart.pm" />
+    <None Include="ibodaemon.pl" />
+    <None Include="ibodata.pm" />
+    <None Include="Iboesd.pm" />
+    <None Include="Ibolib.pm" />
+    <None Include="ibonews.cgi" />
+    <None Include="ibopay.pm" />
+    <None Include="Ibosb.pm" />
+    <None Include="iboshop.cgi" />
+    <None Include="Ibosicom.pm" />
+    <None Include="Ibossp.pm" />
+    <None Include="Ibostatic.pm" />
+    <None Include="Ibouser.pm" />
+    <None Include="importitems.pl" />
+    <None Include="importuser.pl" />
+    <None Include="jsfunct.js" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

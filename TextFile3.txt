@@ -1,0 +1,23 @@
+
+  	 my $color1 = "green";
+  	 %COLORHASH = {};
+  	 
+  	 push(@{$COLORHASH{$color1}},2);
+
+  	 push(@{$COLORHASH{$color1}},4);
+
+  	 my $color1 = "blue";
+
+  	 push(@{$COLORHASH{$color1}},2);
+
+  	 push(@{$COLORHASH{$color1}},4);
+
+  	 push(@{$COLORHASH{$color1}},7);
+
+  	 push(@{$COLORHASH{$color1}},4);
+
+	 for my $k (keys(%COLORHASH)) {
+		for my $i (@{$COLORHASH{$k}}) {
+			print "$k : $i \n";
+		}
+	 }
