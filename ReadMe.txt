@@ -1,14 +1,21 @@
-========================================================================
-       MICROSOFT FOUNDATION CLASS LIBRARY : istool
-========================================================================
+
+This is the source code for spilot.exe and iboshop.cgi.
+ShopPilot is a windows based devlopment cockpit for a online-shop.
+You can create templates, administration of customer and orders, products and pages etc.
+
+The perl scipts (iboshop.cgi and others) are created by spilot.exe if you want to publish the shop. 
+
+You can start a local Webserver for staging.
+
+If everything is fine you can deploy the produchtion server (a public webserver).
+All files are tranferd via (s)ftp. The database is created or updated.
+You can read the orders form time to time. 
 
 
-AppWizard has created this istool application for you.  This application
-not only demonstrates the basics of using the Microsoft Foundation classes
-but is also a starting point for writing your application.
 
-This file contains a summary of what you will find in each of the files that
-make up your istool application.
+
+
+
 
 istool.h
     This is the main header file for the application.  It includes other
@@ -87,35 +94,3 @@ Resource.h
     Microsoft Developer Studio reads and updates this file.
 
 /////////////////////////////////////////////////////////////////////////////
-Other notes:
-
-AppWizard uses "TODO:" to indicate parts of the source code you
-should add to or customize.
-
-If your application uses MFC in a shared DLL, and your application is 
-in a language other than the operating system's current language, you
-will need to copy the corresponding localized resources MFC40XXX.DLL
-from the Microsoft Visual C++ CD-ROM onto the system or system32 directory,
-and rename it to be MFCLOC.DLL.  ("XXX" stands for the language abbreviation.
-For example, MFC40DEU.DLL contains resources translated to German.)  If you
-don't do this, some of the UI elements of your application will remain in the
-language of the operating system.
-
-/////////////////////////////////////////////////////////////////////////////
-
-
-
-Logoff - Funktion
-Subkatalog und Hauptkatalog verbinden
-Suchergebnisse Verbinden
-LiveView Optionen
-Callback: set_simpleradio_text
-Suche erweitert (Subkataloge)
-Fehler: Auswahl Mailvorlagen bei Händler
-Fehler: Währungsformat mit <html> ohne blank
-Darstellung von Werten in Listboxen
-Fehler: Einige Einstellungen bei Händler wurden erst
-bei Neuanlage der Datenbank übernommen.
-
-
-
