@@ -892,7 +892,7 @@ void od_tabselect::OnStart()
 	UpdateData();
 
 	CString file = mydoc->m_shop.m_Catalog + "\\_import-temp.dbs";
-	ReadDatabase(file);
+	//ReadDatabase(file);
 
 	int select_deletable_parts;
 	CDoImport di(mydoc);

@@ -947,7 +947,7 @@ void CTabView::OnSelchangeTab(NMHDR* pNMHDR, LRESULT* pResult)
 	if (GetDocument()) {
 		//done TODO: switchviews
 		SetFocus();
-		if  (!pISTOOLDOC->m_rvkip->m_bPinned) {
+		if  ((pISTOOLDOC->m_rvkip) && (!pISTOOLDOC->m_rvkip->m_bPinned)) {
 			pMFRAME->SwitchViews(MF_VIEW_HTMLVIEW);
 			pMFRAME->m_rViewTab.SetElemStatus(MF_VIEW_RIGHTVIEW, VTE_DISABLED);
 			GetDocument()->m_pRightView->Redraw();

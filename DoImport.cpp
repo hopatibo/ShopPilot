@@ -1414,7 +1414,7 @@ int CDoImport::Import(CString filename, CString trenner,IMPORT_TYPE mode, BOOL l
 						mydoc->myuserlist.GetNext(k);
 					}
 				}
-				if ((mode == IMPORT_UPDATE) || (mode=IMPORT_ADJUST)) {
+				if ((mode == IMPORT_UPDATE) || (mode == IMPORT_ADJUST)) {
 					if (!pusermap) {
 						// beim ersten Mal Map anlegen und füllen	
 						pusermap = new CMultiMap;

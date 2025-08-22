@@ -1142,7 +1142,7 @@ public:
 	~CKip();
 	//	CItem(CTypedPtrList < CObList, CItem* > *myitems);
 	CKip(CArchive &ar);
-	CKip(CSubCatalogList *mysubcats);
+//	CKip(CSubCatalogList *mysubcats);
 
 	static CString Tablename;
 	static CKip* isineditmode; //für nicht modalen Dialog
@@ -1189,7 +1189,7 @@ public:
 	char* GetPrice();
 
 	void setUserId(CString p);
-	void setHid(CString p);
+//	void setHid(CString p);
 	void setUserItem(int p);
 
 	void setStafp1(CString p);
@@ -1204,7 +1204,7 @@ public:
 
 
 	char* getUserId();
-	CString getHid();
+//	CString getHid();
 	CString getUserItemStr();
 	int getUserItem();
 

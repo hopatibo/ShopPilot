@@ -21,7 +21,8 @@ static char THIS_FILE[] = __FILE__;
 /////////////////////////////////////////////////////////////////////////////
 // CFileObj
 
-#include "..\..\..\md5\code\MD5Checksum.h"
+//#include "..\..\..\md5\code\MD5Checksum.h"
+#include "md5checksum.h"
 
 IMPLEMENT_SERIAL( CFileObj, CObject, VERSIONABLE_SCHEMA | SCHEMA)
 
@@ -1877,6 +1878,11 @@ void CPage::SetItem(CItem* i)  {
 	}
 }
 
+int CPage::Get_idd()
+{
+	return 0;
+}
+
 //char* CPage::GetTemplate()
 CString CPage::GetTemplate()
 {
@@ -3116,6 +3122,10 @@ CSubItem* CItem::GetSubItem() {
 	return subitem;
 }
 
+void CItem::SetPage(CPage*)
+{
+}
+
 void CItem::SetNext(CItem* i) {
 	next = i;
 }
@@ -3264,6 +3274,10 @@ void CItem::SetTemplate(CString templ) {
 		Modified = CUtil::GetModiTime();
 		Template.SetFilename(templ);
 	}
+}
+
+void CItem::SetDetailAvaliable(BOOL da)
+{
 }
 
 
@@ -4135,6 +4149,10 @@ char* CKip::GetPrice()
 }
 
 
+void CKip::setPrice(char* pri)
+{
+}
+
 void CKip::setPrice(CString pri)
 {
 	if (Price!=pri) {
@@ -4340,6 +4358,11 @@ void CKip::AddStandardAttribNames() {
 	pan->sorttype = dtDEC;
 
 
+}
+
+CCatAttribData* CKip::GetAttribDataByName(CString name)
+{
+	return nullptr;
 }
 
 // bPasteOp wird für drag&drop und Copy und Paste benututzt
@@ -4793,6 +4816,10 @@ CAddressData::CAddressData() {
 		CAddressData::extra_attrib_name.GetNext(a);
 	}
 	adrtype = AT_SHIPPING; 
+}
+
+CAddressData::CAddressData(CString strUserID, CAddressData* pFrom)
+{
 }
 
 

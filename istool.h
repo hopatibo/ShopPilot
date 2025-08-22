@@ -13,6 +13,8 @@
 #include "HTMLEditor\colorlis.h"
 // Ende neu
 
+#define _ALLOW_RTCc_IN_STL
+
 typedef struct _TToolbarStates {
 	BOOL	HTMLToolbar;
 	BOOL	Statusleiste;
