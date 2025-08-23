@@ -11,10 +11,8 @@ If everything is fine you can deploy the produchtion server (a public webserver)
 All files are tranferd via (s)ftp. The database is created or updated.
 You can read the orders form time to time. 
 
-
-
-
-
+Prerequisites
+Visual Studio 2022 with C++ and MFC
 
 
 istool.h
