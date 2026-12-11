@@ -949,7 +949,8 @@ void CFilesTreeCtrl::OnFilesPerFtpaufServer() {
 
 			CWaitCursor wc;
 			int result;
-			CString ftpExtroot = pISTOOLDOC->m_shop.m_ftpwwwroot.TrimLeft('/'); // ohne '/' am Anfang
+			CString ftpExtroot = pISTOOLDOC->m_shop.m_ftpwwwroot;
+			ftpExtroot.TrimLeft('/'); // ohne '/' am Anfang
 			if (CFtpUtils::isCgiTarget(file)) {
 				// script ins cgi
 				if (pISTOOLDOC->m_shop.m_usesftp) {
